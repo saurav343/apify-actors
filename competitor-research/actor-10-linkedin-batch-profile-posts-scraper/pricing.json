@@ -1,0 +1,107 @@
+{
+  "apifyIdentifier": "apimaestro/linkedin-batch-profile-posts-scraper",
+  "actorId": "r4oNX7IHlW4RQAjKP",
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:15:47.938Z",
+    "createdAt": "2026-11-02T13:15:48.367Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T13:30:31.176Z"
+  },
+  "pricingHistory": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-03-15T15:45:03.788Z",
+      "startedAt": "2025-03-15T15:45:03.788Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-03-15T16:05:19.975Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-21T18:05:25.104Z",
+      "startedAt": "2026-01-21T18:05:25.104Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:15:47.938Z",
+      "createdAt": "2026-11-02T13:15:48.367Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T13:30:31.176Z"
+    }
+  ],
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  }
+}

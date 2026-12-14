@@ -1,0 +1,75 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": null,
+  "publicContractClues": "Profile sections advertised in the README. The workspace reports earlier observations for basic_info, experience, education, projects, certifications and languages.",
+  "documentationEvidence": "No published result schema. The older workspace evidence note needs its original run provenance before inclusion.",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-detail/builds/default",
+    "https://api.apify.com/v2/actor-builds/AFDbWF76qGqLbfHaf/openapi.json",
+    "https://apify.com/apimaestro/linkedin-profile-detail"
+  ],
+  "historicalObservedResult": {
+    "source": "historical-run.json",
+    "rowSections": {
+      "basic_info": {
+        "type": "dict"
+      },
+      "experience": {
+        "type": "list"
+      },
+      "education": {
+        "type": "list"
+      },
+      "projects": {
+        "type": "list"
+      },
+      "certifications": {
+        "type": "list"
+      },
+      "languages": {
+        "type": "list"
+      }
+    },
+    "basicInfoFieldNames": [
+      "fullname",
+      "first_name",
+      "last_name",
+      "headline",
+      "public_identifier",
+      "profile_url",
+      "profile_picture_url",
+      "about",
+      "location",
+      "creator_hashtags",
+      "is_creator",
+      "is_influencer",
+      "is_premium",
+      "open_to_work",
+      "created_timestamp",
+      "show_follower_count",
+      "background_picture_url",
+      "memorialized",
+      "is_top_voice",
+      "primary_locale",
+      "urn",
+      "follower_count",
+      "connection_count",
+      "top_education_school",
+      "current_company",
+      "current_company_urn",
+      "top_skills",
+      "email"
+    ],
+    "scope": "One redacted historical result with email enabled",
+    "independentAccuracy": "UNVERIFIED",
+    "recursiveSchema": "observed-output-schema.json"
+  }
+}

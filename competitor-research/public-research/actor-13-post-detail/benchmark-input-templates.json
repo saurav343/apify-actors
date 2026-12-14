@@ -1,0 +1,49 @@
+{
+  "buildNumber": "0.1.19",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "13-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "post_urls": [
+          "{{post_a_url}}",
+          "{{post_b_url}}"
+        ]
+      },
+      "goal": "Small positive smoke test against the authorized reference. Check both URL and numeric ID forms, attribution, media metadata and reference post IDs.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "post_urls": [
+          "{{post_a_url}}"
+        ]
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "13-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "post_urls": []
+      },
+      "goal": "Check empty post-batch validation.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "post_urls": []
+  }
+}

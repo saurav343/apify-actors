@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-job-detail",
+  "title": "Scoped Job Details",
+  "description": "Match an authorized job ID or job URL to its description, employer and available application data.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

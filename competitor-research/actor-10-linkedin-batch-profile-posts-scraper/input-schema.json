@@ -1,0 +1,42 @@
+{
+  "title": "LinkedIn Profile Posts Batch Scraper",
+  "description": "Extract recent posts and activity from multiple LinkedIn profiles in a single run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "usernames": {
+      "title": "Profile Usernames or URLs",
+      "type": "array",
+      "description": "List of LinkedIn profile identifiers. You can use either:\n- Usernames (e.g., 'satyanadella')\n- Profile URLs (e.g., 'https://www.linkedin.com/in/satyanadella')\n- Comma-separated values will be split automatically",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "prefill": [
+        "satyanadella",
+        "https://www.linkedin.com/in/williamhgates/"
+      ]
+    },
+    "limit": {
+      "title": "Result limit per profile",
+      "type": "integer",
+      "description": "Optional: Limit the number of posts returned per profile (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "total_posts": {
+      "title": "Total Posts per Profile (if set, it will override Result limit)",
+      "type": "integer",
+      "description": "Enable automatic pagination: Set the total number of posts to scrape per profile. This will automatically paginate through multiple pages to collect the desired number of posts, overriding the Result limit setting above.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "sectionCaption": "Automatic Pagination"
+    }
+  },
+  "required": [
+    "usernames"
+  ]
+}

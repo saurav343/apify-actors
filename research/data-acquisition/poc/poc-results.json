@@ -1,0 +1,458 @@
+{
+  "metadata": {
+    "executed_at_utc": "2026-12-10T11:30:25.691855+00:00",
+    "script": "research/data-acquisition/poc/run_poc.py",
+    "timeout_seconds": 10.0,
+    "user_agent": "apify-actors-rd-poc/1.0 (python-httpx; bounded-10s; no-bypass)",
+    "proxies_used": false,
+    "auth_cookies_used": false,
+    "bypass_attempted": false,
+    "cost_usd": "$0.00"
+  },
+  "tests": {
+    "linkedin_unauthenticated_http_get": {
+      "target_url_pattern": "https://www.linkedin.com/in/[REDACTED]",
+      "method": "GET",
+      "follow_redirects": false,
+      "retries_attempted_on_block": 0,
+      "attempts": 1,
+      "status_code": 200,
+      "reason_phrase": "OK",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "64500",
+        "cf-ray": "a67beae1ed4cc46f-DEL",
+        "cache-control": "no-cache, no-store, no-transform",
+        "server": "cloudflare",
+        "x-li-proto": "http/1.1",
+        "x-li-uuid": "AAZiRebmo0xNMFdqoc1zRA==",
+        "x-li-fabric": "prod-ltx1",
+        "x-li-pop": "cf-prod-ltx1-x",
+        "set-cookie-names": "fid, JSESSIONID, lang, bcookie, bscookie, lidc, __cf_bm"
+      },
+      "response_bytes": 661120,
+      "detected_http_999": false,
+      "detected_redirect_authwall": false,
+      "guest_html_structure": {
+        "title_pattern": "[REDACTED_NAME] - Chairman and CEO at Microsoft | LinkedIn",
+        "is_interstitial_authwall_title": false,
+        "captcha_token_count_in_html": 1,
+        "captcha_sample_contexts_redacted": [
+          "-apfc-cb-lix-treatment=\"control\" data-recaptcha-v3-integration-lix-value=\"enabled\" data"
+        ],
+        "jsonld_block_count": 1,
+        "jsonld_schemas": [
+          {
+            "schema_types": [
+              "Article",
+              "DiscussionForumPosting",
+              "Person",
+              "WebPage"
+            ],
+            "key_paths": [
+              "@context",
+              "@graph",
+              "@graph[].@type",
+              "@graph[].author",
+              "@graph[].author.@type",
+              "@graph[].author.name",
+              "@graph[].author.url",
+              "@graph[].dateModified",
+              "@graph[].datePublished",
+              "@graph[].headline",
+              "@graph[].image",
+              "@graph[].image.@type",
+              "@graph[].image.url",
+              "@graph[].interactionStatistic",
+              "@graph[].interactionStatistic.@type",
+              "@graph[].interactionStatistic.interactionType",
+              "@graph[].interactionStatistic.userInteractionCount",
+              "@graph[].url"
+            ]
+          }
+        ],
+        "observed_section_identifiers": [
+          "core-rail mx-auto papabear:w-core-rail-width mamabear:max-w-[790px] babybear:max-w-[790px]",
+          "profile",
+          "top-card-layout container-lined overflow-hidden babybear:rounded-[0px]",
+          "max-h-full modal__wrapper overflow-auto p-0 bg-color-surface max-w-[1128px] min-h-[160px] relative scale-[0.25] shadow-sm shadow-color-border-faint transition-[transform] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] duration-[0.33s] focus:outline-0 w-[1128px] mamabear:w-[744px] babybear:w-[360px] rounded-md",
+          "max-h-full modal__wrapper overflow-auto p-0 bg-color-surface max-w-[1128px] min-h-[160px] relative scale-[0.25] shadow-sm shadow-color-border-faint transition-[transform] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] duration-[0.33s] focus:outline-0 w-[1128px] mamabear:w-[744px] babybear:w-[360px] rounded-md",
+          "max-h-full modal__wrapper overflow-auto p-0 bg-color-surface max-w-[1128px] min-h-[160px] relative scale-[0.25] shadow-sm shadow-color-border-faint transition-[transform] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] duration-[0.33s] focus:outline-0 w-[1128px] mamabear:w-[744px] babybear:w-[360px] rounded-md",
+          "max-h-full modal__wrapper overflow-auto p-0 bg-color-surface max-w-[1128px] min-h-[160px] relative scale-[0.25] shadow-sm shadow-color-border-faint transition-[transform] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] duration-[0.33s] focus:outline-0 w-[1128px] mamabear:w-[744px] babybear:w-[360px] rounded-md",
+          "max-h-full modal__wrapper overflow-auto p-0 bg-color-surface max-w-[1128px] min-h-[160px] relative scale-[0.25] shadow-sm shadow-color-border-faint transition-[transform] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] duration-[0.33s] focus:outline-0 w-[1128px] mamabear:w-[744px] babybear:w-[360px] rounded-md",
+          "summary|core-section-container core-section-container--with-border border-b-1 border-solid border-color-border-faint py-4 pp-section summary",
+          "instructor-courses|core-section-container core-section-container--with-border border-b-1 border-solid border-color-border-faint py-4 instructor-courses",
+          "articles|core-section-container core-section-container--with-border border-b-1 border-solid border-color-border-faint py-4 articles",
+          "posts|core-section-container core-section-container--with-border border-b-1 border-solid border-color-border-faint py-4 activities",
+          "slide-list relative",
+          "slide-list relative",
+          "experience|core-section-container core-section-container--with-border border-b-1 border-solid border-color-border-faint py-4 pp-section experience",
+          "educationsDetails|core-section-container core-section-container--with-border border-b-1 border-solid border-color-border-faint py-4 education text-color-text text-md",
+          "core-section-container my-3 bottom-cta-banner",
+          "hidden-summary container-lined p-3 overflow-hidden babybear:p-2",
+          "right-rail papabear:w-right-rail-width papabear:ml-column-gutter mamabear:max-w-[790px] mamabear:px-mobile-container-padding babybear:max-w-[790px] babybear:px-mobile-container-padding",
+          "aside-section-container mb-4 browsemap",
+          "aside-section-container mb-4 related-posts",
+          "aside-section-container mb-4",
+          "top-content-cta container-lined p-2 max-w-[300px] font-sans text-color-text !max-w-none",
+          "max-h-full modal__wrapper overflow-auto p-0 bg-color-surface max-w-[1128px] min-h-[160px] relative scale-[0.25] shadow-sm shadow-color-border-faint transition-[transform] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] duration-[0.33s] focus:outline-0 w-[1128px] mamabear:w-[744px] babybear:w-[360px] rounded-md"
+        ],
+        "has_join_or_signin_cta_in_html": true,
+        "has_member_urn_in_html": false,
+        "has_email_pattern_in_html": false
+      },
+      "stopped_immediately_on_wall": false
+    },
+    "linkedin_robots_txt": {
+      "url": "https://www.linkedin.com/robots.txt",
+      "attempts": 1,
+      "status_code": 200,
+      "headers": {
+        "content-type": "text/plain",
+        "cf-ray": "a67beaeb0d1ec46f-DEL",
+        "cache-control": "max-age=604800, private",
+        "server": "cloudflare",
+        "x-li-uuid": "AAZiReb84V/LQYnhQJacow==",
+        "x-li-fabric": "prod-ltx1",
+        "x-li-pop": "cf-prod-ltx1-x",
+        "x-li-proto": "http/1.1"
+      },
+      "total_lines": 4947,
+      "key_user_agent_rules_excerpt": [
+        "User-agent: Googlebot",
+        "Disallow: /addContacts*",
+        "Disallow: /addressBookExport*",
+        "Disallow: /ambry",
+        "Disallow: /analytics/",
+        "Disallow: /answers*",
+        "Disallow: /authwall",
+        "Disallow: /badges/profile/create",
+        "Disallow: /cap/",
+        "Disallow: /chat/",
+        "Disallow: /checkpoint/",
+        "Disallow: /companyDir*",
+        "Disallow: /connections*",
+        "Disallow: /csp/",
+        "Disallow: /e/",
+        "Disallow: /edurec*",
+        "Disallow: /embed/feed/update/",
+        "Disallow: /endorsements",
+        "Disallow: /feed/update/",
+        "Disallow: /find/",
+        "Disallow: /fizzy/admin",
+        "Disallow: /groups/",
+        "Disallow: /groupAnswers*",
+        "Disallow: /groupSharingMsg*",
+        "Disallow: /inviteFromProfile*",
+        "Disallow: /inviteMany*",
+        "Disallow: /jobs?runSearch*",
+        "Disallow: /jobs/view/externalApply/",
+        "Disallow: /jobs-guest/",
+        "Disallow: /api/jobPostings/jobs*",
+        "Disallow: /jsearch*",
+        "Disallow: /job-apply/",
+        "Disallow: /learning*?auth=true",
+        "Disallow: /learning*&auth=true",
+        "Disallow: /learning/articles/",
+        "Disallow: /learning/certificates/",
+        "Disallow: /learning/embed/",
+        "Disallow: /learning/events/",
+        "Disallow: /learning/instructors?",
+        "Disallow: /learning/instructors$",
+        "Disallow: /learning/instructors/",
+        "Disallow: /learning/login*?redirect=",
+        "Disallow: /learning/login*&redirect=",
+        "Disallow: /learning/me?",
+        "Disallow: /learning/me$",
+        "Disallow: /learning/me/",
+        "Disallow: /learning/memberbinding?",
+        "Disallow: /learning/memberbinding$",
+        "Disallow: /learning/memberbinding/",
+        "Disallow: /learning/search?",
+        "Disallow: /learning/search$",
+        "Disallow: /learning/search/",
+        "Disallow: /learning/settings?",
+        "Disallow: /learning/settings$",
+        "Disallow: /learning/settings/",
+        "Disallow: /lite/",
+        "Disallow: /li/track",
+        "Disallow: /mbox*",
+        "Disallow: /me/",
+        "Disallow: /memberInvite*",
+        "Disallow: /messaging/",
+        "Disallow: /mob/tracking",
+        "Disallow: /mwlite/",
+        "Disallow: /msgToConns*",
+        "Disallow: /myprofile*",
+        "Disallow: /network",
+        "Disallow: /newsArticle*",
+        "Disallow: /news?viewArticle*",
+        "Disallow: /nus-trk*",
+        "Disallow: /oauth/v2/*",
+        "Disallow: /oauth2/v2/*",
+        "Disallow: /organization-guest/",
+        "Disallow: /osview/",
+        "Disallow: /otherContacts",
+        "Disallow: /pages-extensions/FollowCompany*",
+        "Disallow: /people/iweReconnectAction",
+        "Disallow: /platform-telemetry/",
+        "Disallow: /ppl/",
+        "Disallow: /profile/",
+        "Disallow: /profile/view"
+      ]
+    },
+    "common_crawl_cdx_index": {
+      "collinfo_url": "https://index.commoncrawl.org/collinfo.json",
+      "probes": [
+        {
+          "label": "latest_specific_public_profile",
+          "cdx_endpoint": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
+          "query_params_redacted": {
+            "url": "https://www.linkedin.com/in/[REDACTED]",
+            "output": "json",
+            "limit": "5"
+          },
+          "attempts": 1,
+          "status_code": 404,
+          "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "record_count": 0,
+          "body_summary": "{\"message\": \"No Captures found for: https://www.linkedin.com/in/[REDACTED]\"}"
+        },
+        {
+          "label": "latest_prefix_linkedin_in_status200",
+          "cdx_endpoint": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
+          "query_params_redacted": {
+            "url": "https://www.linkedin.com/in/",
+            "matchType": "prefix",
+            "filter": "status:200",
+            "output": "json",
+            "limit": "5"
+          },
+          "attempts": 1,
+          "status_code": 404,
+          "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "record_count": 0,
+          "body_summary": "{\"message\": \"No Captures found for: https://www.linkedin.com/in/\"}"
+        },
+        {
+          "label": "latest_linkedin_robots_txt",
+          "cdx_endpoint": "https://index.commoncrawl.org/CC-MAIN-2026-47-index",
+          "query_params_redacted": {
+            "url": "https://www.linkedin.com/robots.txt",
+            "output": "json",
+            "limit": "5"
+          },
+          "attempts": 1,
+          "status_code": 200,
+          "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "text/x-ndjson"
+          },
+          "record_count": 5,
+          "observed_captured_status_counts": {
+            "200": 5
+          },
+          "observed_mime_counts": {
+            "text/plain": 5
+          },
+          "sample_records_redacted": [
+            {
+              "url_redacted": "https://www.linkedin.com/robots.txt",
+              "timestamp": "20261106130818",
+              "status": "200",
+              "mime": "text/plain",
+              "length": "4207"
+            },
+            {
+              "url_redacted": "https://www.linkedin.com/robots.txt",
+              "timestamp": "20261106153326",
+              "status": "200",
+              "mime": "text/plain",
+              "length": "4205"
+            },
+            {
+              "url_redacted": "https://www.linkedin.com/robots.txt",
+              "timestamp": "20261106195729",
+              "status": "200",
+              "mime": "text/plain",
+              "length": "4222"
+            },
+            {
+              "url_redacted": "https://www.linkedin.com/robots.txt",
+              "timestamp": "20261106213553",
+              "status": "200",
+              "mime": "text/plain",
+              "length": "4222"
+            },
+            {
+              "url_redacted": "https://www.linkedin.com/robots.txt",
+              "timestamp": "20261107021939",
+              "status": "200",
+              "mime": "text/plain",
+              "length": "4225"
+            }
+          ]
+        },
+        {
+          "label": "older_2024_specific_public_profile",
+          "cdx_endpoint": "https://index.commoncrawl.org/CC-MAIN-2024-51-index",
+          "query_params_redacted": {
+            "url": "https://www.linkedin.com/in/[REDACTED]",
+            "output": "json",
+            "limit": "5"
+          },
+          "attempts": 2,
+          "status_code": 502,
+          "headers": {
+            "server": "nginx/1.31.11",
+            "content-type": "text/html",
+            "content-length": "158"
+          },
+          "record_count": 0,
+          "body_summary": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.31.11</center>\r\n</body>\r\n</html>\r\n"
+        }
+      ],
+      "collinfo_attempts": 1,
+      "collinfo_status_code": 200,
+      "total_collections_available": 130,
+      "latest_collection": {
+        "id": "CC-MAIN-2026-47",
+        "name": "November 2026 Index",
+        "cdx_api": "https://index.commoncrawl.org/CC-MAIN-2026-47-index"
+      },
+      "older_comparison_collection": {
+        "id": "CC-MAIN-2024-51",
+        "name": "December 2024 Index",
+        "cdx_api": "https://index.commoncrawl.org/CC-MAIN-2024-51-index"
+      }
+    },
+    "wayback_machine_cdx_api": {
+      "endpoint": "https://web.archive.org/cdx/search/cdx",
+      "query_url_redacted": "https://www.linkedin.com/in/[REDACTED]",
+      "subqueries": [
+        {
+          "label": "any_status",
+          "attempts": 1,
+          "status_code": 200,
+          "headers": {
+            "server": "nginx",
+            "content-type": "application/json",
+            "set-cookie-names": "wb-cdx-nomatch-SERVER"
+          },
+          "record_count": 5,
+          "columns": [
+            "timestamp",
+            "original",
+            "statuscode",
+            "mimetype"
+          ],
+          "sample_rows_redacted": [
+            [
+              "20191012123453",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "-",
+              "warc/revisit"
+            ],
+            [
+              "20191014010414",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "-",
+              "warc/revisit"
+            ],
+            [
+              "20191022233622",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "-",
+              "warc/revisit"
+            ],
+            [
+              "20191213080827",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "-",
+              "warc/revisit"
+            ],
+            [
+              "20201104121326",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "999",
+              "text/html"
+            ]
+          ]
+        },
+        {
+          "label": "status_200_only",
+          "attempts": 1,
+          "status_code": 200,
+          "headers": {
+            "server": "nginx",
+            "content-type": "application/json"
+          },
+          "record_count": 5,
+          "columns": [
+            "timestamp",
+            "original",
+            "statuscode",
+            "mimetype"
+          ],
+          "sample_rows_redacted": [
+            [
+              "20231215210611",
+              "https://www.linkedin.com/in/[REDACTED]",
+              "200",
+              "text/html"
+            ],
+            [
+              "20240205085116",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "200",
+              "text/html"
+            ],
+            [
+              "20240404114253",
+              "https://www.linkedin.com/in/[REDACTED]",
+              "200",
+              "text/html"
+            ],
+            [
+              "20241128232215",
+              "https://www.linkedin.com/in/[REDACTED]",
+              "200",
+              "text/html"
+            ],
+            [
+              "20241210030234",
+              "https://www.linkedin.com/in/[REDACTED]/",
+              "200",
+              "text/html"
+            ]
+          ]
+        }
+      ]
+    },
+    "wikidata_p6634_sparql": {
+      "endpoint": "https://query.wikidata.org/sparql",
+      "property": "P6634 (LinkedIn personal profile ID)",
+      "attempts": 1,
+      "status_code": 403,
+      "headers": {
+        "content-length": "141",
+        "content-type": "text/plain",
+        "server": "HAProxy",
+        "x-cache": "cp5018 int"
+      },
+      "body_summary": "Please respect our robot policy https://w.wiki/4wJS when crawling us. Contact bot-traffic@wikimedia.org if you need higher volumes. (30224bb)"
+    }
+  },
+  "limitations": [
+    "Unauthenticated HTTP GET without cookies, proxies, or User-Agent spoofing.",
+    "Single-profile guest probe reflects only one high-profile public executive page, not general LinkedIn coverage or rate-limit durability.",
+    "Stopped immediately upon HTTP 999 / authwall / challenge without circumvention.",
+    "No paid third-party data APIs or Bright Data services queried."
+  ]
+}

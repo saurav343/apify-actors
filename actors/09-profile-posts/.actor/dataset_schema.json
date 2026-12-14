@@ -1,0 +1,268 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Posts result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "posts": {
+            "items": {
+              "properties": {
+                "article": {
+                  "description": "Optional field from the supplied record.",
+                  "properties": {
+                    "subtitle": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "thumbnail": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "title": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "url": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "author": {
+                  "properties": {
+                    "first_name": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "headline": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "last_name": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "profile_picture": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "document": {
+                  "description": "Optional field from the supplied record.",
+                  "properties": {
+                    "page_count": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "thumbnail": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "title": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "url": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "full_urn": {
+                  "description": "Optional field from the supplied record."
+                },
+                "media": {
+                  "description": "Optional field from the supplied record.",
+                  "properties": {
+                    "images": {
+                      "description": "Optional field from the supplied record.",
+                      "items": {
+                        "description": "Optional field from the supplied record.",
+                        "properties": {
+                          "height": {
+                            "description": "Optional field from the supplied record."
+                          },
+                          "url": {
+                            "description": "Optional field from the supplied record."
+                          },
+                          "width": {
+                            "description": "Optional field from the supplied record."
+                          }
+                        }
+                      }
+                    },
+                    "thumbnail": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "type": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "url": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "post_type": {
+                  "description": "Optional field from the supplied record."
+                },
+                "posted_at": {
+                  "properties": {
+                    "date": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "relative": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "timestamp": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "reshared_post": {
+                  "description": "Optional field from the supplied record.",
+                  "properties": {
+                    "author": {
+                      "description": "Optional field from the supplied record.",
+                      "properties": {
+                        "first_name": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "headline": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "last_name": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "profile_picture": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "profile_url": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "username": {
+                          "description": "Optional field from the supplied record."
+                        }
+                      }
+                    },
+                    "media": {
+                      "description": "Optional field from the supplied record.",
+                      "properties": {
+                        "thumbnail": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "type": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "url": {
+                          "description": "Optional field from the supplied record."
+                        }
+                      }
+                    },
+                    "post_type": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "posted_at": {
+                      "description": "Optional field from the supplied record.",
+                      "properties": {
+                        "date": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "relative": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "timestamp": {
+                          "description": "Optional field from the supplied record."
+                        }
+                      }
+                    },
+                    "stats": {
+                      "description": "Optional field from the supplied record.",
+                      "properties": {
+                        "celebrate": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "comments": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "insight": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "like": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "love": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "reposts": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "support": {
+                          "description": "Optional field from the supplied record."
+                        },
+                        "total_reactions": {
+                          "description": "Optional field from the supplied record."
+                        }
+                      }
+                    },
+                    "text": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "url": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "urn": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "stats": {
+                  "description": "Optional field from the supplied record.",
+                  "properties": {
+                    "celebrate": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "comments": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "insight": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "like": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "love": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "reposts": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "support": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "total_reactions": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                },
+                "url": {
+                  "description": "Optional field from the supplied record."
+                }
+              }
+            }
+          },
+          "pagination_token": {
+            "description": "Local continuation cursor. Null indicates exhaustion or automatic batch mode."
+          }
+        }
+      }
+    }
+  },
+  "views": {}
+}

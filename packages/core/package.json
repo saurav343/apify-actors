@@ -1,0 +1,18 @@
+{
+  "name": "@linkedin-actors/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime": "./src/runtime.ts",
+    "./profile-identifier": "./src/profile-identifier.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "parse5": "7.3.0"
+  },
+  "devDependencies": {
+    "apify": "4.0.0"
+  }
+}

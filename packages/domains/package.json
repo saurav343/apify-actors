@@ -1,0 +1,14 @@
+{
+  "name": "@linkedin-actors/domains",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./profiles": "./src/profiles.ts",
+    "./companies": "./src/companies.ts",
+    "./posts": "./src/posts.ts",
+    "./jobs": "./src/jobs.ts",
+    "./engagement": "./src/engagement.ts"
+  },
+  "dependencies": { "@linkedin-actors/core": "0.1.0" }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "_evidence_note": "Synthetic fixture output from cloud run rdBZDfU5B1PHuGX9c (Dataset lc9wnXjB9oBkmVBFg). NOT live LinkedIn data.",
+    "input": "example-user",
+    "identifierType": "username",
+    "username": "example-user",
+    "urn": null,
+    "profileUrl": "https://www.linkedin.com/in/example-user/",
+    "firstName": "Aarav",
+    "lastName": "Sharma",
+    "fullName": "Aarav Sharma",
+    "headline": "Senior Software Engineer",
+    "about": "Python and backend systems engineer building reliable data pipelines.",
+    "location": "New Delhi, Delhi, India",
+    "profilePicture": "https://example.com/avatars/aarav-sharma.jpg",
+    "email": null,
+    "experience": [
+      {
+        "companyName": "Example Technologies",
+        "companyUrl": "https://www.linkedin.com/company/example-technologies/",
+        "title": "Senior Software Engineer",
+        "employmentType": null,
+        "location": "New Delhi, India",
+        "startDate": "2023-03",
+        "endDate": null,
+        "description": "Architecting Python async microservices and ETL actors."
+      },
+      {
+        "companyName": "Sample Cloud Labs",
+        "companyUrl": null,
+        "title": "Backend Developer",
+        "employmentType": null,
+        "location": "Bengaluru, India",
+        "startDate": "2020-07",
+        "endDate": "2023-02",
+        "description": null
+      }
+    ],
+    "education": [
+      {
+        "schoolName": "Example Institute of Technology",
+        "schoolUrl": "https://www.linkedin.com/school/example-it/",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "startDate": "2016",
+        "endDate": "2020"
+      }
+    ],
+    "skills": [
+      "Python",
+      "AsyncIO",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Developer - Associate",
+        "authority": "Amazon Web Services",
+        "issuedDate": "2024-01",
+        "credentialUrl": null
+      }
+    ],
+    "languages": [
+      {
+        "name": "English",
+        "proficiency": "Full professional proficiency"
+      },
+      {
+        "name": "Hindi",
+        "proficiency": "Native or bilingual proficiency"
+      }
+    ],
+    "source": "fixture",
+    "status": "success",
+    "extractedAt": "2026-12-10T08:37:22.436398+00:00"
+  }
+]

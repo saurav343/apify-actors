@@ -1,0 +1,49 @@
+{
+  "buildNumber": "0.1.48",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "15-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "job_id": [
+          "{{job_a_id}}",
+          "{{job_b_id}}"
+        ]
+      },
+      "goal": "Small positive smoke test against the authorized reference. Verify title, employer, description, location and any salary against employer records. Differentiate withdrawn or expired jobs.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "job_id": [
+          "{{job_a_id}}"
+        ]
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "15-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "job_id": []
+      },
+      "goal": "Check empty job-ID array validation.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "job_id": []
+  }
+}

@@ -1,0 +1,1969 @@
+{
+  "version": "0.1.0",
+  "actors": [
+    {
+      "number": 1,
+      "actorName": "scoped-profile-detail",
+      "title": "Scoped Profile Details",
+      "implementationPath": "actors/01-profile-detail",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-detail",
+      "workstream": "profiles",
+      "supportedCapabilities": [
+        "Read one authorized profile and emit the supplied basic_info and profile sections. Supplied HTML can provide a subset of these fields."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "556f8ed43c4b77b78994caa617df76e4920ff9e03fa8eab244c82d52bef77bce",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-detail",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "01-profile-detail",
+        "capability": "profile_details",
+        "reference": {
+          "folder": "API MESTRO/output structure actor2",
+          "competitorId": "apimaestro/linkedin-profile-detail"
+        },
+        "selectors": "Member URL, username or permitted Person ID",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live profile history, extended fields, and per-member batch completeness."
+        ],
+        "remainingBlockers": [
+          "Approved member profile read access, consent and verified URL-to-Person-ID resolution for each requested member."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/01-profile-detail/actor.ts",
+          "handler": "packages/domains/src/profiles.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 4,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "EXPECTED_MISSING_RECORD_ERROR",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/01-profile-detail/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 2,
+      "actorName": "scoped-company-detail",
+      "title": "Scoped Company Details",
+      "implementationPath": "actors/02-company-detail",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-company-detail",
+      "workstream": "companies",
+      "supportedCapabilities": [
+        "Look up company identifiers in an authorized company collection and return available company attributes."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "b62d4de87a5a23cf216be04fe520c6740b1126d996fd83a0acd80ce0bf60830b",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-company-detail",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 14,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "02-company-detail",
+        "capability": "company_details",
+        "reference": {
+          "folder": "API MESTRO/output structure actor12",
+          "competitorId": "apimaestro/linkedin-company-detail"
+        },
+        "selectors": "Company URLs, slugs or organization IDs",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Full company fields, funding and employee counts need source coverage beyond basic lookup."
+        ],
+        "remainingBlockers": [
+          "Approved Organization Lookup access. A qualifying organization role is needed for restricted fields."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/02-company-detail/actor.ts",
+          "handler": "packages/domains/src/companies.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 1,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The managed-Page probe required an organization ID even with the company Page URL.",
+              "fix": "Resolve one exact organization through granted Organization Lookup and check the Page role before reading posts.",
+              "retest": "SYNTHETIC_TEST_PASSED",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/page-lookup-before.json",
+                "after": "test-results/actor-input-acceptance/page-lookup-after.json"
+              },
+              "coverage": "Optional managed-Page diagnostic"
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/02-company-detail/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 3,
+      "actorName": "scoped-profile-search",
+      "title": "Scoped Profile Search",
+      "implementationPath": "actors/03-profile-search",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-search-scraper",
+      "workstream": "profiles",
+      "supportedCapabilities": [
+        "Filter an authorized profile collection by first name, last name, location or current title."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "d13ea09d7af914d92f205226e1ff3ae3f1aed5a757aaa620b0c357e6c1076517",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-search",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "03-profile-search",
+        "capability": "profile_search",
+        "reference": {
+          "folder": "API MESTRO/output structure actor17",
+          "competitorId": "apimaestro/linkedin-profile-search-scraper"
+        },
+        "selectors": "Name, location and current job title filters",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Cross-member discovery, ranking, completeness and upstream paging."
+        ],
+        "remainingBlockers": [
+          "A permitted searchable member corpus or an approved search integration covering these filters and export."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/03-profile-search/actor.ts",
+          "handler": "packages/domains/src/profiles.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 3,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/03-profile-search/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 4,
+      "actorName": "scoped-company-search",
+      "title": "Scoped Company Search",
+      "implementationPath": "actors/04-company-search",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-companies-search-scraper",
+      "workstream": "companies",
+      "supportedCapabilities": [
+        "Search authorized companies by keyword and filter by location, industry or employee count range."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "ef5587621e8df9620dbf2b45ea0c67fe97148318132133705e73ad994c3d30d2",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-company-search",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "04-company-search",
+        "capability": "company_search",
+        "reference": {
+          "folder": "API MESTRO/output structure actor18",
+          "competitorId": "apimaestro/linkedin-companies-search-scraper"
+        },
+        "selectors": "Keyword, industry, location, size and page controls",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Keyword discovery, platform ranking and live filter coverage."
+        ],
+        "remainingBlockers": [
+          "A permitted organization search source covering those filters and pagination. Exact vanity-name lookup provides a narrower scope."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/04-company-search/actor.ts",
+          "handler": "packages/domains/src/companies.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 1,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/04-company-search/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 5,
+      "actorName": "scoped-profile-batch",
+      "title": "Scoped Profile Batch",
+      "implementationPath": "actors/05-profile-batch",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+      "workstream": "profiles",
+      "supportedCapabilities": [
+        "Match multiple authorized profile identifiers and retain each matched profile's available sections."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "08a04d3b7c1c87bafcea8fb6ce8f5b5289e2a2040a36a86b674d8e917496a5a2",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-batch",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 9,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "05-profile-batch",
+        "capability": "profile_details",
+        "reference": {
+          "folder": "API MESTRO/output structure actor6",
+          "competitorId": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required"
+        },
+        "selectors": "Member URL, username or permitted Person ID",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live profile history, extended fields, and per-member batch completeness."
+        ],
+        "remainingBlockers": [
+          "Approved member profile read access, consent and verified URL-to-Person-ID resolution for each requested member."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/05-profile-batch/actor.ts",
+          "handler": "packages/domains/src/profiles.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 5,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/05-profile-batch/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 6,
+      "actorName": "scoped-profile-full-sections",
+      "title": "Scoped Profile Sections",
+      "implementationPath": "actors/06-profile-full-sections",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper",
+      "workstream": "profiles",
+      "supportedCapabilities": [
+        "Return available profile sections, with localized fields when the authorized record supplies the requested locale."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "db8b80ce5e630dba544b0155ba0749e56719865ede749e49b2d7d2bd58a7ce6a",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-full-sections",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "06-profile-full-sections",
+        "capability": "profile_full_sections",
+        "reference": {
+          "folder": "API MESTRO/output structure actor9",
+          "competitorId": "apimaestro/linkedin-profile-full-sections-scraper"
+        },
+        "selectors": "Multiple member identifiers and optional locale",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Full experience and education, skills, recommendations, languages, and upstream localized fields."
+        ],
+        "remainingBlockers": [
+          "Consented full-section member access, or approved portability access for eligible members with suitable field and export permissions."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/06-profile-full-sections/actor.ts",
+          "handler": "packages/domains/src/profiles.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 5,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/06-profile-full-sections/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 7,
+      "actorName": "scoped-company-employees",
+      "title": "Scoped Company Employee Lookup",
+      "implementationPath": "actors/07-company-employees",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies",
+      "workstream": "companies",
+      "supportedCapabilities": [
+        "Search an authorized roster by company and job title and limit the matching employee results."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "aeffce9812212d578c3ca2d4e44c6e94bad4c4d3256783ff45bb515eb1fc6caa",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-company-employees",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "07-company-employees",
+        "capability": "company_employees",
+        "reference": {
+          "folder": "API MESTRO/output structure actor14",
+          "competitorId": "apimaestro/linkedin-company-employees-scraper-no-cookies"
+        },
+        "selectors": "Company identifier and job title or result limit",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live employee enumeration, role filters over a real roster, and coverage of current affiliations."
+        ],
+        "remainingBlockers": [
+          "Authorized person-level employee roster data with verified employment and permission to retain and export it."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/07-company-employees/actor.ts",
+          "handler": "packages/domains/src/companies.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 1,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/07-company-employees/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 8,
+      "actorName": "scoped-company-posts-batch",
+      "title": "Scoped Company Post Batch",
+      "implementationPath": "actors/08-company-posts-batch",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+      "workstream": "posts",
+      "supportedCapabilities": [
+        "Group recent supplied posts by requested company and apply the result limit to each company."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "9bee84b71e49dc7751431c959f333bc3ab2dfbd174791e720b6d75eb24309438",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-company-posts-batch",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "08-company-posts-batch",
+        "capability": "company_posts",
+        "reference": {
+          "folder": "API MESTRO/output structure actor16",
+          "competitorId": "apimaestro/linkedin-company-posts-batch-scraper-no-cookies"
+        },
+        "selectors": "Company identifiers with single or batch paging and limits",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Real post retrieval, upstream continuation, media availability, and per-company batch limits."
+        ],
+        "remainingBlockers": [
+          "Approved Community Management app, appropriate page role and organization social-read permission for each organization."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/08-company-posts-batch/actor.ts",
+          "handler": "packages/domains/src/posts.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 1,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            },
+            {
+              "symptom": "The managed-Page probe required an organization ID even with the company Page URL.",
+              "fix": "Resolve one exact organization through granted Organization Lookup and check the Page role before reading posts.",
+              "retest": "SYNTHETIC_TEST_PASSED",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/page-lookup-before.json",
+                "after": "test-results/actor-input-acceptance/page-lookup-after.json"
+              },
+              "coverage": "Optional managed-Page diagnostic"
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/08-company-posts-batch/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 9,
+      "actorName": "scoped-profile-posts",
+      "title": "Scoped Profile Posts",
+      "implementationPath": "actors/09-profile-posts",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-posts",
+      "workstream": "posts",
+      "supportedCapabilities": [
+        "Read posts associated with an authorized profile, using a page token or requested total."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "37c85110a79b9a5cd35577ecd96c4225cde1d6661f36a571b79bcbc32ba3fcc9",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-posts",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 69,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "09-profile-posts",
+        "capability": "member_posts",
+        "reference": {
+          "folder": "API MESTRO/output structure actor1",
+          "competitorId": "apimaestro/linkedin-profile-posts"
+        },
+        "selectors": "Profile identifiers with per-profile limits and supported pagination",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Real member post retrieval, upstream cursors and multi-member collection scope."
+        ],
+        "remainingBlockers": [
+          "Restricted authenticated member-feed read approval, consent, and a verified mapping from profile selector to authorized Person URN."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/09-profile-posts/actor.ts",
+          "handler": "packages/domains/src/posts.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 4,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/09-profile-posts/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 10,
+      "actorName": "scoped-mass-profile-posts",
+      "title": "Scoped Profile Post Batch",
+      "implementationPath": "actors/10-mass-profile-posts",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper",
+      "workstream": "posts",
+      "supportedCapabilities": [
+        "Process multiple authorized profile selectors with a separate post limit per profile."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "324bd3079c63ab7b174858d1082f13fef4e40ce396b72cda9f0969ee4c397eed",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-mass-profile-posts",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 19,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "10-mass-profile-posts",
+        "capability": "member_posts",
+        "reference": {
+          "folder": "API MESTRO/output structure actor3",
+          "competitorId": "apimaestro/linkedin-batch-profile-posts-scraper"
+        },
+        "selectors": "Profile identifiers with per-profile limits and supported pagination",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Real member post retrieval, upstream cursors and multi-member collection scope."
+        ],
+        "remainingBlockers": [
+          "Restricted authenticated member-feed read approval, consent, and a verified mapping from profile selector to authorized Person URN."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/10-mass-profile-posts/actor.ts",
+          "handler": "packages/domains/src/posts.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 6,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/10-mass-profile-posts/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 11,
+      "actorName": "scoped-posts-search",
+      "title": "Scoped Post Search",
+      "implementationPath": "actors/11-posts-search",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies",
+      "workstream": "posts",
+      "supportedCapabilities": [
+        "Search authorized posts by keywords and supplied author or company filters. Sort by date or local relevance."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "a1ac840f391430f0443529f4899bd8673e5201b93f52c52691e804d77833c1e8",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-posts-search",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "11-posts-search",
+        "capability": "post_search",
+        "reference": {
+          "folder": "API MESTRO/output structure actor4",
+          "competitorId": "apimaestro/linkedin-posts-search-scraper-no-cookies"
+        },
+        "selectors": "Keyword, date, author, company and industry filters",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Network-wide discovery, rank behavior, and upstream filters and pagination."
+        ],
+        "remainingBlockers": [
+          "A permitted searchable LinkedIn post index with the requested scope, fields and export rights."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/11-posts-search/actor.ts",
+          "handler": "packages/domains/src/posts.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 4,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/11-posts-search/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 12,
+      "actorName": "scoped-company-posts",
+      "title": "Scoped Company Posts",
+      "implementationPath": "actors/12-company-posts",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-company-posts",
+      "workstream": "posts",
+      "supportedCapabilities": [
+        "List an authorized company's posts with recent or engagement ordering and page limits."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "6b14bbd350e7ec224eac916183082489a3f3cb5a4219086732cb3516f020dd8f",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-company-posts",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "12-company-posts",
+        "capability": "company_posts",
+        "reference": {
+          "folder": "API MESTRO/output structure actor5",
+          "competitorId": "apimaestro/linkedin-company-posts"
+        },
+        "selectors": "Company identifiers with single or batch paging and limits",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Real post retrieval, upstream continuation, media availability, and per-company batch limits."
+        ],
+        "remainingBlockers": [
+          "Approved Community Management app, appropriate page role and organization social-read permission for each organization."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/12-company-posts/actor.ts",
+          "handler": "packages/domains/src/posts.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 1,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The managed-Page probe required an organization ID even with the company Page URL.",
+              "fix": "Resolve one exact organization through granted Organization Lookup and check the Page role before reading posts.",
+              "retest": "SYNTHETIC_TEST_PASSED",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/page-lookup-before.json",
+                "after": "test-results/actor-input-acceptance/page-lookup-after.json"
+              },
+              "coverage": "Optional managed-Page diagnostic"
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/12-company-posts/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 13,
+      "actorName": "scoped-post-detail",
+      "title": "Scoped Post Details",
+      "implementationPath": "actors/13-post-detail",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-post-detail",
+      "workstream": "posts",
+      "supportedCapabilities": [
+        "Match supplied activity links or IDs to authorized post records and emit post, author, media and engagement fields."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "3c0abbdc769b1bb9aa07ec47bd6e71c47e457486c9b1a7287d6c3b78eb879cc1",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-post-detail",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 24,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "13-post-detail",
+        "capability": "post_details",
+        "reference": {
+          "folder": "API MESTRO/output structure actor13",
+          "competitorId": "apimaestro/linkedin-post-detail"
+        },
+        "selectors": "Post URLs, numeric IDs or supported URNs",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live post content, full media or reshare metadata, and missing-post behavior."
+        ],
+        "remainingBlockers": [
+          "Approved post-read access within the granted member or organization scope and verified public URL-to-post-URN resolution."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/13-post-detail/actor.ts",
+          "handler": "packages/domains/src/posts.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 2,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/13-post-detail/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 14,
+      "actorName": "scoped-jobs-search",
+      "title": "Scoped Job Search",
+      "implementationPath": "actors/14-jobs-search",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-jobs-scraper-api",
+      "workstream": "jobs",
+      "supportedCapabilities": [
+        "Filter authorized jobs by keyword, location, employer, workplace, experience or available application attributes."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "f52d2be04b8a31f8a3670ecee5294b5791ad76ad5f58b7e1f1e91cd3d5d9db61",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-jobs-search",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "14-jobs-search",
+        "capability": "job_search",
+        "reference": {
+          "folder": "API MESTRO/output structure actor15",
+          "competitorId": "apimaestro/linkedin-jobs-scraper-api"
+        },
+        "selectors": "Keywords, company, location, workplace, date and application filters",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Actual LinkedIn job discovery, ranking, pagination and application filter accuracy."
+        ],
+        "remainingBlockers": [
+          "A permitted LinkedIn jobs search source covering job IDs, filters and downstream use. Job Posting API approval alone does not establish this access."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/14-jobs-search/actor.ts",
+          "handler": "packages/domains/src/jobs.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 4,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/14-jobs-search/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 15,
+      "actorName": "scoped-job-detail",
+      "title": "Scoped Job Details",
+      "implementationPath": "actors/15-job-detail",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-job-detail",
+      "workstream": "jobs",
+      "supportedCapabilities": [
+        "Match an authorized job ID or job URL to its description, employer and available application data."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Permitted live acquisition of LinkedIn job listings remains unavailable."
+      ],
+      "artifactFingerprint": "858d17aa536c50917a47e2142833cb4c00bc9e09ca6ccf0ac392efd05bcfa03b",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-job-detail",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "alternativeSource": {
+        "source": "nyc_open_data",
+        "status": "VERIFIED",
+        "evidence": "test-results/nyc-open-data/live-test-results.json"
+      },
+      "linkedinProduct": {
+        "actorId": "15-job-detail",
+        "capability": "job_details",
+        "reference": {
+          "folder": "API MESTRO/output structure actor19",
+          "competitorId": "apimaestro/linkedin-job-detail"
+        },
+        "selectors": "LinkedIn job URLs or IDs in a batch",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live LinkedIn job details, Easy Apply, views and application statistics."
+        ],
+        "remainingBlockers": [
+          "A permitted read source that resolves LinkedIn listing IDs and covers display and export of job details."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/15-job-detail/actor.ts",
+          "handler": "packages/domains/src/jobs.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 2,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/15-job-detail/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 16,
+      "actorName": "scoped-profile-reactions",
+      "title": "Scoped Profile Reactions",
+      "implementationPath": "actors/16-profile-reactions",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-reactions",
+      "workstream": "engagement",
+      "supportedCapabilities": [
+        "Group supplied reaction activity by approved profile and apply the result limit per profile."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "8de8e76c72949d40272c126c577e486f2a9ec3947aa252c6072e80e911b52d36",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-reactions",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "16-profile-reactions",
+        "capability": "member_reactions",
+        "reference": {
+          "folder": "API MESTRO/output structure actor7",
+          "competitorId": "apimaestro/linkedin-profile-reactions"
+        },
+        "selectors": "Member URL, username or ID with a per-member limit",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Member-wide reaction discovery and genuine pagination tokens."
+        ],
+        "remainingBlockers": [
+          "Consented member activity access that enumerates reactions across the approved post scope."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/16-profile-reactions/actor.ts",
+          "handler": "packages/domains/src/engagement.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 5,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/16-profile-reactions/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 17,
+      "actorName": "scoped-post-reactions",
+      "title": "Scoped Post Reactions",
+      "implementationPath": "actors/17-post-reactions",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-post-reactions",
+      "workstream": "engagement",
+      "supportedCapabilities": [
+        "Match reactions to authorized post IDs, with reaction-type filtering and pagination."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "68a137662c08eb322509f59f67ad6d7f098d708386345d250bd2794b272515a2",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-post-reactions",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 8,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "17-post-reactions",
+        "capability": "post_reactions",
+        "reference": {
+          "folder": "API MESTRO/output structure actor8",
+          "competitorId": "apimaestro/linkedin-post-reactions"
+        },
+        "selectors": "Post URLs or IDs, reaction type, page and limit",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Actual reaction pagination, reactor completeness and live error behavior."
+        ],
+        "remainingBlockers": [
+          "Approved social-feed read permission for the post, its routable URN, and permission to export reactor fields."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/17-post-reactions/actor.ts",
+          "handler": "packages/domains/src/engagement.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 2,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/17-post-reactions/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 18,
+      "actorName": "scoped-profile-comments",
+      "title": "Scoped Profile Comments",
+      "implementationPath": "actors/18-profile-comments",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-profile-comments",
+      "workstream": "engagement",
+      "supportedCapabilities": [
+        "Group supplied comments by approved author and apply the limit per profile."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "1123673d0d6f98164c643651e043bd7daa6de25ec47f19e672e663adb0856d34",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-comments",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 21,
+        "sourceDependentPaths": [
+          "metadata",
+          "metadata.pagination_token"
+        ],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "18-profile-comments",
+        "capability": "member_comments",
+        "reference": {
+          "folder": "API MESTRO/output structure actor10",
+          "competitorId": "apimaestro/linkedin-profile-comments"
+        },
+        "selectors": "Profile URLs or usernames with a per-member limit",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Member-wide comment discovery and upstream comment metadata and cursor."
+        ],
+        "remainingBlockers": [
+          "Consented author-level access to comment activity across the approved scope, including parent post identity."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/18-profile-comments/actor.ts",
+          "handler": "packages/domains/src/engagement.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 5,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/18-profile-comments/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 19,
+      "actorName": "scoped-post-engagements",
+      "title": "Scoped Post Comments and Replies",
+      "implementationPath": "actors/19-post-engagements",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "workstream": "engagement",
+      "supportedCapabilities": [
+        "Reconstruct comment threads and page comment and reply rows linked by parent_comment_id."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "PARTIAL",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "a74e55b30645a7d770cae5c808c0d9b7211706d3334dd46367ae8ce86db735c9",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-post-engagements",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "localContractAudit": {
+        "status": "SYNTHETIC_TEST_PASSED",
+        "examplePathsReviewed": 18,
+        "sourceDependentPaths": [],
+        "evidence": "test-results/deep-contracts/adjudication.json"
+      },
+      "linkedinProduct": {
+        "actorId": "19-post-engagements",
+        "capability": "post_comments_and_replies",
+        "reference": {
+          "folder": "API MESTRO/output structure actor11",
+          "competitorId": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies"
+        },
+        "selectors": "Post URLs or IDs, sort order, page and limit",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "PARTIAL",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live reply traversal, ranking, page boundaries and participant fields."
+        ],
+        "remainingBlockers": [
+          "Approved social-feed read access to the post, comments and replies. Participant fields need permitted downstream use."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/19-post-engagements/actor.ts",
+          "handler": "packages/domains/src/engagement.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 2,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/19-post-engagements/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    },
+    {
+      "number": 20,
+      "actorName": "scoped-post-reshares",
+      "title": "Scoped Post Reshares",
+      "implementationPath": "actors/20-post-reshares",
+      "referenceActor": "https://apify.com/apimaestro/linkedin-post-reshares",
+      "workstream": "engagement",
+      "supportedCapabilities": [
+        "Return supplied reshares attributed to requested original posts with per-post pagination."
+      ],
+      "sourceStatus": "SYNTHETIC_TEST_PASSED",
+      "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+      "outputContractStatus": "UNKNOWN",
+      "unitTestStatus": "SYNTHETIC_TEST_PASSED",
+      "artifactStatus": "BUILD_READY",
+      "dockerBuildStatus": "NOT_RUN",
+      "dockerSmokeStatus": "NOT_RUN",
+      "dataSourceStatus": "BLOCKED",
+      "deploymentStatus": "NOT_DEPLOYED",
+      "liveVerificationStatus": "BLOCKED",
+      "productionStatus": "BLOCKED",
+      "actorId": null,
+      "consoleUrl": null,
+      "buildId": null,
+      "knownBlockers": [
+        "Independent authorized live acquisition has not been demonstrated."
+      ],
+      "artifactFingerprint": "669feceaf5fd72e36c416e6df027580798eed74ed665ef0d16680e82d2d7b861",
+      "artifactPath": "dist-actors/build-avIBWr/scoped-post-reshares",
+      "localApiStatus": "SYNTHETIC_TEST_PASSED",
+      "studioFormStatus": "SYNTHETIC_TEST_PASSED",
+      "linkedinProduct": {
+        "actorId": "20-post-reshares",
+        "capability": "post_reshares",
+        "reference": {
+          "folder": "API MESTRO/output structure actor20",
+          "competitorId": "apimaestro/linkedin-post-reshares"
+        },
+        "selectors": "Post URLs or IDs, page and limit",
+        "inputContractStatus": "SYNTHETIC_TEST_PASSED",
+        "outputContractStatus": "UNKNOWN",
+        "acquisitionStatus": "BLOCKED",
+        "processingStatus": "SYNTHETIC_TEST_PASSED",
+        "liveExecutionStatus": "BLOCKED",
+        "dataAccuracyStatus": "BLOCKED",
+        "exportStatus": "SYNTHETIC_TEST_PASSED",
+        "missingFeatures": [
+          "Live reverse reshare lookup, reposter metadata and upstream pagination."
+        ],
+        "remainingBlockers": [
+          "A permitted source that can enumerate reshares by original post across the required scope."
+        ],
+        "evidence": {
+          "normalizedContract": "audit/normalized-actor-contracts.json",
+          "references": "API MESTRO/reference-index.json",
+          "implementation": "actors/20-post-reshares/actor.ts",
+          "handler": "packages/domains/src/engagement.ts",
+          "localTests": "test-results/linkedin-scope/suite.json",
+          "browser": "test-results/linkedin-scope/browser/browser-report.json",
+          "acquisitionGate": "test-results/linkedin-scope/source-gate.json",
+          "exports": "test-results/linkedin-scope/exports/export-validation.json"
+        },
+        "authorizedInputAcceptance": {
+          "localStudioRequests": 2,
+          "localSelectorResponses": {
+            "http": 422,
+            "code": "LIVE_SOURCE_BLOCKED"
+          },
+          "emptyCollectionStatus": "LOCAL_HANDLER_RETURNED_EMPTY_OR_MISSING_ENVELOPE",
+          "acquisitionStatus": "BLOCKED",
+          "liveRecordsRetrieved": 0,
+          "dataAccuracyStatus": "BLOCKED",
+          "liveCompletenessStatus": "BLOCKED",
+          "liveExportStatus": "NOT_RUN",
+          "fixes": [
+            {
+              "symptom": "The local handler accepted a comma-separated array entry. Studio rejected valid URLs in that entry.",
+              "fix": "Validate each identifier in the supported fields and apply the cap to the expanded list.",
+              "retest": "PASSED_LOCAL_REGRESSION",
+              "evidence": {
+                "before": "test-results/actor-input-acceptance/batch-before.json",
+                "after": "test-results/actor-input-acceptance/batch-after.json"
+              }
+            }
+          ],
+          "evidence": {
+            "localInputsAndResponses": "test-results/actor-input-acceptance/studio-runs.json",
+            "acceptance": "test-results/actor-input-acceptance/actor-results.json",
+            "previousSyntheticOutput": "test-results/linkedin-scope/exports/20-post-reshares/response.json"
+          }
+        }
+      },
+      "standaloneStatus": "SYNTHETIC_TEST_PASSED"
+    }
+  ],
+  "deliveryMode": "local",
+  "studio": {
+    "entry": "Frontend/index.html",
+    "start": "npm run start:app",
+    "browserStatus": "SYNTHETIC_TEST_PASSED",
+    "evidence": "test-results/owner-profile-batch/browser-regressions/browser-report.json"
+  },
+  "independentProfilePilot": {
+    "status": "PARTIAL",
+    "actors": ["01-profile-detail", "05-profile-batch", "06-profile-full-sections"],
+    "source": "owner_portfolio_profile",
+    "distinctConsentedProfiles": 2,
+    "displayOnly": true,
+    "directLinkedInVerifiedActors": 0,
+    "testsPassed": 222,
+    "evidence": "test-results/owner-profile-batch/verification-summary.json"
+  },
+  "contractAudit": {
+    "status": "SYNTHETIC_TEST_PASSED",
+    "baselineTestsPreserved": 147,
+    "testsPassed": 168,
+    "lineCoverage": 96.71,
+    "branchCoverage": 85.01,
+    "parityMatrix": "audit/actor-reference-gap-matrix.json",
+    "normalizedContracts": "audit/normalized-actor-contracts.json",
+    "pathEvidence": "test-results/deep-contracts/adjudication.json",
+    "testEvidence": "test-results/deep-contracts/suite.json",
+    "standaloneEvidence": "test-results/standalone-summary.json",
+    "browserEvidence": "test-results/deep-contracts/browser/browser-report.json",
+    "exportEvidence": "test-results/deep-contracts/exports/export-validation.json"
+  },
+  "stablePreAcquisitionBaseline": "audit/baselines/pre-acquisition-168-tests.json",
+  "acquisitionPilot": {
+    "actor": "15-job-detail",
+    "source": "nyc_open_data",
+    "status": "VERIFIED",
+    "scope": "Two external NYC Jobs records through the local Actor Studio",
+    "linkedinStatus": "BLOCKED",
+    "evidence": "test-results/nyc-open-data/live-test-results.json",
+    "exports": "test-results/nyc-open-data/export-validation.json",
+    "tests": "test-results/nyc-open-data/suite.json",
+    "enabledByDefault": false,
+    "linkedinParity": "NOT_APPLICABLE"
+  },
+  "linkedinProduct": {
+    "status": "BLOCKED",
+    "verifiedActors": 0,
+    "actors": 20,
+    "baselineTestsPreserved": 174,
+    "testsPassed": 202,
+    "dashboard": "audit/linkedin-product-status.md",
+    "evidence": "test-results/linkedin-scope/source-gate.json",
+    "excludeExperimentalSources": true,
+    "authorizedInputAcceptance": {
+      "recordedAtUtc": "2026-12-12T21:35:20.478Z",
+      "actorsExercised": 20,
+      "studioRequests": 60,
+      "priorBaselineTestsPreserved": 174,
+      "testsPassed": 191,
+      "failed": 0,
+      "updatedBaselineTest": "FIXTURE-01 changed the expected consent statuses, retained fail-closed assertions, and added checks for pending grants.",
+      "liveVerifiedActors": 0,
+      "liveRecordsRetrieved": 0,
+      "localPerformance": {
+        "scope": "Chrome to loopback API elapsed time and Node test runner peak RSS. Browser subprocesses are outside the RSS measure.",
+        "medianMs": 24,
+        "p95Ms": 29,
+        "peakRssKiB": 154868
+      },
+      "referenceFilesSha256Verified": 40,
+      "standaloneSmokesPassed": 20,
+      "communityPreflight": "test-results/actor-input-acceptance/community-preflight.json",
+      "postUrlResolution": "test-results/actor-input-acceptance/post-resolution.json",
+      "evidence": "test-results/actor-input-acceptance/actor-results.json",
+      "report": "audit/actor-input-acceptance.md"
+    }
+  },
+  "communityManagementPilot": {
+    "status": "BLOCKED",
+    "adapterStatus": "STUDIO_TRANSPORT_TESTED_WITH_CONTROLLED_HTTP_FIXTURE",
+    "scope": "Actor 12 reads basic recent posts for one approved local managed Page, with display-only output.",
+    "actorCandidates": [
+      "02",
+      "08",
+      "12",
+      "13",
+      "17",
+      "19"
+    ],
+    "source": "linkedin_community_management",
+    "required": "Approved Community Management app, permitted use case, managed Page administrator consent and granted endpoint scopes.",
+    "probe": "scripts/probe-linkedin-community.ts",
+    "evidence": "test-results/end-to-end-investigation/managed-page/actor-12-controlled-browser.json",
+    "registeredFixtureRuns": "test-results/end-to-end-investigation/managed-page/all-actors/studio-runs.json",
+    "regressionTests": "test-results/end-to-end-investigation/managed-page/suite.json",
+    "baselineTestsPreserved": 191,
+    "liveRecordsRetrieved": 0,
+    "runbook": "research/data-acquisition/linkedin-community-pilot.md#actor-studio",
+    "productApproval": "OWNER_CONFIRMED",
+    "localPreflight": "test-results/end-to-end-investigation/managed-page/operator-preflight.json",
+    "grantedScopesAndPageRole": "UNVERIFIED",
+    "firstReadActor": "12-company-posts",
+    "firstReadPage": "https://www.linkedin.com/company/pashupatastra/",
+    "firstReadBlocker": "No operator OAuth credential configured for the approved app. Page scope and role still require verification.",
+    "pagesDataPortability": "DEFERRED"
+  }
+}

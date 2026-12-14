@@ -1,0 +1,19 @@
+{
+  "synthetic_cloud_run_rdBZDfU5B1PHuGX9c": {
+    "username": "example-user",
+    "includeEmail": false,
+    "dataSource": "fixture",
+    "allowFixtureFallback": true
+  },
+  "negative_live_auto_runs_eMZGHqy8VCf7IbBsp_and_ibhh3vYeR9airglL7": {
+    "username": "<REDACTED_REAL_LINKEDIN_URL>",
+    "includeEmail": false,
+    "dataSource": "auto",
+    "allowFixtureFallback": false
+  },
+  "negative_fixture_mismatch_run_jMVPbgfcdQ2k5Kmk2": {
+    "username": "amirreza-nasiri",
+    "includeEmail": false,
+    "dataSource": "fixture"
+  }
+}

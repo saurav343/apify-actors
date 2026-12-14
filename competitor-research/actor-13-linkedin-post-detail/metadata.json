@@ -1,0 +1,266 @@
+{
+  "serialNumber": 13,
+  "priority": "P3.5",
+  "deadline": "2026-12-13",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Post Data Scraper for LinkedIn | No Cookies",
+  "sheetDescription": "Retrieves detailed data for one or more posts, including content, author, media and engagement metrics. Used for post performance analysis.",
+  "slug": "linkedin-post-detail",
+  "apifyIdentifier": "apimaestro/linkedin-post-detail",
+  "actorId": "d0DhjXPjkkwm4W5xK",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-post-detail",
+  "title": "Post Data Scraper for LinkedIn | No Cookies",
+  "seoTitle": "LinkedIn Post Data Scraper \u2013 No Login Required",
+  "description": "Linkedin Posts Data Scraper: Extract detailed information from LinkedIn profiles including work experience, education history, and location details.",
+  "seoDescription": "Extract and scrape full details from any LinkedIn post without logging in. Get post text, author info, number of likes/comments, and all attached media in an easy-to-use structured format.",
+  "categories": [
+    "AI",
+    "LEAD_GENERATION",
+    "SOCIAL_MEDIA"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-04-08T17:26:29.740Z",
+  "modifiedAt": "2026-12-02T23:32:04.545Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "Vnc8oyfkDI2bSveKQ",
+      "finishedAt": "2026-12-02T23:31:59.028Z",
+      "buildNumberInt": 100019,
+      "buildNumber": "0.1.19"
+    }
+  },
+  "defaultBuild": {
+    "id": "Vnc8oyfkDI2bSveKQ",
+    "buildNumber": "0.1.19",
+    "finishedAt": "2026-12-02T23:31:59.028Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 19,
+    "totalRuns": 509006,
+    "totalUsers": 2378,
+    "totalUsers7Days": 236,
+    "totalUsers30Days": 479,
+    "totalUsers90Days": 1040,
+    "lastRunStartedAt": "2026-12-10T11:25:43.650Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 0,
+      "FAILED": 22,
+      "SUCCEEDED": 99253,
+      "TIMED-OUT": 13,
+      "TOTAL": 99288
+    },
+    "actorReviewCount": 3,
+    "actorReviewRating": 5,
+    "bookmarkCount": 36
+  },
+  "storeSummary": {
+    "id": "d0DhjXPjkkwm4W5xK",
+    "title": "Post Data Scraper for LinkedIn | No Cookies",
+    "name": "linkedin-post-detail",
+    "username": "apimaestro",
+    "description": "Linkedin Posts Data Scraper: Extract detailed information from LinkedIn profiles including work experience, education history, and location details.",
+    "pictureUrl": "https://images.apifyusercontent.com/JiBAsJHlTpj4zcR4aaacZ7RyeRn0dvIPW91ZRlKXMfg/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItZDBEaGpYUGpra3dtNFc1eEstcGtOQmxnaGQwai1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "BRAND_MONITORING",
+      "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+      "SOCIAL_MEDIA",
+      "B2B_AND_COMPANY_DATA",
+      "LINKEDIN",
+      "SOCIAL_POSTS",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Posts Data Scraper\n\nA LinkedIn post extraction Actor that scrapes detailed post-level data for content analysis and metadata indexing. It captures post text and creation timestamps, author profile information, engagement metrics (reaction breakdowns, comment and share counts), media assets and media metadata (images, video type and duration, thumbnails), post type and associated metadata. Designed for automated collection of structured post and author information from LinkedIn for analytics, monitoring, and content processing workflows; operates without requiring a user account for access.\n\n## Use cases\n\n- Extract complete post content and creation date for content analysis and archival  \n- Collect author profile details for attribution, profiling, or enrichment workflows  \n- Aggregate engagement statistics (reactions breakdown, comment counts, share counts) for social analytics and benchmarking  \n- Retrieve media assets and media metadata (images, videos, thumbnails, durations) for media cataloging or downstream processing  \n- Classify posts by type and metadata for filtering, tagging, or feed categorization",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 2378,
+      "totalRuns": 508977,
+      "totalUsers7Days": 236,
+      "totalUsers30Days": 479,
+      "totalUsers90Days": 1040,
+      "actorReviewRating": 5,
+      "actorReviewCount": 3
+    },
+    "url": "https://apify.com/apimaestro/linkedin-post-detail"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 5,
+      "reviewsCount": 3,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 3
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Posts Data Scraper\n\nA LinkedIn post extraction Actor that scrapes detailed post-level data for content analysis and metadata indexing. It captures post text and creation timestamps, author profile information, engagement metrics (reaction breakdowns, comment and share counts), media assets and media metadata (images, video type and duration, thumbnails), post type and associated metadata. Designed for automated collection of structured post and author information from LinkedIn for analytics, monitoring, and content processing workflows; operates without requiring a user account for access.\n\n## Use cases\n\n- Extract complete post content and creation date for content analysis and archival  \n- Collect author profile details for attribution, profiling, or enrichment workflows  \n- Aggregate engagement statistics (reactions breakdown, comment counts, share counts) for social analytics and benchmarking  \n- Retrieve media assets and media metadata (images, videos, thumbnails, durations) for media cataloging or downstream processing  \n- Classify posts by type and metadata for filtering, tagging, or feed categorization",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-04-08T17:47:01.181Z",
+      "startedAt": "2025-04-08T17:47:01.181Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-04-08T18:05:21.472Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-21T18:05:13.539Z",
+      "startedAt": "2026-01-21T18:05:13.539Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T08:30:17.530Z",
+      "createdAt": "2026-11-02T08:30:19.219Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T08:30:26.979Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T08:30:17.530Z",
+    "createdAt": "2026-11-02T08:30:19.219Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T08:30:26.979Z"
+  }
+}

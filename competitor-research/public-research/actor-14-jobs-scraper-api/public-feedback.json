@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 3.731346157556934,
+    "ratingsTotal": 8,
+    "visibleWrittenCardsOnFirstPage": 3,
+    "summary": "Sampled reviews report successful use and duplicate results across pages.",
+    "url": "https://apify.com/apimaestro/linkedin-jobs-scraper-api/reviews"
+  },
+  "issues": {
+    "total": 17,
+    "open": 1,
+    "closed": 16,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-jobs-scraper-api/issues/li-changes-causing-a-0ItkZUwmjosxUJg8Y",
+      "https://apify.com/apimaestro/linkedin-jobs-scraper-api/issues/many-duplicates-N577GsKKgJQnpSRbM",
+      "https://apify.com/apimaestro/linkedin-jobs-scraper-api/issues/inconsistent-job-fil-rfpciJ6fOvomE2vir"
+    ],
+    "summary": "An open issue reports failures. Closed reports cite duplicate results and inconsistent filters.",
+    "url": "https://apify.com/apimaestro/linkedin-jobs-scraper-api/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-post-reactions",
+  "title": "Scoped Post Reactions",
+  "description": "Match reactions to authorized post IDs, with reaction-type filtering and pagination.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

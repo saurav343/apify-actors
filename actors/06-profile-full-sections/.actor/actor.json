@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-profile-full-sections",
+  "title": "Scoped Profile Sections",
+  "description": "Return available profile sections, with localized fields when the authorized record supplies the requested locale.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,266 @@
+{
+  "serialNumber": 19,
+  "priority": "P4.4",
+  "deadline": "2026-12-14",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Post Comments & Engagements Scraper for LinkedIn | No Cookies",
+  "sheetDescription": "Retrieves comments, nested replies and engagement counts for posts in batches. Used for discussion and sentiment analysis.",
+  "slug": "linkedin-post-comments-replies-engagements-scraper-no-cookies",
+  "apifyIdentifier": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+  "actorId": "2XnpwxfhSW1fAWElp",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+  "title": "Post Comments & Engagements Scraper for LinkedIn | No Cookies",
+  "seoTitle": "LinkedIn Post Comments & Reactions Scraper \u2013 No Login Needed",
+  "description": "Scrape in Batch all LinkedIn post related data including comments, stats, , reactions, replies and media attachments",
+  "seoDescription": "Scrape all comments and interactions on LinkedIn posts without login. Collect comments, replies, and reaction counts from any post. Ideal for social media analytics and engagement tracking.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "LEAD_GENERATION",
+    "JOBS"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-03-17T20:37:23.886Z",
+  "modifiedAt": "2026-12-02T23:31:08.449Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "rkl5mhSlbCVJthpXL",
+      "finishedAt": "2026-12-02T23:31:01.847Z",
+      "buildNumberInt": 100053,
+      "buildNumber": "0.1.53"
+    }
+  },
+  "defaultBuild": {
+    "id": "rkl5mhSlbCVJthpXL",
+    "buildNumber": "0.1.53",
+    "finishedAt": "2026-12-02T23:31:01.847Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 600
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 53,
+    "totalRuns": 1013864,
+    "totalUsers": 6995,
+    "totalUsers7Days": 240,
+    "totalUsers30Days": 475,
+    "totalUsers90Days": 1178,
+    "lastRunStartedAt": "2026-12-10T11:25:09.692Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 10,
+      "FAILED": 26,
+      "SUCCEEDED": 62519,
+      "TIMED-OUT": 2,
+      "TOTAL": 62557
+    },
+    "actorReviewCount": 7,
+    "actorReviewRating": 4.9758944512015315,
+    "bookmarkCount": 117
+  },
+  "storeSummary": {
+    "id": "2XnpwxfhSW1fAWElp",
+    "title": "Post Comments & Engagements Scraper for LinkedIn | No Cookies",
+    "name": "linkedin-post-comments-replies-engagements-scraper-no-cookies",
+    "username": "apimaestro",
+    "description": "Scrape in Batch all LinkedIn post related data including comments, stats, , reactions, replies and media attachments",
+    "pictureUrl": "https://images.apifyusercontent.com/EX59PHW3pusJst3FPfconQbK59DgJGuMbbgWuSaxwJM/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItMlhucHd4ZmhTVzFmQVdFbHAtb1psWXR5RGhmOS1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "BRAND_MONITORING",
+      "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "COMMENTS",
+      "SOCIAL_POSTS",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## Batch LinkedIn Post Comments & Replies Scraper\n\nA LinkedIn comments and replies scraper that extracts comment threads, nested replies, author profile details, reaction counts by reaction type, engagement metrics, timestamps (absolute and relative), content text, comment/reply relationships, and comment URLs from LinkedIn posts; supports batch processing of multiple post identifiers (numeric IDs, activity URLs, full post URLs), comment sorting modes (most relevant or most recent), pagination with up to 100 post entries per page, and produces structured records containing metadata about each comment and reply including author information, reaction breakdowns, reply counts, edit/pinned status, timestamps, and parent/child linkage.\n\n## Use cases\n\n- Content analysis and sentiment tracking\n- Engagement monitoring for social media managers\n- Competitive intelligence gathering\n- Market research and consumer feedback analysis\n- Influencer research and audience analysis",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 6995,
+      "totalRuns": 1013797,
+      "totalUsers7Days": 240,
+      "totalUsers30Days": 475,
+      "totalUsers90Days": 1178,
+      "actorReviewRating": 4.975894451201532,
+      "actorReviewCount": 7
+    },
+    "url": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 4.9758944512015315,
+      "reviewsCount": 7,
+      "ratingStats": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 6
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## Batch LinkedIn Post Comments & Replies Scraper\n\nA LinkedIn comments and replies scraper that extracts comment threads, nested replies, author profile details, reaction counts by reaction type, engagement metrics, timestamps (absolute and relative), content text, comment/reply relationships, and comment URLs from LinkedIn posts; supports batch processing of multiple post identifiers (numeric IDs, activity URLs, full post URLs), comment sorting modes (most relevant or most recent), pagination with up to 100 post entries per page, and produces structured records containing metadata about each comment and reply including author information, reaction breakdowns, reply counts, edit/pinned status, timestamps, and parent/child linkage.\n\n## Use cases\n\n- Content analysis and sentiment tracking\n- Engagement monitoring for social media managers\n- Competitive intelligence gathering\n- Market research and consumer feedback analysis\n- Influencer research and audience analysis",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-03-18T02:11:56.373Z",
+      "startedAt": "2025-03-18T02:11:56.373Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-03-18T04:35:19.848Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-21T18:05:06.987Z",
+      "startedAt": "2026-01-21T18:05:06.987Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:14:32.943Z",
+      "createdAt": "2026-11-02T13:14:33.363Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T13:30:31.133Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:14:32.943Z",
+    "createdAt": "2026-11-02T13:14:33.363Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T13:30:31.133Z"
+  }
+}

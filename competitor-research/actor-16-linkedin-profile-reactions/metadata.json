@@ -1,0 +1,274 @@
+{
+  "serialNumber": 16,
+  "priority": "P4.1",
+  "deadline": "2026-12-14",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+  "sheetDescription": "Retrieves public reactions made by a profile, with associated posts. Used for public engagement analysis.",
+  "slug": "linkedin-profile-reactions",
+  "apifyIdentifier": "apimaestro/linkedin-profile-reactions",
+  "actorId": "FNhKFjeL8hWQtMeZI",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-profile-reactions",
+  "title": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+  "seoTitle": "LinkedIn User Reactions Scraper \u2013 No Login Needed",
+  "description": "Linkedin User Reactions Scraper:\nExtract reactions for LinkedIn profiles and users including post content, reactions, stats, article, media attachments and more.",
+  "seoDescription": "Scrape all posts and articles a LinkedIn user has liked or reacted to in structured data, without login. Ideal for analyzing user engagement and interests.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "DEVELOPER_TOOLS"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-02-05T21:07:40.776Z",
+  "modifiedAt": "2026-12-02T23:42:20.250Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "j4j7yrJSy28PgpOus",
+      "finishedAt": "2026-12-02T23:42:12.822Z",
+      "buildNumberInt": 100036,
+      "buildNumber": "0.1.36"
+    }
+  },
+  "defaultBuild": {
+    "id": "j4j7yrJSy28PgpOus",
+    "buildNumber": "0.1.36",
+    "finishedAt": "2026-12-02T23:42:12.822Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 36,
+    "totalRuns": 3410985,
+    "totalUsers": 1179,
+    "totalUsers7Days": 44,
+    "totalUsers30Days": 76,
+    "totalUsers90Days": 172,
+    "lastRunStartedAt": "2026-12-10T11:20:59.481Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 0,
+      "FAILED": 29,
+      "SUCCEEDED": 343479,
+      "TIMED-OUT": 3,
+      "TOTAL": 343511
+    },
+    "actorReviewCount": 6,
+    "actorReviewRating": 4.999999999999999,
+    "bookmarkCount": 40
+  },
+  "storeSummary": {
+    "id": "FNhKFjeL8hWQtMeZI",
+    "title": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+    "name": "linkedin-profile-reactions",
+    "username": "apimaestro",
+    "description": "Linkedin User Reactions Scraper:\nExtract reactions for LinkedIn profiles and users including post content, reactions, stats, article, media attachments and more.",
+    "pictureUrl": "https://images.apifyusercontent.com/qlnT6NzgG-VAzMGK9diufCCw1IAUtZWeE6s5MEJM9I4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItRk5oS0ZqZUw4aFdRdE1lWkktWW8wVmRrTUFiSS1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "BRAND_MONITORING",
+      "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "SOCIAL_POSTS",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Profile Reactions Scraper\n\nExtracts public reactions made by LinkedIn users and produces structured reaction records for posts and articles. The Actor scrapes public LinkedIn profiles without requiring a LinkedIn account or authentication, collecting recent and historical reactions with pagination support (up to 3000 reactions per profile). Output includes reaction events (action type and textual context), post content and media attachments (images, article links), per-post reaction breakdown by reaction type and engagement metrics (likes, comments, reposts, and reaction variants), author metadata (names, headlines, profile URLs, profile images), timestamps, and pagination markers for continued retrieval. Keywords: LinkedIn, reactions, posts, articles, social engagement, reaction counts, media attachments, profile metadata, timestamps, pagination, scraping, structured data.\n\n## Use cases\n\n- Collect public reactions for a LinkedIn profile for social listening and engagement research  \n- Aggregate reaction counts by reaction type for engagement analytics and trend analysis  \n- Extract post content, media attachments, and post URLs from items a user reacted to for content research  \n- Monitor recent activities and reactions across multiple profiles for competitive or influencer analysis  \n- Build datasets linking reaction events to author metadata (names, headlines, profile URLs, profile images) for enrichment and downstream processing",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 1179,
+      "totalRuns": 3410961,
+      "totalUsers7Days": 44,
+      "totalUsers30Days": 76,
+      "totalUsers90Days": 172,
+      "actorReviewRating": 5,
+      "actorReviewCount": 6
+    },
+    "url": "https://apify.com/apimaestro/linkedin-profile-reactions"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 5,
+      "reviewsCount": 6,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 6
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Profile Reactions Scraper\n\nExtracts public reactions made by LinkedIn users and produces structured reaction records for posts and articles. The Actor scrapes public LinkedIn profiles without requiring a LinkedIn account or authentication, collecting recent and historical reactions with pagination support (up to 3000 reactions per profile). Output includes reaction events (action type and textual context), post content and media attachments (images, article links), per-post reaction breakdown by reaction type and engagement metrics (likes, comments, reposts, and reaction variants), author metadata (names, headlines, profile URLs, profile images), timestamps, and pagination markers for continued retrieval. Keywords: LinkedIn, reactions, posts, articles, social engagement, reaction counts, media attachments, profile metadata, timestamps, pagination, scraping, structured data.\n\n## Use cases\n\n- Collect public reactions for a LinkedIn profile for social listening and engagement research  \n- Aggregate reaction counts by reaction type for engagement analytics and trend analysis  \n- Extract post content, media attachments, and post URLs from items a user reacted to for content research  \n- Monitor recent activities and reactions across multiple profiles for competitive or influencer analysis  \n- Build datasets linking reaction events to author metadata (names, headlines, profile URLs, profile images) for enrichment and downstream processing",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "reasonForChange": "The actor has been running in test phase to ensure reliability and gather user feedback. To maintain high-quality service and ensure stable operation, we need to monetize it to at least cover the operational costs (proxies,servers, maintenance...)",
+      "startedAt": "2025-02-21T14:37:08.846Z",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "runs",
+      "createdAt": "2025-02-07T14:37:21.775Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-02-07T14:37:41.900Z",
+      "notifiedAboutChangeAt": "2025-02-21T23:09:20.721Z"
+    },
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "startedAt": "2025-04-04T00:00:00.000Z",
+      "createdAt": "2025-03-21T10:50:51.439Z",
+      "apifyMarginPercentage": 0.2
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-21T18:04:56.899Z",
+      "startedAt": "2026-01-21T18:04:56.899Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:22:57.410Z",
+      "createdAt": "2026-11-02T13:22:57.836Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T13:30:31.245Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:22:57.410Z",
+    "createdAt": "2026-11-02T13:22:57.836Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T13:30:31.245Z"
+  }
+}

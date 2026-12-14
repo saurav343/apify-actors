@@ -1,0 +1,53 @@
+{
+  "buildNumber": "0.1.138",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "05-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_slug}}",
+          "{{profile_b_url}}"
+        ],
+        "includeEmail": false
+      },
+      "goal": "Small positive smoke test against the authorized reference. Check mixed identifier forms, stable attribution, duplicates, and one-row-vs-wrapper output. Keep email disabled.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "usernames": [
+          "{{profile_a_slug}}"
+        ],
+        "includeEmail": false
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "05-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [],
+        "includeEmail": false
+      },
+      "goal": "Check empty batch validation without enabling email.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "usernames": [],
+    "includeEmail": false
+  }
+}

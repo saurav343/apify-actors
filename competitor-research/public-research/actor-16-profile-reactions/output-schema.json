@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README gives a partial reactions-array illustration and mentions a pagination token.",
+  "documentationEvidence": "Partial README illustration",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-reactions/builds/default",
+    "https://api.apify.com/v2/actor-builds/j4j7yrJSy28PgpOus/openapi.json",
+    "https://apify.com/apimaestro/linkedin-profile-reactions"
+  ]
+}

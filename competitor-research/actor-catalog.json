@@ -1,0 +1,1469 @@
+{
+  "generatedAtUtc": "2026-12-10T11:30:00Z",
+  "sources": {
+    "googleSheetCsv": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/export?format=csv",
+    "apifyStoreSearch": "https://api.apify.com/v2/store?search=apimaestro&limit=100",
+    "apifyUserApi": "https://api.apify.com/v2/users/apimaestro",
+    "githubUserApi": "https://api.github.com/users/apimaestro"
+  },
+  "publisherProfile": {
+    "username": "APIMaestro",
+    "name": "API Maestro",
+    "githubLogin": "apimaestro",
+    "githubPublicRepos": 0,
+    "isDeveloperIdentityVerified": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z"
+  },
+  "portfolioAggregates": {
+    "totalActors": 20,
+    "remainingActorsToBenchmark": 19,
+    "sumTotalUsersAcrossActors": 172943,
+    "sumTotalRunsAcrossActors": 112781037,
+    "sum30DayRuns": 5330919,
+    "sum30DaySucceeded": 5329403,
+    "sum30DayFailed": 323,
+    "sum30DayAborted": 467,
+    "sum30DayTimedOut": 726,
+    "portfolio30DaySuccessRatePct": 99.9716,
+    "totalReviewsAcrossSuite": 308,
+    "weightedAverageRating": 4.3726,
+    "actorsAllHiddenSourceCount": 20,
+    "actorsWithOutputSchemaCount": 0
+  },
+  "actors": [
+    {
+      "serialNumber": 1,
+      "priority": "P1.1",
+      "deadline": "2026-12-10",
+      "sheetName": "Profile Details Scraper for LinkedIn + EMAIL (No Cookies)",
+      "sheetDescription": "Retrieves profile information, experience, education and publicly available email if present. Used for professional profile research.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-detail",
+      "actorId": "VhxlqQXRwhW8H5hNV",
+      "slug": "linkedin-profile-detail",
+      "title": "Profile Details Scraper for LinkedIn + EMAIL (No Cookies)",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-detail",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION",
+        "AUTOMATION"
+      ],
+      "createdAt": "2024-11-21T11:25:56.086Z",
+      "modifiedAt": "2026-12-02T23:38:08.567Z",
+      "latestBuild": {
+        "buildId": "AFDbWF76qGqLbfHaf",
+        "finishedAt": "2026-12-02T23:38:01.554Z",
+        "buildNumberInt": 100059,
+        "buildNumber": "0.1.59"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 128,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 38620,
+        "totalUsers30Days": 1858,
+        "totalRuns": 51977117,
+        "runs30Days": {
+          "ABORTED": 222,
+          "FAILED": 0,
+          "SUCCEEDED": 2201836,
+          "TIMED-OUT": 369,
+          "TOTAL": 2202427
+        },
+        "successRate30DaysPct": 99.973,
+        "actorReviewRating": 4.1019,
+        "actorReviewCount": 62,
+        "ratingBreakdown": {
+          "1": 10,
+          "2": 3,
+          "3": 2,
+          "4": 6,
+          "5": 41
+        },
+        "bookmarkCount": 414
+      },
+      "localEvidencePath": "../actor-01/evidence/",
+      "benchmarkStatus": "VERIFIED",
+      "replacementStatus": "PARTIAL"
+    },
+    {
+      "serialNumber": 2,
+      "priority": "P1.2",
+      "deadline": "2026-12-10",
+      "sheetName": "Company Detail Scraper for LinkedIn (No Cookies)",
+      "sheetDescription": "Retrieves company details such as industry, locations, employee count and overview. Used for company and market research.",
+      "apifyIdentifier": "apimaestro/linkedin-company-detail",
+      "actorId": "ipHw77V2NMJPy8sbS",
+      "slug": "linkedin-company-detail",
+      "title": "Company Detail Scraper for LinkedIn (No Cookies)",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-company-detail",
+      "categories": [
+        "AUTOMATION",
+        "JOBS",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2024-11-24T17:21:21.955Z",
+      "modifiedAt": "2026-12-02T23:26:20.953Z",
+      "latestBuild": {
+        "buildId": "aOOSKKf3g2NZF8xKz",
+        "finishedAt": "2026-12-02T23:26:15.419Z",
+        "buildNumberInt": 100053,
+        "buildNumber": "0.1.53"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 9217,
+        "totalUsers30Days": 737,
+        "totalRuns": 5460936,
+        "runs30Days": {
+          "ABORTED": 34,
+          "FAILED": 1,
+          "SUCCEEDED": 212337,
+          "TIMED-OUT": 38,
+          "TOTAL": 212410
+        },
+        "successRate30DaysPct": 99.966,
+        "actorReviewRating": 2.9588,
+        "actorReviewCount": 23,
+        "ratingBreakdown": {
+          "1": 3,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 20
+        },
+        "bookmarkCount": 171
+      },
+      "localEvidencePath": "./actor-02-linkedin-company-detail/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 3,
+      "priority": "P1.3",
+      "deadline": "2026-12-10",
+      "sheetName": "Profile Search Scraper for LinkedIn + EMAIL (No Cookies)",
+      "sheetDescription": "Searches professional profiles by name, location or job title, with optional email discovery. Used for professional profile discovery.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-search-scraper",
+      "actorId": "pIyH7237rHZBxoO7q",
+      "slug": "linkedin-profile-search-scraper",
+      "title": "Profile Search Scraper for LinkedIn + EMAIL (No Cookies)",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-search-scraper",
+      "categories": [
+        "LEAD_GENERATION",
+        "AUTOMATION",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2025-09-04T19:17:55.104Z",
+      "modifiedAt": "2026-12-02T23:43:21.593Z",
+      "latestBuild": {
+        "buildId": "EwkaUpROHUSKRG1TC",
+        "finishedAt": "2026-12-02T23:43:11.047Z",
+        "buildNumberInt": 38,
+        "buildNumber": "0.0.38"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 4352,
+        "totalUsers30Days": 181,
+        "totalRuns": 856969,
+        "runs30Days": {
+          "ABORTED": 10,
+          "FAILED": 1,
+          "SUCCEEDED": 24990,
+          "TIMED-OUT": 3,
+          "TOTAL": 25004
+        },
+        "successRate30DaysPct": 99.944,
+        "actorReviewRating": 4.937,
+        "actorReviewCount": 4,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 3
+        },
+        "bookmarkCount": 36
+      },
+      "localEvidencePath": "./actor-03-linkedin-profile-search-scraper/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 4,
+      "priority": "P1.4",
+      "deadline": "2026-12-10",
+      "sheetName": "Companies Search Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Finds LinkedIn companies by keywords, location or industry. Used for market mapping and company discovery.",
+      "apifyIdentifier": "apimaestro/linkedin-companies-search-scraper",
+      "actorId": "QwLfX9hYQXhA84LY3",
+      "slug": "linkedin-companies-search-scraper",
+      "title": "Companies Search Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-companies-search-scraper",
+      "categories": [
+        "AUTOMATION",
+        "LEAD_GENERATION",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2025-05-17T20:30:36.820Z",
+      "modifiedAt": "2026-12-02T23:25:42.410Z",
+      "latestBuild": {
+        "buildId": "QG0YR2vcu7VAoUZNF",
+        "finishedAt": "2026-12-02T23:25:35.757Z",
+        "buildNumberInt": 100014,
+        "buildNumber": "0.1.14"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 128,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 2149,
+        "totalUsers30Days": 67,
+        "totalRuns": 571800,
+        "runs30Days": {
+          "ABORTED": 0,
+          "FAILED": 0,
+          "SUCCEEDED": 8679,
+          "TIMED-OUT": 2,
+          "TOTAL": 8681
+        },
+        "successRate30DaysPct": 99.977,
+        "actorReviewRating": 4.9831,
+        "actorReviewCount": 6,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 5
+        },
+        "bookmarkCount": 39
+      },
+      "localEvidencePath": "./actor-04-linkedin-companies-search-scraper/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 5,
+      "priority": "P2.1",
+      "deadline": "2026-12-11",
+      "sheetName": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+      "sheetDescription": "Retrieves details for multiple LinkedIn profiles in one run. Used for batch professional profile research and data enrichment.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+      "actorId": "GOvL4O4RwFqsdIqXF",
+      "slug": "linkedin-profile-batch-scraper-no-cookies-required",
+      "title": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION",
+        "JOBS"
+      ],
+      "createdAt": "2024-12-18T10:32:53.564Z",
+      "modifiedAt": "2026-12-02T23:36:28.746Z",
+      "latestBuild": {
+        "buildId": "4bRBnxPvwTGPK1JTv",
+        "finishedAt": "2026-12-02T23:36:23.295Z",
+        "buildNumberInt": 100138,
+        "buildNumber": "0.1.138"
+      },
+      "templateId": "js",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 12525,
+        "totalUsers30Days": 470,
+        "totalRuns": 10072539,
+        "runs30Days": {
+          "ABORTED": 28,
+          "FAILED": 153,
+          "SUCCEEDED": 434779,
+          "TIMED-OUT": 17,
+          "TOTAL": 434977
+        },
+        "successRate30DaysPct": 99.954,
+        "actorReviewRating": 4.3754,
+        "actorReviewCount": 15,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 5,
+          "5": 9
+        },
+        "bookmarkCount": 143
+      },
+      "localEvidencePath": "./actor-05-linkedin-profile-batch-scraper-no-cookies-required/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 6,
+      "priority": "P2.2",
+      "deadline": "2026-12-11",
+      "sheetName": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+      "sheetDescription": "Retrieves detailed profile sections such as experience, skills, education and certifications. Used for comprehensive professional research.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-full-sections-scraper",
+      "actorId": "5fajYOBUfeb6fgKlB",
+      "slug": "linkedin-profile-full-sections-scraper",
+      "title": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper",
+      "categories": [
+        "AUTOMATION",
+        "LEAD_GENERATION"
+      ],
+      "createdAt": "2025-04-26T11:12:15.999Z",
+      "modifiedAt": "2026-12-02T23:38:55.936Z",
+      "latestBuild": {
+        "buildId": "0z889VP0iYRX5Hk2g",
+        "finishedAt": "2026-12-02T23:38:46.717Z",
+        "buildNumberInt": 100127,
+        "buildNumber": "0.1.127"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 7200,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.01,
+        "pricePer1000Usd": 10.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 4096,
+        "totalUsers30Days": 331,
+        "totalRuns": 3050887,
+        "runs30Days": {
+          "ABORTED": 30,
+          "FAILED": 4,
+          "SUCCEEDED": 125744,
+          "TIMED-OUT": 15,
+          "TOTAL": 125793
+        },
+        "successRate30DaysPct": 99.961,
+        "actorReviewRating": 5,
+        "actorReviewCount": 8,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 8
+        },
+        "bookmarkCount": 66
+      },
+      "localEvidencePath": "./actor-06-linkedin-profile-full-sections-scraper/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 7,
+      "priority": "P2.3",
+      "deadline": "2026-12-11",
+      "sheetName": "Company Employees Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Finds public professional profiles associated with a company. Used for organizational and workforce research.",
+      "apifyIdentifier": "apimaestro/linkedin-company-employees-scraper-no-cookies",
+      "actorId": "cIdqlEvw6afc1do1p",
+      "slug": "linkedin-company-employees-scraper-no-cookies",
+      "title": "Company Employees Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies",
+      "categories": [
+        "LEAD_GENERATION",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2025-04-19T14:40:17.329Z",
+      "modifiedAt": "2026-12-02T23:27:19.989Z",
+      "latestBuild": {
+        "buildId": "yInQ4rvg4yQRLYEqJ",
+        "finishedAt": "2026-12-02T23:27:02.247Z",
+        "buildNumberInt": 100057,
+        "buildNumber": "0.1.57"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 10800,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.01,
+        "pricePer1000Usd": 10.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 16287,
+        "totalUsers30Days": 666,
+        "totalRuns": 1608327,
+        "runs30Days": {
+          "ABORTED": 23,
+          "FAILED": 0,
+          "SUCCEEDED": 90962,
+          "TIMED-OUT": 81,
+          "TOTAL": 91066
+        },
+        "successRate30DaysPct": 99.886,
+        "actorReviewRating": 2.9205,
+        "actorReviewCount": 18,
+        "ratingBreakdown": {
+          "1": 3,
+          "2": 1,
+          "3": 0,
+          "4": 3,
+          "5": 11
+        },
+        "bookmarkCount": 126
+      },
+      "localEvidencePath": "./actor-07-linkedin-company-employees-scraper-no-cookies/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 8,
+      "priority": "P2.4",
+      "deadline": "2026-12-11",
+      "sheetName": "Company Posts Batch Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Retrieves public posts from multiple companies in one run. Used for bulk brand monitoring and competitor content analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+      "actorId": "eUv8d0ndjClMLtT1B",
+      "slug": "linkedin-company-posts-batch-scraper-no-cookies",
+      "title": "Company Posts Batch Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+      "categories": [
+        "AUTOMATION",
+        "DEVELOPER_TOOLS"
+      ],
+      "createdAt": "2025-05-04T23:51:06.386Z",
+      "modifiedAt": "2026-12-02T23:29:02.863Z",
+      "latestBuild": {
+        "buildId": "uzkPdZKqbGIrOIPVS",
+        "finishedAt": "2026-12-02T23:28:54.879Z",
+        "buildNumberInt": 100028,
+        "buildNumber": "0.1.28"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 128,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 884,
+        "totalUsers30Days": 95,
+        "totalRuns": 329875,
+        "runs30Days": {
+          "ABORTED": 1,
+          "FAILED": 1,
+          "SUCCEEDED": 20743,
+          "TIMED-OUT": 0,
+          "TOTAL": 20745
+        },
+        "successRate30DaysPct": 99.99,
+        "actorReviewRating": 5,
+        "actorReviewCount": 1,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "bookmarkCount": 35
+      },
+      "localEvidencePath": "./actor-08-linkedin-company-posts-batch-scraper-no-cookies/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 9,
+      "priority": "P3.1",
+      "deadline": "2026-12-13",
+      "sheetName": "Profile Posts Scraper for LinkedIn [No Cookies]",
+      "sheetDescription": "Extracts recent posts, media and engagement counts from a LinkedIn profile. Used for content research and activity analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-posts",
+      "actorId": "LQQIXN9Othf8f7R5n",
+      "slug": "linkedin-profile-posts",
+      "title": "Profile Posts Scraper for LinkedIn [No Cookies]",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-posts",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION",
+        "AUTOMATION"
+      ],
+      "createdAt": "2024-12-24T23:18:17.956Z",
+      "modifiedAt": "2026-12-02T23:41:22.666Z",
+      "latestBuild": {
+        "buildId": "rgQvdM5vfpaN1zaIe",
+        "finishedAt": "2026-12-02T23:41:16.237Z",
+        "buildNumberInt": 100065,
+        "buildNumber": "0.1.65"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 128,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 24506,
+        "totalUsers30Days": 1731,
+        "totalRuns": 17940837,
+        "runs30Days": {
+          "ABORTED": 95,
+          "FAILED": 51,
+          "SUCCEEDED": 1122644,
+          "TIMED-OUT": 157,
+          "TOTAL": 1122947
+        },
+        "successRate30DaysPct": 99.973,
+        "actorReviewRating": 4.8419,
+        "actorReviewCount": 65,
+        "ratingBreakdown": {
+          "1": 4,
+          "2": 1,
+          "3": 3,
+          "4": 6,
+          "5": 51
+        },
+        "bookmarkCount": 668
+      },
+      "localEvidencePath": "./actor-09-linkedin-profile-posts/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 10,
+      "priority": "P3.2",
+      "deadline": "2026-12-13",
+      "sheetName": "Mass Profile Posts Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Collects posts from multiple LinkedIn profiles in one run. Used for bulk content research and comparative analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-batch-profile-posts-scraper",
+      "actorId": "r4oNX7IHlW4RQAjKP",
+      "slug": "linkedin-batch-profile-posts-scraper",
+      "title": "Mass Profile Posts Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "AUTOMATION",
+        "DEVELOPER_TOOLS"
+      ],
+      "createdAt": "2025-03-15T13:28:58.535Z",
+      "modifiedAt": "2026-12-02T23:25:03.954Z",
+      "latestBuild": {
+        "buildId": "89SlTvj7XoTNunO3m",
+        "finishedAt": "2026-12-02T23:24:56.779Z",
+        "buildNumberInt": 100059,
+        "buildNumber": "0.1.59"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 3633,
+        "totalUsers30Days": 166,
+        "totalRuns": 1076610,
+        "runs30Days": {
+          "ABORTED": 0,
+          "FAILED": 24,
+          "SUCCEEDED": 99182,
+          "TIMED-OUT": 4,
+          "TOTAL": 99210
+        },
+        "successRate30DaysPct": 99.972,
+        "actorReviewRating": 4.9788,
+        "actorReviewCount": 13,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 10
+        },
+        "bookmarkCount": 129
+      },
+      "localEvidencePath": "./actor-10-linkedin-batch-profile-posts-scraper/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 11,
+      "priority": "P3.3",
+      "deadline": "2026-12-13",
+      "sheetName": "Posts Search Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Finds LinkedIn posts by keyword or phrase, with content and engagement metrics. Used for topic research and trend monitoring.",
+      "apifyIdentifier": "apimaestro/linkedin-posts-search-scraper-no-cookies",
+      "actorId": "5QnEH5N71IK2mFLrP",
+      "slug": "linkedin-posts-search-scraper-no-cookies",
+      "title": "Posts Search Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies",
+      "categories": [
+        "AUTOMATION",
+        "LEAD_GENERATION",
+        "AI"
+      ],
+      "createdAt": "2025-04-17T22:06:13.959Z",
+      "modifiedAt": "2026-12-02T23:34:52.731Z",
+      "latestBuild": {
+        "buildId": "STv2NZkzPyg4WS2Yy",
+        "finishedAt": "2026-12-02T23:34:45.910Z",
+        "buildNumberInt": 100047,
+        "buildNumber": "0.1.47"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 24174,
+        "totalUsers30Days": 1176,
+        "totalRuns": 4220775,
+        "runs30Days": {
+          "ABORTED": 4,
+          "FAILED": 1,
+          "SUCCEEDED": 117249,
+          "TIMED-OUT": 10,
+          "TOTAL": 117264
+        },
+        "successRate30DaysPct": 99.987,
+        "actorReviewRating": 4.7093,
+        "actorReviewCount": 36,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 0,
+          "3": 3,
+          "4": 2,
+          "5": 30
+        },
+        "bookmarkCount": 260
+      },
+      "localEvidencePath": "./actor-11-linkedin-posts-search-scraper-no-cookies/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 12,
+      "priority": "P3.4",
+      "deadline": "2026-12-13",
+      "sheetName": "Company Posts Scraper for LinkedIn \u2013 No Cookies",
+      "sheetDescription": "Retrieves public posts and engagement metrics from a company page. Used for brand monitoring and competitor research.",
+      "apifyIdentifier": "apimaestro/linkedin-company-posts",
+      "actorId": "mrThmKLmkxJPehxCg",
+      "slug": "linkedin-company-posts",
+      "title": "Company Posts Scraper for LinkedIn \u2013 No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-company-posts",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION"
+      ],
+      "createdAt": "2025-02-04T17:18:14.160Z",
+      "modifiedAt": "2026-12-02T23:28:06.763Z",
+      "latestBuild": {
+        "buildId": "Q3QT9pS3cQ8hbDg8H",
+        "finishedAt": "2026-12-02T23:28:00.350Z",
+        "buildNumberInt": 100056,
+        "buildNumber": "0.1.56"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 9594,
+        "totalUsers30Days": 829,
+        "totalRuns": 5446106,
+        "runs30Days": {
+          "ABORTED": 5,
+          "FAILED": 1,
+          "SUCCEEDED": 243606,
+          "TIMED-OUT": 5,
+          "TOTAL": 243617
+        },
+        "successRate30DaysPct": 99.995,
+        "actorReviewRating": 4.3272,
+        "actorReviewCount": 18,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 15
+        },
+        "bookmarkCount": 236
+      },
+      "localEvidencePath": "./actor-12-linkedin-company-posts/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 13,
+      "priority": "P3.5",
+      "deadline": "2026-12-13",
+      "sheetName": "Post Data Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Retrieves detailed data for one or more posts, including content, author, media and engagement metrics. Used for post performance analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-post-detail",
+      "actorId": "d0DhjXPjkkwm4W5xK",
+      "slug": "linkedin-post-detail",
+      "title": "Post Data Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-post-detail",
+      "categories": [
+        "AI",
+        "LEAD_GENERATION",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2025-04-08T17:26:29.740Z",
+      "modifiedAt": "2026-12-02T23:32:04.545Z",
+      "latestBuild": {
+        "buildId": "Vnc8oyfkDI2bSveKQ",
+        "finishedAt": "2026-12-02T23:31:59.028Z",
+        "buildNumberInt": 100019,
+        "buildNumber": "0.1.19"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 2378,
+        "totalUsers30Days": 479,
+        "totalRuns": 509006,
+        "runs30Days": {
+          "ABORTED": 0,
+          "FAILED": 22,
+          "SUCCEEDED": 99253,
+          "TIMED-OUT": 13,
+          "TOTAL": 99288
+        },
+        "successRate30DaysPct": 99.965,
+        "actorReviewRating": 5,
+        "actorReviewCount": 3,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 3
+        },
+        "bookmarkCount": 36
+      },
+      "localEvidencePath": "./actor-13-linkedin-post-detail/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 14,
+      "priority": "P3.6",
+      "deadline": "2026-12-13",
+      "sheetName": "Jobs Scraper for LinkedIn - No Cookies",
+      "sheetDescription": "Searches LinkedIn job listings by keyword, location, workplace type and experience level. Used for job discovery and labor market research.",
+      "apifyIdentifier": "apimaestro/linkedin-jobs-scraper-api",
+      "actorId": "KE649tixwpoRnZtJJ",
+      "slug": "linkedin-jobs-scraper-api",
+      "title": "Jobs Scraper for LinkedIn - No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-jobs-scraper-api",
+      "categories": [
+        "JOBS",
+        "AUTOMATION",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2024-11-17T14:25:34.335Z",
+      "modifiedAt": "2026-12-02T23:30:14.098Z",
+      "latestBuild": {
+        "buildId": "0FAffIPAXt9nqvxO0",
+        "finishedAt": "2026-12-02T23:30:00.703Z",
+        "buildNumberInt": 100084,
+        "buildNumber": "0.1.84"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 128,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 5602,
+        "totalUsers30Days": 221,
+        "totalRuns": 1696056,
+        "runs30Days": {
+          "ABORTED": 1,
+          "FAILED": 0,
+          "SUCCEEDED": 9362,
+          "TIMED-OUT": 2,
+          "TOTAL": 9365
+        },
+        "successRate30DaysPct": 99.968,
+        "actorReviewRating": 3.7313,
+        "actorReviewCount": 8,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 6
+        },
+        "bookmarkCount": 141
+      },
+      "localEvidencePath": "./actor-14-linkedin-jobs-scraper-api/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 15,
+      "priority": "P3.7",
+      "deadline": "2026-12-13",
+      "sheetName": "Job Details Scraper for LinkedIn (No Cookies)",
+      "sheetDescription": "Retrieves detailed job descriptions, company information and salary or application statistics when available. Used for job evaluation.",
+      "apifyIdentifier": "apimaestro/linkedin-job-detail",
+      "actorId": "39xxtfNEwIEQ1hRiM",
+      "slug": "linkedin-job-detail",
+      "title": "Job Details Scraper for LinkedIn (No Cookies)",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-job-detail",
+      "categories": [
+        "AUTOMATION",
+        "JOBS",
+        "LEAD_GENERATION"
+      ],
+      "createdAt": "2024-11-20T23:20:03.243Z",
+      "modifiedAt": "2026-12-02T23:29:41.854Z",
+      "latestBuild": {
+        "buildId": "RiaP4l7kvAnDXfdbr",
+        "finishedAt": "2026-12-02T23:29:37.107Z",
+        "buildNumberInt": 100048,
+        "buildNumber": "0.1.48"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 1979,
+        "totalUsers30Days": 176,
+        "totalRuns": 1448358,
+        "runs30Days": {
+          "ABORTED": 2,
+          "FAILED": 0,
+          "SUCCEEDED": 17992,
+          "TIMED-OUT": 3,
+          "TOTAL": 17997
+        },
+        "successRate30DaysPct": 99.972,
+        "actorReviewRating": 5,
+        "actorReviewCount": 4,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 4
+        },
+        "bookmarkCount": 81
+      },
+      "localEvidencePath": "./actor-15-linkedin-job-detail/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 16,
+      "priority": "P4.1",
+      "deadline": "2026-12-14",
+      "sheetName": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+      "sheetDescription": "Retrieves public reactions made by a profile, with associated posts. Used for public engagement analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-reactions",
+      "actorId": "FNhKFjeL8hWQtMeZI",
+      "slug": "linkedin-profile-reactions",
+      "title": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-reactions",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "DEVELOPER_TOOLS"
+      ],
+      "createdAt": "2025-02-05T21:07:40.776Z",
+      "modifiedAt": "2026-12-02T23:42:20.250Z",
+      "latestBuild": {
+        "buildId": "j4j7yrJSy28PgpOus",
+        "finishedAt": "2026-12-02T23:42:12.822Z",
+        "buildNumberInt": 100036,
+        "buildNumber": "0.1.36"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 1179,
+        "totalUsers30Days": 76,
+        "totalRuns": 3410985,
+        "runs30Days": {
+          "ABORTED": 0,
+          "FAILED": 29,
+          "SUCCEEDED": 343479,
+          "TIMED-OUT": 3,
+          "TOTAL": 343511
+        },
+        "successRate30DaysPct": 99.991,
+        "actorReviewRating": 5.0,
+        "actorReviewCount": 6,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 6
+        },
+        "bookmarkCount": 40
+      },
+      "localEvidencePath": "./actor-16-linkedin-profile-reactions/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 17,
+      "priority": "P4.2",
+      "deadline": "2026-12-14",
+      "sheetName": "Post Reactions Scraper for LinkedIn",
+      "sheetDescription": "Retrieves reactions to a specific post, including reaction types and public reactor details. Used for post engagement analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-post-reactions",
+      "actorId": "J9UfswnR3Kae4O6vm",
+      "slug": "linkedin-post-reactions",
+      "title": "Post Reactions Scraper for LinkedIn",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-post-reactions",
+      "categories": [
+        "AUTOMATION",
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION"
+      ],
+      "createdAt": "2025-03-30T18:10:59.599Z",
+      "modifiedAt": "2026-12-02T23:33:03.157Z",
+      "latestBuild": {
+        "buildId": "gFIskjo5CJUGKDeg8",
+        "finishedAt": "2026-12-02T23:32:57.629Z",
+        "buildNumberInt": 100028,
+        "buildNumber": "0.1.28"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 2313,
+        "totalUsers30Days": 141,
+        "totalRuns": 523891,
+        "runs30Days": {
+          "ABORTED": 0,
+          "FAILED": 3,
+          "SUCCEEDED": 29459,
+          "TIMED-OUT": 0,
+          "TOTAL": 29462
+        },
+        "successRate30DaysPct": 99.99,
+        "actorReviewRating": 5.0,
+        "actorReviewCount": 4,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 4
+        },
+        "bookmarkCount": 84
+      },
+      "localEvidencePath": "./actor-17-linkedin-post-reactions/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 18,
+      "priority": "P4.3",
+      "deadline": "2026-12-14",
+      "sheetName": "Profile Comments Scraper for LinkedIn [No Cookies]",
+      "sheetDescription": "Retrieves public comments made by a profile and associated post information. Used for public conversation and activity analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-profile-comments",
+      "actorId": "7TNcROe1C2CQDO3wl",
+      "slug": "linkedin-profile-comments",
+      "title": "Profile Comments Scraper for LinkedIn [No Cookies]",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-profile-comments",
+      "categories": [
+        "LEAD_GENERATION",
+        "SOCIAL_MEDIA"
+      ],
+      "createdAt": "2025-02-05T16:24:14.546Z",
+      "modifiedAt": "2026-12-02T23:37:33.418Z",
+      "latestBuild": {
+        "buildId": "f6ugfwxiDxucWhIcb",
+        "finishedAt": "2026-12-02T23:37:24.743Z",
+        "buildNumberInt": 100039,
+        "buildNumber": "0.1.39"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 1991,
+        "totalUsers30Days": 186,
+        "totalRuns": 1288788,
+        "runs30Days": {
+          "ABORTED": 0,
+          "FAILED": 5,
+          "SUCCEEDED": 56080,
+          "TIMED-OUT": 2,
+          "TOTAL": 56087
+        },
+        "successRate30DaysPct": 99.988,
+        "actorReviewRating": 5,
+        "actorReviewCount": 6,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 6
+        },
+        "bookmarkCount": 53
+      },
+      "localEvidencePath": "./actor-18-linkedin-profile-comments/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 19,
+      "priority": "P4.4",
+      "deadline": "2026-12-14",
+      "sheetName": "Post Comments & Engagements Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Retrieves comments, nested replies and engagement counts for posts in batches. Used for discussion and sentiment analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "actorId": "2XnpwxfhSW1fAWElp",
+      "slug": "linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "title": "Post Comments & Engagements Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION",
+        "JOBS"
+      ],
+      "createdAt": "2025-03-17T20:37:23.886Z",
+      "modifiedAt": "2026-12-02T23:31:08.449Z",
+      "latestBuild": {
+        "buildId": "rkl5mhSlbCVJthpXL",
+        "finishedAt": "2026-12-02T23:31:01.847Z",
+        "buildNumberInt": 100053,
+        "buildNumber": "0.1.53"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 6995,
+        "totalUsers30Days": 475,
+        "totalRuns": 1013864,
+        "runs30Days": {
+          "ABORTED": 10,
+          "FAILED": 26,
+          "SUCCEEDED": 62519,
+          "TIMED-OUT": 2,
+          "TOTAL": 62557
+        },
+        "successRate30DaysPct": 99.939,
+        "actorReviewRating": 4.9759,
+        "actorReviewCount": 7,
+        "ratingBreakdown": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 6
+        },
+        "bookmarkCount": 117
+      },
+      "localEvidencePath": "./actor-19-linkedin-post-comments-replies-engagements-scraper-no-cookies/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    },
+    {
+      "serialNumber": 20,
+      "priority": "P4.5",
+      "deadline": "2026-12-14",
+      "sheetName": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+      "sheetDescription": "Retrieves reposts of a specific LinkedIn post, with shared content and engagement metrics. Used for content distribution analysis.",
+      "apifyIdentifier": "apimaestro/linkedin-post-reshares",
+      "actorId": "WTiV7eppiChuBc8Xq",
+      "slug": "linkedin-post-reshares",
+      "title": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+      "storeUrl": "https://apify.com/apimaestro/linkedin-post-reshares",
+      "categories": [
+        "SOCIAL_MEDIA",
+        "LEAD_GENERATION"
+      ],
+      "createdAt": "2025-04-09T17:38:44.350Z",
+      "modifiedAt": "2026-12-02T23:34:04.655Z",
+      "latestBuild": {
+        "buildId": "Dh6b1OQOtjqSBT8Mk",
+        "finishedAt": "2026-12-02T23:33:55.937Z",
+        "buildNumberInt": 100026,
+        "buildNumber": "0.1.26"
+      },
+      "templateId": "python-start",
+      "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 256,
+        "maxItems": null,
+        "maxTotalChargeUsd": null,
+        "restartOnError": true
+      },
+      "isSourceCodeHidden": true,
+      "githubPublicRepos": 0,
+      "openSourceLicense": null,
+      "outputSchemaInActorDefinition": false,
+      "readmeRetrieved": true,
+      "inputSchemaRetrieved": true,
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "event": "apify-default-dataset-item",
+        "unitPriceUsd": 0.005,
+        "pricePer1000Usd": 5.0,
+        "apifyMarginPercentage": 0.2
+      },
+      "stats": {
+        "totalUsers": 469,
+        "totalUsers30Days": 84,
+        "totalRuns": 277311,
+        "runs30Days": {
+          "ABORTED": 2,
+          "FAILED": 1,
+          "SUCCEEDED": 8508,
+          "TIMED-OUT": 0,
+          "TOTAL": 8511
+        },
+        "successRate30DaysPct": 99.965,
+        "actorReviewRating": 5,
+        "actorReviewCount": 1,
+        "ratingBreakdown": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "bookmarkCount": 11
+      },
+      "localEvidencePath": "./actor-20-linkedin-post-reshares/",
+      "benchmarkStatus": "PLANNED",
+      "replacementStatus": "PLANNED"
+    }
+  ]
+}

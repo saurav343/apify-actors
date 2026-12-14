@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Search result item",
+  "fields": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "fullname": { "type": ["string", "null"] },
+      "first_name": { "type": ["string", "null"] },
+      "last_name": { "type": ["string", "null"] },
+      "headline": { "type": ["string", "null"] },
+      "public_identifier": { "type": ["string", "null"] },
+      "profile_url": { "type": ["string", "null"] },
+      "profile_picture_url": { "type": ["string", "null"] },
+      "location": { "type": ["object", "null"] },
+      "urn": { "type": ["string", "null"] },
+      "current_company": { "type": ["string", "null"] },
+      "current_job_title": { "type": ["string", "null"] },
+      "current_company_urn": { "type": ["string", "null"] },
+      "email": { "type": ["string", "null"] }
+    }
+  },
+  "views": {}
+}

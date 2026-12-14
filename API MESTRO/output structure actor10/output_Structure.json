@@ -1,0 +1,34 @@
+{
+    "comments": [
+        {
+            "posted_at": "2 months ago",
+            "text": "Post content here...",
+            "url": "https://www.linkedin.com/comments/...",
+            "author": {
+                "first_name": "Satya",
+                "last_name": "Nadella",
+                "headline": "Chairman and CEO at Microsoft",
+                "profile_url": "https://www.linkedin.com/in/satyanadella",
+                "profile_picture": "https://..."
+            },
+            "stats": {
+                "total_reactions": 2508,
+                "likes": 2048,
+                "appreciations": 63,
+                "empathy": 195,
+                "interests": 20,
+                "praises": 182,
+                "comments": 159,
+                "reposts": 159
+            },
+            "media": {
+                "type": "article",
+                "url": "https://...",
+                "thumbnail": "https://..."
+            }
+        }
+    ],
+    "metadata": {
+        "pagination_token": "dXJuOmxpOmFj..."
+    }
+}

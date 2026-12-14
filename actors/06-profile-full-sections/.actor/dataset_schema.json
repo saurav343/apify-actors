@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Sections result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "requested_identifier": { "type": "string" },
+      "error": {
+        "type": "object",
+        "properties": { "code": { "enum": ["RECORD_NOT_FOUND", "AMBIGUOUS_IDENTIFIER"] } },
+        "required": ["code"]
+      },
+      "experience": { "type": ["array", "null"] },
+      "education": { "type": ["array", "null"] },
+      "projects": { "type": ["array", "null"] },
+      "languages": { "type": ["array", "null"] },
+      "honors_and_awards": { "type": ["array", "null"] },
+      "basic_info": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "skills": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "recommendations": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "honors": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "certifications": {
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

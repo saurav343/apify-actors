@@ -1,0 +1,10 @@
+{
+  "name": "@linkedin-actors/scoped-profile-full-sections",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@linkedin-actors/core": "0.1.0",
+    "@linkedin-actors/domains": "0.1.0"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "serialNumber": 5,
+  "priority": "P2.1",
+  "deadline": "2026-12-11",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+  "sheetDescription": "Retrieves details for multiple LinkedIn profiles in one run. Used for batch professional profile research and data enrichment.",
+  "slug": "linkedin-profile-batch-scraper-no-cookies-required",
+  "apifyIdentifier": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+  "actorId": "GOvL4O4RwFqsdIqXF",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+  "title": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+  "seoTitle": "LinkedIn Bulk Profile Details Scraper \u2013 No Login Needed",
+  "description": "(no cookies need) Extract In Bulk  comprehensive LinkedIn profile data including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+  "seoDescription": "Scrape detailed LinkedIn profiles in bulk without any login. Upload multiple profile usernames to retrieve each person\u2019s work experience, education, skills, and more in one efficient batch run.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "LEAD_GENERATION",
+    "JOBS"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2024-12-18T10:32:53.564Z",
+  "modifiedAt": "2026-12-02T23:36:28.746Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "4bRBnxPvwTGPK1JTv",
+      "finishedAt": "2026-12-02T23:36:23.295Z",
+      "buildNumberInt": 100138,
+      "buildNumber": "0.1.138"
+    }
+  },
+  "defaultBuild": {
+    "id": "4bRBnxPvwTGPK1JTv",
+    "buildNumber": "0.1.138",
+    "finishedAt": "2026-12-02T23:36:23.295Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "js"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 600
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 138,
+    "totalRuns": 10072539,
+    "totalUsers": 12525,
+    "totalUsers7Days": 190,
+    "totalUsers30Days": 470,
+    "totalUsers90Days": 1021,
+    "lastRunStartedAt": "2026-12-10T11:27:41.601Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 28,
+      "FAILED": 153,
+      "SUCCEEDED": 434779,
+      "TIMED-OUT": 17,
+      "TOTAL": 434977
+    },
+    "actorReviewCount": 15,
+    "actorReviewRating": 4.375372128102551,
+    "bookmarkCount": 143
+  },
+  "storeSummary": {
+    "id": "GOvL4O4RwFqsdIqXF",
+    "title": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+    "name": "linkedin-profile-batch-scraper-no-cookies-required",
+    "username": "apimaestro",
+    "description": "(no cookies need) Extract In Bulk  comprehensive LinkedIn profile data including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+    "pictureUrl": "https://images.apifyusercontent.com/RiCkQwYTO2OoZ7RTt5gCXaaxy9GdoXUE-7xdZs1GRcI/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItR092TDRPNFJ3RnFzZElxWEYtZXJqcmI5b1dUQy1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "GENERATE_LEADS",
+      "BUILD_B2B_PROSPECT_LISTS",
+      "SOCIAL_MEDIA",
+      "B2B_AND_COMPANY_DATA",
+      "LINKEDIN",
+      "COMPANY_DATA",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Profile Batch Detail Scraper (No Cookies Required)\n\nA LinkedIn profile batch scraper that extracts detailed, structured profile data without requiring cookies; it performs bulk scraping of multiple LinkedIn profiles in a single run and returns per-profile records containing basic profile information, work experience history, education history, languages, certifications, location data, and company details, plus batch-level processing status and summary metrics. Keywords: LinkedIn scraping, batch profile extraction, profile details, work experience, education history, languages and certifications, location enrichment, company data, no cookies required, structured profile records.\n\n## Use cases\n\n- Bulk extraction of LinkedIn profile details including work experience, education history, and location information.  \n- Gathering languages and certifications listed on LinkedIn profiles for enrichment or analysis.  \n- Collecting company-related information from multiple profiles in a single run.  \n- Running large batch jobs to process many LinkedIn profiles simultaneously with batch status tracking.",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "profile",
+            "eventDescription": "Single profile in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 12525,
+      "totalRuns": 10071495,
+      "totalUsers7Days": 190,
+      "totalUsers30Days": 470,
+      "totalUsers90Days": 1021,
+      "actorReviewRating": 4.375372128102551,
+      "actorReviewCount": 15
+    },
+    "url": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 4.37537212810255,
+      "reviewsCount": 15,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 5,
+        "5": 9
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Profile Batch Detail Scraper (No Cookies Required)\n\nA LinkedIn profile batch scraper that extracts detailed, structured profile data without requiring cookies; it performs bulk scraping of multiple LinkedIn profiles in a single run and returns per-profile records containing basic profile information, work experience history, education history, languages, certifications, location data, and company details, plus batch-level processing status and summary metrics. Keywords: LinkedIn scraping, batch profile extraction, profile details, work experience, education history, languages and certifications, location enrichment, company data, no cookies required, structured profile records.\n\n## Use cases\n\n- Bulk extraction of LinkedIn profile details including work experience, education history, and location information.  \n- Gathering languages and certifications listed on LinkedIn profiles for enrichment or analysis.  \n- Collecting company-related information from multiple profiles in a single run.  \n- Running large batch jobs to process many LinkedIn profiles simultaneously with batch status tracking.",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "reasonForChange": null,
+      "startedAt": "2025-02-09T16:15:37.573Z",
+      "pricePerUnitUsd": 0.03,
+      "unitName": "batch-run",
+      "createdAt": "2025-01-26T16:19:11.994Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-01-26T16:19:32.378Z",
+      "notifiedAboutChangeAt": "2025-02-09T19:09:19.750Z"
+    },
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "profile",
+      "startedAt": "2025-03-26T00:00:00.000Z",
+      "createdAt": "2025-03-12T03:50:50.756Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-03-12T03:51:11.211Z",
+      "notifiedAboutChangeAt": "2025-03-26T04:05:18.573Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-21T18:05:01.042Z",
+      "startedAt": "2026-01-21T18:05:01.042Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "profile",
+            "eventDescription": "Single profile in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "profile",
+            "eventDescription": "Single profile in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:20:06.730Z",
+      "createdAt": "2026-11-02T13:20:07.152Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T13:30:31.233Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "profile",
+          "eventDescription": "Single profile in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:20:06.730Z",
+    "createdAt": "2026-11-02T13:20:07.152Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T13:30:31.233Z"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "datasetType": "synthetic",
+  "generatedAtUtc": "2026-12-11T08:55:00Z",
+  "profiles": [
+    {
+      "basic_info": {
+        "fullname": "Aarav Sharma",
+        "first_name": "Aarav",
+        "last_name": "Sharma",
+        "headline": "Principal Backend Engineer | Distributed Systems",
+        "public_identifier": "syn-aarav-sharma",
+        "profile_url": "https://www.linkedin.com/in/syn-aarav-sharma/",
+        "profile_picture_url": "https://example.test/avatars/aarav.jpg",
+        "background_picture_url": "https://example.test/bg/aarav.jpg",
+        "about": "Building fault-tolerant data pipelines & APIs.",
+        "location": { "country": "India", "city": "Bengaluru", "full": "Bengaluru, Karnataka, India", "postal_code": "560001", "country_code": "IN" },
+        "creator_hashtags": ["#distributedsystems", "#typescript"],
+        "is_creator": true,
+        "is_influencer": false,
+        "is_premium": true,
+        "open_to_work": false,
+        "created_timestamp": 1580515200000,
+        "show_follower_count": true,
+        "memorialized": false,
+        "is_top_voice": false,
+        "primary_locale": "en_US",
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic01",
+        "follower_count": 4200,
+        "connection_count": 500,
+        "top_education_school": { "name": "Example Institute of Technology", "urn": "1001", "url": "https://www.linkedin.com/school/example-it/", "logo_url": "https://example.test/schools/it.png" },
+        "current_company": "SynTech Labs",
+        "current_job_title": "Principal Backend Engineer",
+        "current_company_urn": "910001",
+        "top_skills": ["TypeScript", "Node.js", "PostgreSQL"],
+        "email": "aarav.sharma@example.test"
+      },
+      "email_authorized": true,
+      "experience": [
+        {
+          "title": "Principal Backend Engineer",
+          "company": "SynTech Labs",
+          "description": "Lead platform architecture, >=99.9% uptime.",
+          "duration": "Jan 2023 - Present · 3 yrs",
+          "start_date": { "year": 2023, "month": "Jan" },
+          "is_current": true,
+          "company_linkedin_url": "https://www.linkedin.com/company/syntech-labs/",
+          "skills": ["TypeScript", "Node.js"],
+          "skills_url": "https://www.linkedin.com/in/syn-aarav-sharma/overlay/skills"
+        },
+        {
+          "title": "Software Engineer",
+          "company": "Orbit Data Inc",
+          "description": "Worked on ingestion pipelines, quotes \"safe\" & commas, newlines\nhandled.",
+          "duration": "Jun 2019 - Dec 2022 · 3 yrs 7 mos",
+          "start_date": { "year": 2019, "month": "Jun" },
+          "end_date": { "year": 2022, "month": "Dec" },
+          "is_current": false,
+          "company_linkedin_url": "https://www.linkedin.com/company/orbit-data/"
+        }
+      ],
+      "education": [
+        {
+          "school": "Example Institute of Technology",
+          "degree": "B.Tech",
+          "degree_name": "Bachelor of Technology",
+          "duration": "2015 - 2019",
+          "school_linkedin_url": "https://www.linkedin.com/company/1001/",
+          "school_logo_url": "https://example.test/schools/it.png",
+          "start_date": { "year": 2015 },
+          "end_date": { "year": 2019 },
+          "school_id": "1001"
+        }
+      ],
+      "projects": [{ "name": "StreamEngine", "description": "High-throughput queue processor", "is_current": true }],
+      "certifications": [{ "name": "Cloud Architect", "issuer": "Example Cloud", "issued_date": "Issued Mar 2024" }],
+      "languages": [{ "language": "English", "proficiency": "Full professional proficiency" }, { "language": "Hindi", "proficiency": "Native or bilingual proficiency" }],
+      "skills": [{ "name": "TypeScript", "endorsement_count": 42 }],
+      "recommendations": [{ "recommender_name": "Clara Moreau", "title": "VP Engineering", "relationship": "Managed Aarav directly", "text": "Exceptional systems engineer.", "date": "2025-05-10" }],
+      "honors": [{ "title": "Engineering Excellence Award", "issuer": "SynTech Labs", "date": "2024-12" }],
+      "localized": { "fr-FR": { "headline": "Ingénieur Backend Principal", "fullname": "Aarav Sharma" } }
+    },
+    {
+      "basic_info": {
+        "fullname": "Clara Moreau",
+        "first_name": "Clara",
+        "last_name": "Moreau",
+        "headline": "VP of Product · AI & Data",
+        "public_identifier": "clara.moreau",
+        "profile_url": "https://www.linkedin.com/in/clara.moreau/",
+        "location": { "country": "France", "city": "Paris", "full": "Paris, Île-de-France, France", "postal_code": "75001", "country_code": "FR" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic02",
+        "follower_count": 0,
+        "connection_count": 0,
+        "is_premium": false,
+        "open_to_work": false,
+        "current_company": "Orbit Data Inc",
+        "current_job_title": "VP of Product",
+        "current_company_urn": "910002",
+        "email": "clara.unauthorized@example.test"
+      },
+      "email_authorized": false,
+      "experience": [{ "title": "VP of Product", "company": "Orbit Data Inc", "is_current": true }],
+      "education": [],
+      "projects": null,
+      "certifications": [],
+      "languages": [{ "language": "French", "proficiency": "Native" }]
+    },
+    {
+      "basic_info": {
+        "fullname": "José García-López",
+        "first_name": "José",
+        "last_name": "García-López",
+        "headline": "=SUM(1,2) Security Researcher",
+        "public_identifier": "jose-garcia-lopez",
+        "profile_url": "https://es.linkedin.com/in/jose-garcia-lopez/",
+        "location": { "country": "Spain", "city": "Madrid", "full": "Madrid, Spain", "country_code": "ES" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic03",
+        "current_company": "Veritas Cyber",
+        "current_job_title": "Security Researcher"
+      },
+      "experience": [{ "title": "Security Researcher", "company": "Veritas Cyber", "is_current": true }],
+      "education": []
+    },
+    {
+      "basic_info": {
+        "fullname": "Hana Takahashi",
+        "first_name": "Hana",
+        "last_name": "Takahashi",
+        "headline": "Staff QA Automation Engineer",
+        "public_identifier": "hana-takahashi",
+        "profile_url": "https://jp.linkedin.com/in/hana-takahashi/",
+        "location": { "country": "Japan", "city": "Tokyo", "full": "Tokyo, Japan", "country_code": "JP" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic04",
+        "current_company": "SynTech Labs",
+        "current_job_title": "Staff QA Automation Engineer"
+      },
+      "experience": [{ "title": "Staff QA Automation Engineer", "company": "SynTech Labs", "is_current": true }]
+    },
+    {
+      "basic_info": {
+        "fullname": "Lukas Müller",
+        "first_name": "Lukas",
+        "last_name": "Müller",
+        "headline": "Data Scientist",
+        "public_identifier": "lukas-muller-de",
+        "profile_url": "https://de.linkedin.com/in/lukas-muller-de/",
+        "location": { "country": "Germany", "city": "Berlin", "full": "Berlin, Germany", "country_code": "DE" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic05",
+        "current_job_title": "Data Scientist"
+      },
+      "localized": { "de-DE": { "headline": "Datenwissenschaftler", "first_name": "Lukas" } }
+    },
+    {
+      "basic_info": {
+        "fullname": "Maya Patel",
+        "first_name": "Maya",
+        "last_name": "Patel",
+        "headline": "Staff Frontend Architect",
+        "public_identifier": "maya-patel-ui",
+        "profile_url": "https://www.linkedin.com/in/maya-patel-ui/",
+        "location": { "country": "United States", "city": "Austin", "full": "Austin, TX, United States", "country_code": "US" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic06",
+        "current_job_title": "Staff Frontend Architect"
+      }
+    },
+    {
+      "basic_info": {
+        "fullname": "Omar Hassan",
+        "first_name": "Omar",
+        "last_name": "Hassan",
+        "headline": "DevOps Lead",
+        "public_identifier": "omar-hassan-ops",
+        "profile_url": "https://www.linkedin.com/in/omar-hassan-ops/",
+        "location": { "country": "United Arab Emirates", "city": "Dubai", "full": "Dubai, UAE", "country_code": "AE" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic07",
+        "current_job_title": "DevOps Lead"
+      }
+    },
+    {
+      "basic_info": {
+        "fullname": "Sofia Rossi",
+        "first_name": "Sofia",
+        "last_name": "Rossi",
+        "headline": "Product Designer",
+        "public_identifier": "sofia-rossi-ux",
+        "profile_url": "https://www.linkedin.com/in/sofia-rossi-ux/",
+        "location": { "country": "Italy", "city": "Milan", "full": "Milan, Italy", "country_code": "IT" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic08"
+      }
+    },
+    {
+      "basic_info": {
+        "fullname": "Wei Chen",
+        "first_name": "Wei",
+        "last_name": "Chen",
+        "headline": "ML Infrastructure Engineer",
+        "public_identifier": "wei-chen-ml",
+        "profile_url": "https://www.linkedin.com/in/wei-chen-ml/",
+        "location": { "country": "Singapore", "city": "Singapore", "full": "Singapore", "country_code": "SG" },
+        "urn": "urn:li:fsd_profile:ACoAAASynthetic09"
+      }
+    },
+    {
+      "basic_info": {
+        "fullname": "Incomplete Member",
+        "public_identifier": "syn-incomplete-10",
+        "profile_url": "https://www.linkedin.com/in/syn-incomplete-10/",
+        "about": ""
+      }
+    }
+  ],
+  "companies": [
+    {
+      "basic_info": {
+        "company_id": "910001",
+        "company_urn": "urn:li:company:910001",
+        "public_identifier": "syntech-labs",
+        "linkedin_url": "https://www.linkedin.com/company/syntech-labs/",
+        "name": "SynTech Labs",
+        "description": "Cloud automation and distributed systems platform.",
+        "website": "https://syntech.example.test",
+        "industries": ["Software Development", "Information Technology"],
+        "industry": "Software Development",
+        "specialties": ["Distributed Systems", "TypeScript"],
+        "logo_url": "https://example.test/logos/syntech.png",
+        "founded_year": 2018,
+        "company_size": "51-200 employees",
+        "company_type": "Privately Held"
+      },
+      "stats": { "employee_count": 145, "follower_count": 12400 },
+      "locations": {
+        "headquarters": { "location_id": "102713980", "city": "Bengaluru", "country": "India", "country_code": "IN", "postal_code": "560001" },
+        "offices": [{ "location_id": "103644278", "city": "Austin", "country": "United States", "country_code": "US" }]
+      },
+      "industry_ids": ["4", "96"],
+      "funding": { "funding_rounds": 2, "last_funding_type": "Series A", "last_funding_date": "2024-06-15", "last_funding_amount": 18000000, "total_funding": 23000000, "currency": "USD" }
+    },
+    {
+      "basic_info": {
+        "company_id": "910002",
+        "public_identifier": "orbit-data",
+        "linkedin_url": "https://www.linkedin.com/company/orbit-data/",
+        "name": "Orbit Data Inc",
+        "description": "Enterprise analytics and data governance.",
+        "industry": "Data Infrastructure",
+        "company_size": "201-500 employees"
+      },
+      "stats": { "employee_count": 320, "follower_count": 28500 },
+      "locations": { "headquarters": { "location_id": "105015875", "city": "Paris", "country": "France", "country_code": "FR" } },
+      "industry_ids": ["96"]
+    },
+    {
+      "basic_info": {
+        "company_id": "910003",
+        "public_identifier": "veritas-cyber",
+        "linkedin_url": "https://www.linkedin.com/company/veritas-cyber/",
+        "name": "Veritas Cyber",
+        "description": "Application security and threat telemetry.",
+        "industry": "Computer and Network Security",
+        "company_size": "11-50 employees"
+      },
+      "stats": { "employee_count": 42, "follower_count": 3100 },
+      "locations": { "headquarters": { "location_id": "105646813", "city": "Madrid", "country": "Spain", "country_code": "ES" } },
+      "industry_ids": ["118"]
+    },
+    {
+      "basic_info": {
+        "company_id": "910004",
+        "public_identifier": "nordic-robotics",
+        "linkedin_url": "https://www.linkedin.com/company/nordic-robotics/",
+        "name": "Nordic Robotics AB",
+        "description": "Autonomous industrial robotics and automation.",
+        "industry": "Automation Machinery Manufacturing",
+        "company_size": "501-1000 employees"
+      },
+      "stats": { "employee_count": 640, "follower_count": 41000 },
+      "locations": { "headquarters": { "location_id": "105117694", "city": "Stockholm", "country": "Sweden", "country_code": "SE" } },
+      "industry_ids": ["147"]
+    },
+    {
+      "basic_info": {
+        "company_id": "910005",
+        "public_identifier": "zero-metric-org",
+        "linkedin_url": "https://www.linkedin.com/company/zero-metric-org/",
+        "name": "Zero Metric Org",
+        "description": "Minimal company record with zero followers.",
+        "industry": "Non-profit Organizations",
+        "company_size": "1-10 employees"
+      },
+      "stats": { "employee_count": 0, "follower_count": 0 },
+      "locations": null,
+      "industry_ids": ["100"]
+    }
+  ],
+  "employees": [
+    { "company_id": "910001", "public_identifier": "syn-aarav-sharma", "profile_url": "https://www.linkedin.com/in/syn-aarav-sharma/", "fullname": "Aarav Sharma", "job_title": "Principal Backend Engineer", "is_current": true },
+    { "company_id": "910001", "public_identifier": "hana-takahashi", "profile_url": "https://www.linkedin.com/in/hana-takahashi/", "fullname": "Hana Takahashi", "job_title": "Staff QA Automation Engineer", "is_current": true },
+    { "company_id": "910001", "public_identifier": "syn-intern-1", "profile_url": "https://www.linkedin.com/in/syn-intern-1/", "fullname": "Former Intern", "job_title": "Software Engineering Intern", "is_current": false },
+    { "company_id": "910002", "public_identifier": "clara.moreau", "profile_url": "https://www.linkedin.com/in/clara.moreau/", "fullname": "Clara Moreau", "job_title": "VP of Product", "is_current": true },
+    { "company_id": "910002", "public_identifier": "maya-patel-ui", "profile_url": "https://www.linkedin.com/in/maya-patel-ui/", "fullname": "Maya Patel", "job_title": "Staff Frontend Architect", "is_current": true },
+    { "company_id": "910003", "public_identifier": "jose-garcia-lopez", "profile_url": "https://www.linkedin.com/in/jose-garcia-lopez/", "fullname": "José García-López", "job_title": "Security Researcher", "is_current": true },
+    { "company_id": "910004", "public_identifier": "omar-hassan-ops", "profile_url": "https://www.linkedin.com/in/omar-hassan-ops/", "fullname": "Omar Hassan", "job_title": "DevOps Lead", "is_current": true },
+    { "company_id": "910005", "public_identifier": "sofia-rossi-ux", "profile_url": "https://www.linkedin.com/in/sofia-rossi-ux/", "fullname": "Sofia Rossi", "job_title": "Product Designer", "is_current": true }
+  ],
+  "posts": [
+    { "id": "7300000000000000001", "url": "https://www.linkedin.com/posts/syn-aarav-sharma_distributed-systems-activity-7300000000000000001-aa01/", "text": "Scaling TypeScript event pipelines safely with zero data loss.", "posted_at": { "timestamp": 1796900000000 }, "author": { "username": "syn-aarav-sharma", "profile_url": "https://www.linkedin.com/in/syn-aarav-sharma/", "member_urn": "urn:li:fsd_profile:ACoAAASynthetic01", "job_title": "Principal Backend Engineer", "company_id": "910001", "industry_id": "4" }, "company_id": "910001", "company_slug": "syntech-labs", "stats": { "total_reactions": 120, "comments": 14, "reposts": 9 } },
+    { "id": "7300000000000000002", "url": "https://www.linkedin.com/posts/clara.moreau_ai-governance-activity-7300000000000000002-bb02/", "text": "Why deterministic validation matters for AI product teams.", "posted_at": { "timestamp": 1796800000000 }, "author": { "username": "clara.moreau", "profile_url": "https://www.linkedin.com/in/clara.moreau/", "member_urn": "urn:li:fsd_profile:ACoAAASynthetic02", "job_title": "VP of Product", "company_id": "910002", "industry_id": "96" }, "company_id": "910002", "company_slug": "orbit-data", "stats": { "total_reactions": 240, "comments": 30, "reposts": 18 } },
+    { "id": "7300000000000000003", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7300000000000000003/", "text": "Zero-trust localhost security checklist for local dev tools.", "posted_at": { "timestamp": 1796700000000 }, "author": { "username": "jose-garcia-lopez", "profile_url": "https://www.linkedin.com/in/jose-garcia-lopez/", "member_urn": "urn:li:fsd_profile:ACoAAASynthetic03", "job_title": "Security Researcher", "company_id": "910003", "industry_id": "118" }, "company_id": "910003", "company_slug": "veritas-cyber", "stats": { "total_reactions": 85, "comments": 4, "reposts": 12 } },
+    { "id": "7300000000000000004", "text": "Regression testing complex exports: CSV, TSV, XLSX, XML.", "posted_at": { "timestamp": 1796600000000 }, "author": { "username": "hana-takahashi", "profile_url": "https://www.linkedin.com/in/hana-takahashi/", "company_id": "910001", "industry_id": "4" }, "company_id": "910001", "company_slug": "syntech-labs", "stats": { "total_reactions": 64, "comments": 5, "reposts": 2 } },
+    { "id": "7300000000000000005", "text": "Benchmarking 1000-profile batch processing in Node 24.", "posted_at": { "timestamp": 1796500000000 }, "author": { "username": "syn-aarav-sharma", "company_id": "910001", "industry_id": "4" }, "company_id": "910001", "company_slug": "syntech-labs", "stats": { "total_reactions": 310, "comments": 21, "reposts": 44 } },
+    { "id": "7300000000000000006", "text": "Robotics telemetry in cold warehouses.", "posted_at": { "timestamp": 1796400000000 }, "author": { "username": "omar-hassan-ops", "company_id": "910004", "industry_id": "147" }, "company_id": "910004", "company_slug": "nordic-robotics", "stats": { "total_reactions": 42, "comments": 3, "reposts": 1 } },
+    { "id": "7300000000000000007", "text": "Design systems with accessible contrast and skip links.", "posted_at": { "timestamp": 1796300000000 }, "author": { "username": "sofia-rossi-ux", "company_id": "910005", "industry_id": "100" }, "company_id": "910005", "company_slug": "zero-metric-org", "stats": { "total_reactions": 19, "comments": 2, "reposts": 0 } },
+    { "id": "7300000000000000008", "text": "Quarterly open-source dependency audit notes.", "posted_at": "2026-12-09T12:00:00Z", "author": { "username": "jose-garcia-lopez", "company_id": "910003", "industry_id": "118" }, "company_id": "910003", "company_slug": "veritas-cyber", "stats": { "total_reactions": 53, "comments": 6, "reposts": 7 } },
+    { "id": "7300000000000000009", "text": "Type-safe schema contracts for local analytics.", "posted_at": "2026-12-05T08:30:00Z", "author": { "username": "maya-patel-ui", "company_id": "910002", "industry_id": "96" }, "company_id": "910002", "company_slug": "orbit-data", "stats": { "total_reactions": 77, "comments": 8, "reposts": 5 } },
+    { "id": "7300000000000000010", "text": "Historical post outside past-week window.", "posted_at": "2026-10-01T00:00:00Z", "author": { "username": "syn-aarav-sharma", "company_id": "910001", "industry_id": "4" }, "company_id": "910001", "company_slug": "syntech-labs", "stats": { "total_reactions": 0, "comments": 0, "reposts": 0 } }
+  ],
+  "jobs": [
+    { "job_id": "4100000001", "title": "Senior Distributed Systems Engineer", "description": "Build TypeScript & Node 24 services.", "company": "SynTech Labs", "company_id": "910001", "company_url": "https://www.linkedin.com/company/syntech-labs/", "location": "Bengaluru, India", "location_id": "102713980", "workplace_type": "hybrid", "experience_level": "mid_senior", "posted_at": "2026-12-10T08:00:00Z", "applicants_count": 4, "is_easy_apply": true },
+    { "job_id": "4100000002", "title": "Staff Data Infrastructure Engineer", "description": "Design schema validation & data governance pipelines.", "company": "Orbit Data Inc", "company_id": "910002", "company_url": "https://www.linkedin.com/company/orbit-data/", "location": "Paris, France", "location_id": "105015875", "workplace_type": "remote", "experience_level": "mid_senior", "posted_at": "2026-12-09T10:00:00Z", "applicants_count": 25, "is_easy_apply": false },
+    { "job_id": "4100000003", "title": "Application Security Engineer", "description": "Audit browser & Node API security controls.", "company": "Veritas Cyber", "company_id": "910003", "company_url": "https://www.linkedin.com/company/veritas-cyber/", "location": "Madrid, Spain", "location_id": "105646813", "workplace_type": "remote", "experience_level": "associate", "posted_at": "2026-12-08T15:00:00Z", "applicants_count": 7, "is_easy_apply": true },
+    { "job_id": "4100000004", "title": "Robotics Platform Lead", "description": "Edge telemetry & industrial automation.", "company": "Nordic Robotics AB", "company_id": "910004", "company_url": "https://www.linkedin.com/company/nordic-robotics/", "location": "Stockholm, Sweden", "location_id": "105117694", "workplace_type": "onsite", "experience_level": "director", "posted_at": "2026-11-25T12:00:00Z", "applicants_count": 18, "is_easy_apply": false },
+    { "job_id": "4100000005", "title": "Accessibility Design Intern", "description": "WCAG 2.2 audits for web workspaces.", "company": "Zero Metric Org", "company_id": "910005", "company_url": "https://www.linkedin.com/company/zero-metric-org/", "location": "Milan, Italy", "workplace_type": "hybrid", "experience_level": "internship", "posted_at": "2026-12-10T01:00:00Z", "applicants_count": 2, "is_easy_apply": true }
+  ],
+  "reactions": [
+    { "id": "rx-1", "post_id": "7300000000000000001", "reaction_type": "LIKE", "posted_at": "2026-12-10T10:00:00Z", "reactor": { "username": "hana-takahashi", "profile_url": "https://www.linkedin.com/in/hana-takahashi/", "name": "Hana Takahashi" }, "post": { "id": "7300000000000000001", "text": "Scaling TypeScript event pipelines safely with zero data loss." } },
+    { "id": "rx-2", "post_id": "7300000000000000001", "reaction_type": "PRAISE", "posted_at": "2026-12-10T11:00:00Z", "reactor": { "username": "clara.moreau", "profile_url": "https://www.linkedin.com/in/clara.moreau/", "name": "Clara Moreau" }, "post": { "id": "7300000000000000001" } },
+    { "id": "rx-3", "post_id": "7300000000000000001", "reaction_type": "EMPATHY", "posted_at": "2026-12-10T12:00:00Z", "reactor": { "username": "maya-patel-ui", "profile_url": "https://www.linkedin.com/in/maya-patel-ui/", "name": "Maya Patel" } },
+    { "id": "rx-4", "post_id": "7300000000000000002", "reaction_type": "APPRECIATION", "posted_at": "2026-12-09T14:00:00Z", "reactor": { "username": "syn-aarav-sharma", "profile_url": "https://www.linkedin.com/in/syn-aarav-sharma/", "name": "Aarav Sharma" } },
+    { "id": "rx-5", "post_id": "7300000000000000003", "reaction_type": "INTEREST", "posted_at": "2026-12-09T15:00:00Z", "reactor": { "username": "omar-hassan-ops", "profile_url": "https://www.linkedin.com/in/omar-hassan-ops/", "name": "Omar Hassan" } },
+    { "id": "rx-6", "post_id": "7300000000000000005", "reaction_type": "LIKE", "posted_at": "2026-12-08T16:00:00Z", "reactor": { "username": "wei-chen-ml", "profile_url": "https://www.linkedin.com/in/wei-chen-ml/", "name": "Wei Chen" } }
+  ],
+  "comments": [
+    { "post_id": "7300000000000000001", "comment_id": "c-101", "text": "Great writeup on idempotent consumers.", "posted_at": "2026-12-10T12:00:00Z", "author": { "username": "hana-takahashi", "profile_url": "https://www.linkedin.com/in/hana-takahashi/", "name": "Hana Takahashi" }, "stats": { "total_reactions": 12 }, "replies": [ { "comment_id": "c-102", "text": "Thanks Hana! Adding batch benchmarks next.", "posted_at": "2026-12-10T12:15:00Z", "author": { "username": "syn-aarav-sharma", "profile_url": "https://www.linkedin.com/in/syn-aarav-sharma/", "name": "Aarav Sharma" }, "stats": { "total_reactions": 5 }, "replies": [ { "comment_id": "c-103", "text": "Looking forward to the numbers.", "posted_at": "2026-12-10T12:30:00Z", "author": { "username": "hana-takahashi", "profile_url": "https://www.linkedin.com/in/hana-takahashi/", "name": "Hana Takahashi" } } ] } ] },
+    { "post_id": "7300000000000000001", "comment_id": "c-104", "text": "How did you handle memory pressure at 1000 rows?", "posted_at": "2026-12-10T13:00:00Z", "author": { "username": "clara.moreau", "profile_url": "https://www.linkedin.com/in/clara.moreau/", "name": "Clara Moreau" }, "stats": { "total_reactions": 28 } },
+    { "post_id": "7300000000000000002", "comment_id": "c-201", "text": "Strict schema checks saved us twice.", "posted_at": "2026-12-09T18:00:00Z", "author": { "username": "jose-garcia-lopez", "profile_url": "https://www.linkedin.com/in/jose-garcia-lopez/", "name": "José García-López" } },
+    { "post_id": "7300000000000000002", "comment_id": "c-202", "parent_comment_id": "c-201", "text": "Agreed, Ajv validation catches silent drift.", "posted_at": "2026-12-09T18:20:00Z", "author": { "username": "clara.moreau", "profile_url": "https://www.linkedin.com/in/clara.moreau/", "name": "Clara Moreau" } },
+    { "post_id": "7300000000000000003", "comment_id": "c-301", "text": "Origin validation + Host header check is essential.", "posted_at": "2026-12-09T19:00:00Z", "author": { "username": "syn-aarav-sharma", "profile_url": "https://www.linkedin.com/in/syn-aarav-sharma/", "name": "Aarav Sharma" } },
+    { "post_id": "7300000000000000005", "comment_id": "c-501", "text": "Sub-second execution for 1000 synthetic profiles.", "posted_at": "2026-12-08T10:00:00Z", "author": { "username": "wei-chen-ml", "profile_url": "https://www.linkedin.com/in/wei-chen-ml/", "name": "Wei Chen" } }
+  ],
+  "reshares": [
+    { "id": "rs-1", "original_post_id": "7300000000000000001", "repost_url": "https://www.linkedin.com/feed/update/urn:li:activity:7300000000000000101/", "text": "Recommended read on Node pipelines.", "posted_at": "2026-12-10T14:00:00Z", "reposter": { "username": "maya-patel-ui", "profile_url": "https://www.linkedin.com/in/maya-patel-ui/", "name": "Maya Patel" }, "original_post": { "id": "7300000000000000001", "text": "Scaling TypeScript event pipelines safely with zero data loss." }, "stats": { "total_reactions": 9 } },
+    { "id": "rs-2", "original_post_id": "7300000000000000001", "repost_url": "https://www.linkedin.com/feed/update/urn:li:activity:7300000000000000102/", "posted_at": "2026-12-10T15:00:00Z", "reposter": { "username": "omar-hassan-ops", "profile_url": "https://www.linkedin.com/in/omar-hassan-ops/", "name": "Omar Hassan" } },
+    { "id": "rs-3", "original_post_id": "7300000000000000002", "repost_url": "https://www.linkedin.com/feed/update/urn:li:activity:7300000000000000103/", "posted_at": "2026-12-09T20:00:00Z", "reposter": { "username": "sofia-rossi-ux", "profile_url": "https://www.linkedin.com/in/sofia-rossi-ux/", "name": "Sofia Rossi" } },
+    { "id": "rs-4", "original_post_id": "7300000000000000003", "repost_url": "https://www.linkedin.com/feed/update/urn:li:activity:7300000000000000104/", "posted_at": "2026-12-09T21:00:00Z", "reposter": { "username": "hana-takahashi", "profile_url": "https://www.linkedin.com/in/hana-takahashi/", "name": "Hana Takahashi" } }
+  ],
+  "searchQueries": [
+    { "actor": "03-profile-search", "input": { "firstname": "Aarav", "location": "Bengaluru" } },
+    { "actor": "03-profile-search", "input": { "current_job_title": "Security Researcher" } },
+    { "actor": "04-company-search", "input": { "keyword": "robotics", "company_sizes": ["501-1000 employees"] } },
+    { "actor": "04-company-search", "input": { "keyword": "automation", "location_ids": "102713980", "industry_ids": "4" } },
+    { "actor": "11-posts-search", "input": { "keyword": "\"TypeScript\" OR security", "sort_type": "date_posted" } },
+    { "actor": "11-posts-search", "input": { "company_urns": "urn:li:organization:910001", "date_filter": "past-week" } },
+    { "actor": "14-jobs-search", "input": { "keywords": "Engineer", "remote": "remote", "easy_apply": "true", "under_10_applicants": "true" } },
+    { "actor": "14-jobs-search", "input": { "keywords": "Data", "easy_apply": "false", "under_10_applicants": "false" } },
+    { "actor": "07-company-employees", "input": { "identifier": "syntech-labs", "job_title": "(Principal OR QA) -intern" } },
+    { "actor": "19-post-engagements", "input": { "postIds": ["7300000000000000001"], "sortOrder": "most relevant" } }
+  ],
+  "invalidInputCases": [
+    { "id": "INV-01", "actor": "01-profile-detail", "case": "Missing sourceData/sourceHtml (fail-closed)", "input": { "username": "saurav-kumar-017603455" }, "expectedCode": "LIVE_SOURCE_BLOCKED" },
+    { "id": "INV-02", "actor": "01-profile-detail", "case": "Foreign hostname masquerading as linkedin.com", "input": { "username": "https://linkedin.com.evil.test/in/user/", "sourceData": { "profiles": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-03", "actor": "01-profile-detail", "case": "Ambiguous dual sourceData + sourceHtml", "input": { "username": "syn-aarav-sharma", "sourceData": { "profiles": [] }, "sourceHtml": "<html></html>" }, "expectedCode": "AMBIGUOUS_SOURCE" },
+    { "id": "INV-04", "actor": "01-profile-detail", "case": "Unsupported HTML without canonical/Person", "input": { "username": "syn-aarav-sharma", "sourceHtml": "<html><body>No metadata</body></html>" }, "expectedCode": "UNSUPPORTED_PROFILE_HTML" },
+    { "id": "INV-05", "actor": "02-company-detail", "case": "Empty identifier array", "input": { "identifier": [], "sourceData": { "companies": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-06", "actor": "02-company-detail", "case": "Profile /in/ URL passed to company lookup", "input": { "identifier": ["https://www.linkedin.com/in/syn-aarav-sharma/"], "sourceData": { "companies": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-07", "actor": "03-profile-search", "case": "Whitespace-only filters", "input": { "firstname": "   ", "sourceData": { "profiles": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-08", "actor": "04-company-search", "case": "Non-numeric location_ids", "input": { "keyword": "cloud", "location_ids": "Bengaluru", "sourceData": { "companies": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-09", "actor": "04-company-search", "case": "Unsupported company_sizes enum", "input": { "keyword": "cloud", "company_sizes": ["1-5"], "sourceData": { "companies": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-10", "actor": "05-profile-batch", "case": "Exceeds max 1000 usernames", "input": { "usernames": ["u1"], "maxCheck": 1001 }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-11", "actor": "06-profile-full-sections", "case": "Invalid locale format", "input": { "usernames": ["syn-aarav-sharma"], "locale": "English", "sourceData": { "profiles": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-12", "actor": "07-company-employees", "case": "Unbalanced Boolean job_title parenthesis", "input": { "identifier": "910001", "job_title": "(Engineer OR", "sourceData": { "employees": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-13", "actor": "09-profile-posts", "case": "Invalid pagination_token on page 2", "input": { "username": "syn-aarav-sharma", "page_number": 2, "pagination_token": "tampered", "sourceData": { "posts": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-14", "actor": "11-posts-search", "case": "Unclosed quote in keyword", "input": { "keyword": "\"unclosed phrase", "sourceData": { "posts": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-15", "actor": "11-posts-search", "case": "Trailing OR operator in keyword", "input": { "keyword": "typescript OR", "sourceData": { "posts": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-16", "actor": "13-post-detail", "case": "Invalid post URL domain", "input": { "post_urls": ["https://evil.test/feed/update/urn:li:activity:123"], "sourceData": { "posts": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-17", "actor": "14-jobs-search", "case": "page_number=0 below minimum", "input": { "page_number": 0, "sourceData": { "jobs": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-18", "actor": "15-job-detail", "case": "Non-numeric job_id", "input": { "job_id": ["not-a-job-id"], "sourceData": { "jobs": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-19", "actor": "17-post-reactions", "case": "Unsupported reaction_type", "input": { "post_urls": ["7300000000000000001"], "reaction_type": "DISLIKE", "sourceData": { "reactions": [] } }, "expectedCode": "INVALID_INPUT" },
+    { "id": "INV-20", "actor": "19-post-engagements", "case": "Cyclic comment parent_comment_id", "input": { "postIds": ["7300000000000000001"], "sourceData": { "comments": [{ "post_id": "7300000000000000001", "comment_id": "1", "parent_comment_id": "2" }, { "post_id": "7300000000000000001", "comment_id": "2", "parent_comment_id": "1" }] } }, "expectedCode": "INVALID_SOURCE_DATA" }
+  ]
+}

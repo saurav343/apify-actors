@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README advertises post content, author metadata and engagement. No published dataset row example identified.",
+  "documentationEvidence": "README output descriptions",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-posts-search-scraper-no-cookies/builds/default",
+    "https://api.apify.com/v2/actor-builds/STv2NZkzPyg4WS2Yy/openapi.json",
+    "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "buildNumber": "0.1.57",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "07-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "identifier": "{{company_a_url}}",
+        "job_title": "\"{{consented_role_a}}\"",
+        "max_employees": 2
+      },
+      "goal": "Small positive smoke test against the authorized reference. Use a controlled company and compare current employment, exact titles and any Boolean filter behavior against its consented roster.",
+      "scopeNote": "Use an organization and exact job-title match known to cover only authorized employees. Use the one-result fallback if the approved scope has one employee.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.02,
+      "proposedRunCapUsd": 0.03,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "identifier": "{{company_a_url}}",
+        "job_title": "\"{{consented_role_a}}\"",
+        "max_employees": 1
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "07-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "identifier": "{{company_a_url}}",
+        "job_title": "(\"{{consented_role_a}}\" OR \"{{consented_role_b}}\")",
+        "max_employees": 1
+      },
+      "goal": "Use titles expected to identify only approved participants. Confirm both predicates locally first. One returned row is enough for a smoke check.",
+      "scopeNote": "Use only a controlled organization with narrowly scoped, prechecked consenting title matches.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "07-A",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "identifier": "{{company_a_url}}",
+    "max_employees": 0
+  }
+}

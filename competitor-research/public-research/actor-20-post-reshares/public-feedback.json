@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5,
+    "ratingsTotal": 1,
+    "visibleWrittenCardsOnFirstPage": 1,
+    "summary": "One visible written review gives general praise.",
+    "url": "https://apify.com/apimaestro/linkedin-post-reshares/reviews"
+  },
+  "issues": {
+    "total": 4,
+    "open": 0,
+    "closed": 4,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-post-reshares/issues/some-reposts-are-mis-ho9LHrYCIsjhi743S",
+      "https://apify.com/apimaestro/linkedin-post-reshares/issues/repost-timestamp-and-VJGtMuHbXKpLVimyf",
+      "https://apify.com/apimaestro/linkedin-post-reshares/issues/not-all-reposts-are-x13BJlIwVhXwH2qjm"
+    ],
+    "summary": "Public reports cite missing reposts, timestamps and engagement metrics.",
+    "url": "https://apify.com/apimaestro/linkedin-post-reshares/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

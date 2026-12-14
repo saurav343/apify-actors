@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "linkedin-profile-details-scraper",
+    "title": "LinkedIn Profile Details Scraper (Authorized Source MVP)",
+    "description": "Extract structured LinkedIn profile data from authorized HTML, OAuth self-profile API, or local test fixtures with strict validation and consent-gated email handling.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-start"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,36 @@
+{
+  "title": "LinkedIn Profile Full Sections Scraper",
+  "description": "Extract comprehensive LinkedIn profile information including work experience, education history, skills, languages and all available sections. Supports both single profile and batch processing using profile usernames or URLs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "usernames": {
+      "title": "Multiple Profile Usernames or URLs (Batch)",
+      "type": "array",
+      "description": "LinkedIn profile usernames or URLs for batch processing (e.g., 'neal-mohan' from linkedin.com/in/neal-mohan). Use this for processing multiple profiles at once.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "prefill": [
+        "neal-mohan",
+        "satyanadella"
+      ]
+    },
+    "includeEmail": {
+      "title": "Search for Email",
+      "type": "boolean",
+      "description": "Whether to include email address in the profile data extraction if available",
+      "editor": "checkbox",
+      "default": false
+    },
+    "locale": {
+      "title": "Profile content locale (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "default": "",
+      "description": "Return profile fields (headline, name) in the specified language when the profile owner has set them up in that locale. Format: `<lang>-<COUNTRY>` (e.g: `es-ES`, `fr-FR`). Don't know your locale code? Look it up here: https://simplelocalize.io/data/locales/. Default is English"
+    }
+  },
+  "required": []
+}

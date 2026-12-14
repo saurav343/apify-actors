@@ -1,0 +1,16 @@
+# Redacted competitor execution log — apimaestro/linkedin-profile-detail
+# Run ID: Y6hzd89MsikEKb7Ii | Actor ID: VhxlqQXRwhW8H5hNV | Build: 0.1.59 (AFDbWF76qGqLbfHaf)
+# Started: 2026-12-10T10:15:43.938Z | Finished: 2026-12-10T10:15:47.556Z | Status: SUCCEEDED
+# Duration: 3475 ms | Memory allocated: 128 MB | Peak memory: 46227456 bytes | Cost: $0.005
+
+2026-12-10T10:15:44.116Z ACTOR: Pulling container image of build AFDbWF76qGqLbfHaf from registry.
+2026-12-10T10:15:44.119Z ACTOR: Creating container.
+2026-12-10T10:15:44.241Z ACTOR: Starting container.
+2026-12-10T10:15:44.249Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2026-12-10T10:15:45.355Z INFO  System info {"apifyVersion":"3.2.6","apifyClientVersion":"2.10.0","crawleeVersion":"3.12.0","osType":"Linux","nodeVersion":"v20.20.2"}
+2026-12-10T10:15:45.395Z Input: {
+2026-12-10T10:15:45.397Z   includeEmail: true,
+2026-12-10T10:15:45.399Z   username: '<REDACTED_LINKEDIN_PROFILE_URL>'
+2026-12-10T10:15:45.400Z }
+2026-12-10T10:15:47.350Z Response status: 200
+2026-12-10T10:15:47.419Z Successfully processed

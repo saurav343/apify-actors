@@ -1,0 +1,51 @@
+{
+  "title": "LinkedIn Profile Posts Scraper",
+  "description": "Extract recent posts and activity from any LinkedIn profile using their profile username.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "username": {
+      "title": "Profile Username or Url",
+      "type": "string",
+      "description": "LinkedIn profile username (e.g., 'satyanadella' or  'linkedin.com/in/satyanadella')",
+      "editor": "textfield",
+      "default": "satyanadella"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination (first page returns a pagination token for subsequent pages)",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "pagination_token": {
+      "title": "Pagination Token",
+      "type": "string",
+      "description": "Token from previous page response for paginated requests (optional, only needed for pages after first). For example, to get result from page 2, use pagination token from response of page 1",
+      "editor": "textfield",
+      "nullable": true
+    },
+    "limit": {
+      "title": "Result limit",
+      "type": "integer",
+      "description": "Optional: Limit the number of results per page (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "total_posts": {
+      "title": "Total Posts to Scrape (if set, it will override manual pagination settings)",
+      "type": "integer",
+      "description": "Enable automatic pagination: Set the total number of posts to scrape. This will override manual pagination settings.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "sectionCaption": "Automatic Pagination"
+    }
+  },
+  "required": [
+    "username"
+  ]
+}

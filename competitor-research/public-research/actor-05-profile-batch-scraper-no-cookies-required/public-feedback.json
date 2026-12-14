@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.375372128102551,
+    "ratingsTotal": 15,
+    "visibleWrittenCardsOnFirstPage": 10,
+    "summary": "The sampled written reviews are mostly positive about ease of use and batch speed.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/reviews"
+  },
+  "issues": {
+    "total": 21,
+    "open": 0,
+    "closed": 21,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues/limited-at-10-free-t-7YN3QFXASGHNaXYft",
+      "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues/work-experiences-und-jAk56eWI6RFEdxhkU",
+      "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues/inconsistent-profile-0owbpJqVqAHEGDsaC"
+    ],
+    "summary": "Issues mention a historical free-tier limit, incomplete experience and inconsistent exact-ID retrieval.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

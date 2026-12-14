@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-profile-comments",
+  "title": "Scoped Profile Comments",
+  "description": "Group supplied comments by approved author and apply the limit per profile.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

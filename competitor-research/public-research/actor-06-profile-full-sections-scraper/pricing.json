@@ -1,0 +1,131 @@
+{
+  "researchedOn": "2026-12-10",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-full-sections-scraper",
+    "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/pricing"
+  ],
+  "effectivePricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.01
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:13:12.663Z",
+    "createdAt": "2026-11-02T13:13:13.085Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T13:30:31.115Z"
+  },
+  "pricingHistory": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.01,
+      "unitName": "result",
+      "createdAt": "2025-04-26T11:20:31.587Z",
+      "startedAt": "2025-04-26T11:20:31.587Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-04-26T12:05:20.552Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-20T12:20:03.627Z",
+      "startedAt": "2026-01-20T12:20:03.627Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.01
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+            "isOneTimeEvent": false,
+            "eventPriceUsd": 0.01,
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-06-15T11:51:53.961Z",
+      "createdAt": "2026-06-15T11:51:55.719Z",
+      "apifyMarginPercentage": 0.2
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.01
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:13:12.663Z",
+      "createdAt": "2026-11-02T13:13:13.085Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T13:30:31.115Z"
+    }
+  ],
+  "displayedPlatformCosts": "Included on public Store pricing page",
+  "baselineEventRateUsd": 0.01,
+  "notes": [
+    "The event-description text still refers to $5 per 1,000. The current numeric rates and Store pricing both show $10 per 1,000."
+  ],
+  "tier2RunCapsUsd": {
+    "A": 0.03,
+    "B": 0.02
+  }
+}

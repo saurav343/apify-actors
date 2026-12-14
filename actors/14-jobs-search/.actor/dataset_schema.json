@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Job Search result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "jobsFound": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "searchParams": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "results": {
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

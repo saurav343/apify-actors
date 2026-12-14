@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Post Reshares result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "post_input": {
+        "type": "string"
+      },
+      "reshare_id": {
+        "type": [
+          "string",
+          "integer",
+          "null"
+        ]
+      },
+      "reposter": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "original_post": {
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

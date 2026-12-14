@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Scoped Profile Posts results",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Result records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

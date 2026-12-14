@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.3271723149360595,
+    "ratingsTotal": 18,
+    "visibleWrittenCardsOnFirstPage": 3,
+    "summary": "Positive reviews include a request to retrieve more than 100 posts.",
+    "url": "https://apify.com/apimaestro/linkedin-company-posts/reviews"
+  },
+  "issues": {
+    "total": 40,
+    "open": 1,
+    "closed": 39,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-company-posts/issues/return-coauthors-on-3WY3RudAPx9Ry1agl",
+      "https://apify.com/apimaestro/linkedin-company-posts/issues/pagination-stops-aft-ETCvML213LcwsqWSE",
+      "https://apify.com/apimaestro/linkedin-company-posts/issues/attachment-data-miss-pHNtqNuUbEza1uJBE"
+    ],
+    "summary": "An open request asks for co-authors. Closed reports mention later-page exhaustion and missing attachment data.",
+    "url": "https://apify.com/apimaestro/linkedin-company-posts/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

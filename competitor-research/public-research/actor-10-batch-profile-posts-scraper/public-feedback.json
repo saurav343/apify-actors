@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.9787955503505525,
+    "ratingsTotal": 13,
+    "visibleWrittenCardsOnFirstPage": 6,
+    "summary": "Reviews praise speed and cost. One review describes unexpectedly high spend on unintended profiles.",
+    "url": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/reviews"
+  },
+  "issues": {
+    "total": 9,
+    "open": 0,
+    "closed": 9,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues/keeps-pulling-same-p-totbTu5kCUK1jV71V",
+      "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues/set-up-max-3-content-p9Y4FAGwG8lHXVTFo",
+      "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues/add-ability-to-filte-6RkQw1agKgkOZ7EG0"
+    ],
+    "summary": "Reports concern repeated default-profile results, result caps and absent post-type filtering.",
+    "url": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

@@ -1,0 +1,2578 @@
+{
+  "generated": "node scripts/verify-actor-references.ts",
+  "scope": "Reference-derived contracts. Examples establish only their observed paths and types.",
+  "actors": [
+    {
+      "number": 1,
+      "id": "01-profile-detail",
+      "competitorId": "apimaestro/linkedin-profile-detail",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-01-profile-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-01-profile-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-01-profile-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-01-profile-detail/analysis.md",
+        "historicalComparison": "test-results/profile-audit/field-comparison.json"
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor2/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-01-profile-detail/input-schema.json",
+        "fields": [
+          {
+            "field": "username",
+            "referenceRequired": true,
+            "rules": {
+              "type": "string",
+              "default": "[see captured input schema]"
+            }
+          },
+          {
+            "field": "includeEmail",
+            "referenceRequired": false,
+            "rules": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "documentedPagination": "None exposed",
+        "documentedBatch": "Single identifier"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "SAVED_REDACTED_RUN",
+        "source": "test-results/profile-audit/field-comparison.json",
+        "observedFieldTypes": {
+          "basic_info": [
+            "object"
+          ],
+          "basic_info.fullname": [
+            "string"
+          ],
+          "basic_info.first_name": [
+            "string"
+          ],
+          "basic_info.last_name": [
+            "string"
+          ],
+          "basic_info.headline": [
+            "string"
+          ],
+          "basic_info.public_identifier": [
+            "string"
+          ],
+          "basic_info.profile_url": [
+            "string"
+          ],
+          "basic_info.profile_picture_url": [
+            "string"
+          ],
+          "basic_info.about": [
+            "string"
+          ],
+          "basic_info.location": [
+            "object"
+          ],
+          "basic_info.location.country": [
+            "string"
+          ],
+          "basic_info.location.city": [
+            "string"
+          ],
+          "basic_info.location.full": [
+            "string"
+          ],
+          "basic_info.location.postal_code": [
+            "string"
+          ],
+          "basic_info.location.country_code": [
+            "string"
+          ],
+          "basic_info.creator_hashtags": [
+            "array"
+          ],
+          "basic_info.is_creator": [
+            "boolean"
+          ],
+          "basic_info.is_influencer": [
+            "boolean"
+          ],
+          "basic_info.is_premium": [
+            "boolean"
+          ],
+          "basic_info.open_to_work": [
+            "boolean"
+          ],
+          "basic_info.created_timestamp": [
+            "number"
+          ],
+          "basic_info.show_follower_count": [
+            "boolean"
+          ],
+          "basic_info.background_picture_url": [
+            "string"
+          ],
+          "basic_info.memorialized": [
+            "boolean"
+          ],
+          "basic_info.is_top_voice": [
+            "boolean"
+          ],
+          "basic_info.primary_locale": [
+            "string"
+          ],
+          "basic_info.urn": [
+            "string"
+          ],
+          "basic_info.follower_count": [
+            "number"
+          ],
+          "basic_info.connection_count": [
+            "number"
+          ],
+          "basic_info.top_education_school": [
+            "object"
+          ],
+          "basic_info.top_education_school.name": [
+            "string"
+          ],
+          "basic_info.top_education_school.urn": [
+            "string"
+          ],
+          "basic_info.top_education_school.url": [
+            "string"
+          ],
+          "basic_info.top_education_school.logo_url": [
+            "string"
+          ],
+          "basic_info.current_company": [
+            "string"
+          ],
+          "basic_info.current_company_urn": [
+            "string"
+          ],
+          "basic_info.top_skills": [
+            "array"
+          ],
+          "basic_info.email": [
+            "null"
+          ],
+          "experience": [
+            "array"
+          ],
+          "experience[]": [
+            "object"
+          ],
+          "experience[].title": [
+            "string"
+          ],
+          "experience[].company": [
+            "string"
+          ],
+          "experience[].description": [
+            "string"
+          ],
+          "experience[].duration": [
+            "string"
+          ],
+          "experience[].start_date": [
+            "object"
+          ],
+          "experience[].start_date.year": [
+            "number"
+          ],
+          "experience[].start_date.month": [
+            "string"
+          ],
+          "experience[].end_date": [
+            "object"
+          ],
+          "experience[].end_date.year": [
+            "number"
+          ],
+          "experience[].end_date.month": [
+            "string"
+          ],
+          "experience[].is_current": [
+            "boolean"
+          ],
+          "experience[].company_linkedin_url": [
+            "string"
+          ],
+          "experience[].skills": [
+            "array"
+          ],
+          "experience[].skills[]": [
+            "string"
+          ],
+          "experience[].skills_url": [
+            "string"
+          ],
+          "education": [
+            "array"
+          ],
+          "education[]": [
+            "object"
+          ],
+          "education[].school": [
+            "string"
+          ],
+          "education[].degree": [
+            "string"
+          ],
+          "education[].degree_name": [
+            "string"
+          ],
+          "education[].duration": [
+            "string"
+          ],
+          "education[].school_linkedin_url": [
+            "string"
+          ],
+          "education[].school_logo_url": [
+            "string"
+          ],
+          "education[].start_date": [
+            "object"
+          ],
+          "education[].start_date.year": [
+            "number"
+          ],
+          "education[].end_date": [
+            "object"
+          ],
+          "education[].end_date.year": [
+            "number"
+          ],
+          "education[].school_id": [
+            "string"
+          ],
+          "projects": [
+            "array"
+          ],
+          "projects[]": [
+            "object"
+          ],
+          "projects[].name": [
+            "string"
+          ],
+          "projects[].description": [
+            "string"
+          ],
+          "projects[].is_current": [
+            "boolean"
+          ],
+          "certifications": [
+            "array"
+          ],
+          "certifications[]": [
+            "object"
+          ],
+          "certifications[].name": [
+            "string"
+          ],
+          "certifications[].issuer": [
+            "string"
+          ],
+          "certifications[].issued_date": [
+            "string"
+          ],
+          "languages": [
+            "array"
+          ],
+          "languages[]": [
+            "object"
+          ],
+          "languages[].language": [
+            "string"
+          ],
+          "languages[].proficiency": [
+            "string"
+          ]
+        },
+        "scope": "Profile sections advertised in the README. The workspace reports earlier observations for basic_info, experience, education, projects, certifications and languages.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "The README uses a /company/ URL example for a member lookup. The local Actor accepts the documented member identifier.",
+        "Live field accuracy and unpublished fields require a permitted source. Email discovery remains disabled."
+      ]
+    },
+    {
+      "number": 2,
+      "id": "02-company-detail",
+      "competitorId": "apimaestro/linkedin-company-detail",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-02-company-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-02-company-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-02-company-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-02-company-detail/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor12/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-02-company-detail/input-schema.json",
+        "fields": [
+          {
+            "field": "identifier",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "default": "[see captured input schema]",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          }
+        ],
+        "documentedPagination": "None exposed",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor12/output_Structure.json",
+        "observedFieldTypes": {
+          "basic_info": [
+            "object"
+          ],
+          "basic_info.description": [
+            "string"
+          ],
+          "basic_info.industries": [
+            "array"
+          ],
+          "basic_info.industries[]": [
+            "string"
+          ],
+          "basic_info.name": [
+            "string"
+          ],
+          "basic_info.specialties": [
+            "array"
+          ],
+          "basic_info.specialties[]": [
+            "string"
+          ],
+          "basic_info.website": [
+            "string"
+          ],
+          "locations": [
+            "object"
+          ],
+          "locations.headquarters": [
+            "object"
+          ],
+          "locations.headquarters.city": [
+            "string"
+          ],
+          "locations.headquarters.country": [
+            "string"
+          ],
+          "locations.headquarters.state": [
+            "string"
+          ],
+          "stats": [
+            "object"
+          ],
+          "stats.employee_count": [
+            "number"
+          ],
+          "stats.follower_count": [
+            "number"
+          ]
+        },
+        "scope": "README preview contains basic_info and additional company metadata.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "03-profile-search",
+      "competitorId": "apimaestro/linkedin-profile-search-scraper",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-03-profile-search-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-03-profile-search-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-03-profile-search-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-03-profile-search-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "competitor-research/public-research/actor-03-profile-search-scraper/README.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-03-profile-search-scraper/input-schema.json",
+        "fields": [
+          {
+            "field": "firstname",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "field": "lastname",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "field": "max_profiles",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 5000
+            }
+          },
+          {
+            "field": "location",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "field": "current_job_title",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "field": "include_email",
+            "referenceRequired": false,
+            "rules": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "documentedPagination": "No caller page field. Runtime paging remains unknown.",
+        "documentedBatch": "Single filtered query"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-03-profile-search-scraper/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "Search result field types and ranking remain to be measured.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "Competitor ranking and live query recall remain unmeasured. Email discovery remains disabled."
+      ]
+    },
+    {
+      "number": 4,
+      "id": "04-company-search",
+      "competitorId": "apimaestro/linkedin-companies-search-scraper",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-04-companies-search-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-04-companies-search-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-04-companies-search-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-04-companies-search-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "competitor-research/public-research/actor-04-companies-search-scraper/README.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-04-companies-search-scraper/input-schema.json",
+        "fields": [
+          {
+            "field": "keyword",
+            "referenceRequired": true,
+            "rules": {
+              "type": "string",
+              "default": "[see captured input schema]"
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "location_ids",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "industry_ids",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "company_sizes",
+            "referenceRequired": false,
+            "rules": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "1-10 employees",
+                  "11-50 employees",
+                  "51-200 employees",
+                  "201-500 employees",
+                  "501-1000 employees",
+                  "1001-5000 employees",
+                  "5001-10,000 employees",
+                  "10,001+ employees"
+                ]
+              }
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "documentedPagination": "Manual page_number. limit 1–50, default 50.",
+        "documentedBatch": "Single query with multi-value filters"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-04-companies-search-scraper/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README advertises company matches. No published row schema or structured output example identified.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "05-profile-batch",
+      "competitorId": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/README.md",
+        "inputSchema": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor6/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/input-schema.json",
+        "fields": [
+          {
+            "field": "usernames",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "default": "[see captured input schema]",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "includeEmail",
+            "referenceRequired": false,
+            "rules": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "documentedPagination": "None exposed",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor6/output_Structure.json",
+        "observedFieldTypes": {
+          "failedUsernames": [
+            "array"
+          ],
+          "results": [
+            "object"
+          ],
+          "results.*": [
+            "object"
+          ],
+          "results.*.basic_info": [
+            "object"
+          ],
+          "results.*.basic_info.location": [
+            "object"
+          ],
+          "results.*.basic_info.location.city": [
+            "string"
+          ],
+          "results.*.basic_info.location.country": [
+            "string"
+          ],
+          "results.*.basic_info.location.full": [
+            "string"
+          ],
+          "results.*.education": [
+            "array"
+          ],
+          "results.*.education[]": [
+            "object"
+          ],
+          "results.*.education[].degree": [
+            "string"
+          ],
+          "results.*.education[].school": [
+            "string"
+          ],
+          "results.*.experience": [
+            "array"
+          ],
+          "results.*.experience[]": [
+            "object"
+          ],
+          "results.*.experience[].company": [
+            "string"
+          ],
+          "results.*.experience[].duration": [
+            "string"
+          ],
+          "results.*.experience[].title": [
+            "string"
+          ],
+          "totalFailed": [
+            "number"
+          ],
+          "totalProcessed": [
+            "number"
+          ]
+        },
+        "scope": "README describes structured profile data and batch tracking. Field and failure granularity remain unknown.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence",
+        "The README uses a 100-profile example and states a 1,000-profile maximum. The captured input schema sets the maximum to 1,000.",
+        "Competitor failures and per-profile envelopes remain unmeasured. Email discovery remains disabled."
+      ]
+    },
+    {
+      "number": 6,
+      "id": "06-profile-full-sections",
+      "competitorId": "apimaestro/linkedin-profile-full-sections-scraper",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-06-profile-full-sections-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-06-profile-full-sections-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-06-profile-full-sections-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-06-profile-full-sections-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor9/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-06-profile-full-sections-scraper/input-schema.json",
+        "fields": [
+          {
+            "field": "usernames",
+            "referenceRequired": false,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "includeEmail",
+            "referenceRequired": false,
+            "rules": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "field": "locale",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "documentedPagination": "None exposed",
+        "documentedBatch": "Array up to 500"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-06-profile-full-sections-scraper/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "Section availability depends on the reference profile and its locale data. No published row shape.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "Localization uses supplied translations. Live locales, field completeness and email discovery are unavailable."
+      ]
+    },
+    {
+      "number": 7,
+      "id": "07-company-employees",
+      "competitorId": "apimaestro/linkedin-company-employees-scraper-no-cookies",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor14/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/input-schema.json",
+        "fields": [
+          {
+            "field": "identifier",
+            "referenceRequired": true,
+            "rules": {
+              "type": "string",
+              "default": "[see captured input schema]"
+            }
+          },
+          {
+            "field": "max_employees",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "job_title",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "documentedPagination": "README advertises pagination with no caller page input",
+        "documentedBatch": "Single company in the schema"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README says rows contain employee profile references and role details.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "08-company-posts-batch",
+      "competitorId": "apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor16/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/input-schema.json",
+        "fields": [
+          {
+            "field": "company_names",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "documentedPagination": "Per-company limit. No caller page field.",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README describes post text, engagement, metadata and batch-company attribution.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "09-profile-posts",
+      "competitorId": "apimaestro/linkedin-profile-posts",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-09-profile-posts/README.md",
+        "inputSchema": "competitor-research/public-research/actor-09-profile-posts/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-09-profile-posts/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-09-profile-posts/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor1/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-09-profile-posts/input-schema.json",
+        "fields": [
+          {
+            "field": "username",
+            "referenceRequired": true,
+            "rules": {
+              "type": "string",
+              "default": "[see captured input schema]"
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "pagination_token",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "field": "total_posts",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          }
+        ],
+        "documentedPagination": "Manual page and prior token. limit 1–100. Automatic total_posts 1–10,000.",
+        "documentedBatch": "Single profile"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor1/output_Structure.json",
+        "observedFieldTypes": {
+          "data": [
+            "object"
+          ],
+          "data.pagination_token": [
+            "string"
+          ],
+          "data.posts": [
+            "array"
+          ],
+          "data.posts[]": [
+            "object"
+          ],
+          "data.posts[].article": [
+            "object"
+          ],
+          "data.posts[].article.subtitle": [
+            "string"
+          ],
+          "data.posts[].article.thumbnail": [
+            "string"
+          ],
+          "data.posts[].article.title": [
+            "string"
+          ],
+          "data.posts[].article.url": [
+            "string"
+          ],
+          "data.posts[].author": [
+            "object"
+          ],
+          "data.posts[].author.first_name": [
+            "string"
+          ],
+          "data.posts[].author.headline": [
+            "string"
+          ],
+          "data.posts[].author.last_name": [
+            "string"
+          ],
+          "data.posts[].author.profile_picture": [
+            "string"
+          ],
+          "data.posts[].author.profile_url": [
+            "string"
+          ],
+          "data.posts[].author.username": [
+            "string"
+          ],
+          "data.posts[].document": [
+            "object"
+          ],
+          "data.posts[].document.page_count": [
+            "number"
+          ],
+          "data.posts[].document.thumbnail": [
+            "string"
+          ],
+          "data.posts[].document.title": [
+            "string"
+          ],
+          "data.posts[].document.url": [
+            "string"
+          ],
+          "data.posts[].full_urn": [
+            "string"
+          ],
+          "data.posts[].media": [
+            "object"
+          ],
+          "data.posts[].media.images": [
+            "array"
+          ],
+          "data.posts[].media.images[]": [
+            "object"
+          ],
+          "data.posts[].media.images[].height": [
+            "number"
+          ],
+          "data.posts[].media.images[].url": [
+            "string"
+          ],
+          "data.posts[].media.images[].width": [
+            "number"
+          ],
+          "data.posts[].media.thumbnail": [
+            "string"
+          ],
+          "data.posts[].media.type": [
+            "string"
+          ],
+          "data.posts[].media.url": [
+            "string"
+          ],
+          "data.posts[].post_type": [
+            "string"
+          ],
+          "data.posts[].posted_at": [
+            "object"
+          ],
+          "data.posts[].posted_at.date": [
+            "string"
+          ],
+          "data.posts[].posted_at.relative": [
+            "string"
+          ],
+          "data.posts[].posted_at.timestamp": [
+            "number"
+          ],
+          "data.posts[].reshared_post": [
+            "object"
+          ],
+          "data.posts[].reshared_post.author": [
+            "object"
+          ],
+          "data.posts[].reshared_post.author.first_name": [
+            "string"
+          ],
+          "data.posts[].reshared_post.author.headline": [
+            "string"
+          ],
+          "data.posts[].reshared_post.author.last_name": [
+            "string"
+          ],
+          "data.posts[].reshared_post.author.profile_picture": [
+            "string"
+          ],
+          "data.posts[].reshared_post.author.profile_url": [
+            "string"
+          ],
+          "data.posts[].reshared_post.author.username": [
+            "string"
+          ],
+          "data.posts[].reshared_post.media": [
+            "object"
+          ],
+          "data.posts[].reshared_post.media.thumbnail": [
+            "string"
+          ],
+          "data.posts[].reshared_post.media.type": [
+            "string"
+          ],
+          "data.posts[].reshared_post.media.url": [
+            "string"
+          ],
+          "data.posts[].reshared_post.post_type": [
+            "string"
+          ],
+          "data.posts[].reshared_post.posted_at": [
+            "object"
+          ],
+          "data.posts[].reshared_post.posted_at.date": [
+            "string"
+          ],
+          "data.posts[].reshared_post.posted_at.relative": [
+            "string"
+          ],
+          "data.posts[].reshared_post.posted_at.timestamp": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats": [
+            "object"
+          ],
+          "data.posts[].reshared_post.stats.celebrate": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.comments": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.insight": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.like": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.love": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.reposts": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.support": [
+            "number"
+          ],
+          "data.posts[].reshared_post.stats.total_reactions": [
+            "number"
+          ],
+          "data.posts[].reshared_post.text": [
+            "string"
+          ],
+          "data.posts[].reshared_post.url": [
+            "string"
+          ],
+          "data.posts[].reshared_post.urn": [
+            "string"
+          ],
+          "data.posts[].stats": [
+            "object"
+          ],
+          "data.posts[].stats.celebrate": [
+            "number"
+          ],
+          "data.posts[].stats.comments": [
+            "number"
+          ],
+          "data.posts[].stats.insight": [
+            "number"
+          ],
+          "data.posts[].stats.like": [
+            "number"
+          ],
+          "data.posts[].stats.love": [
+            "number"
+          ],
+          "data.posts[].stats.reposts": [
+            "number"
+          ],
+          "data.posts[].stats.support": [
+            "number"
+          ],
+          "data.posts[].stats.total_reactions": [
+            "number"
+          ],
+          "data.posts[].text": [
+            "string"
+          ],
+          "data.posts[].url": [
+            "string"
+          ],
+          "data.posts[].urn": [
+            "string"
+          ],
+          "message": [
+            "string"
+          ],
+          "success": [
+            "boolean"
+          ]
+        },
+        "scope": "README examples illustrate success/message/data, posts, engagement, media, and a pagination_token. Actual dataset wrapper may vary.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence",
+        "Continuation tokens are generated for the local corpus. Competitor cursor interoperability remains unverified."
+      ]
+    },
+    {
+      "number": 10,
+      "id": "10-mass-profile-posts",
+      "competitorId": "apimaestro/linkedin-batch-profile-posts-scraper",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor3/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/input-schema.json",
+        "fields": [
+          {
+            "field": "usernames",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "field": "total_posts",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          }
+        ],
+        "documentedPagination": "Automatic per-profile pagination by total_posts. No caller page field.",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor3/output_Structure.json",
+        "observedFieldTypes": {
+          "metadata": [
+            "object"
+          ],
+          "metadata.pagination_token": [
+            "string"
+          ],
+          "posts": [
+            "array"
+          ],
+          "posts[]": [
+            "object"
+          ],
+          "posts[].author": [
+            "object"
+          ],
+          "posts[].author.first_name": [
+            "string"
+          ],
+          "posts[].author.headline": [
+            "string"
+          ],
+          "posts[].author.last_name": [
+            "string"
+          ],
+          "posts[].author.profile_picture": [
+            "string"
+          ],
+          "posts[].author.profile_url": [
+            "string"
+          ],
+          "posts[].media": [
+            "object"
+          ],
+          "posts[].media.thumbnail": [
+            "string"
+          ],
+          "posts[].media.type": [
+            "string"
+          ],
+          "posts[].media.url": [
+            "string"
+          ],
+          "posts[].posted_at": [
+            "string"
+          ],
+          "posts[].stats": [
+            "object"
+          ],
+          "posts[].stats.appreciations": [
+            "number"
+          ],
+          "posts[].stats.comments": [
+            "number"
+          ],
+          "posts[].stats.empathy": [
+            "number"
+          ],
+          "posts[].stats.interests": [
+            "number"
+          ],
+          "posts[].stats.likes": [
+            "number"
+          ],
+          "posts[].stats.praises": [
+            "number"
+          ],
+          "posts[].stats.reposts": [
+            "number"
+          ],
+          "posts[].stats.total_reactions": [
+            "number"
+          ],
+          "posts[].text": [
+            "string"
+          ],
+          "posts[].url": [
+            "string"
+          ]
+        },
+        "scope": "README shows profile-attributed posts and a pagination-token example.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence",
+        "The batch token represents a local continuation when more supplied records exist. Actor 09 can resume that profile with the same source and limit. The upstream cursor contract remains unknown."
+      ]
+    },
+    {
+      "number": 11,
+      "id": "11-posts-search",
+      "competitorId": "apimaestro/linkedin-posts-search-scraper-no-cookies",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor4/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/input-schema.json",
+        "fields": [
+          {
+            "field": "keyword",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "field": "sort_type",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": "relevance",
+              "enum": [
+                "relevance",
+                "date_posted"
+              ]
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "date_filter",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": "",
+              "enum": [
+                "",
+                "past-1h",
+                "past-24h",
+                "past-week",
+                "past-month"
+              ]
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "field": "company_urns",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "author_company_urns",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "author_industry_urns",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "author_job_title",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "member_urns",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "total_posts",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          }
+        ],
+        "documentedPagination": "Manual page with limit 1–50, or automatic total_posts 1–10,000.",
+        "documentedBatch": "Single query with multi-value author/company filters"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README advertises post content, author metadata and engagement. No published dataset row example identified.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "12-company-posts",
+      "competitorId": "apimaestro/linkedin-company-posts",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-12-company-posts/README.md",
+        "inputSchema": "competitor-research/public-research/actor-12-company-posts/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-12-company-posts/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-12-company-posts/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor5/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-12-company-posts/input-schema.json",
+        "fields": [
+          {
+            "field": "company_name",
+            "referenceRequired": true,
+            "rules": {
+              "type": "string",
+              "default": "[see captured input schema]"
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "field": "sort",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": "recent",
+              "enum": [
+                "recent",
+                "top"
+              ]
+            }
+          }
+        ],
+        "documentedPagination": "Manual page_number and limit 1–100.",
+        "documentedBatch": "Single company"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-12-company-posts/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README advertises company posts, engagement and post metadata without a typed row schema.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "13-post-detail",
+      "competitorId": "apimaestro/linkedin-post-detail",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-13-post-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-13-post-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-13-post-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-13-post-detail/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor13/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-13-post-detail/input-schema.json",
+        "fields": [
+          {
+            "field": "post_urls",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          }
+        ],
+        "documentedPagination": "None exposed",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor13/output_Structure.json",
+        "observedFieldTypes": {
+          "author": [
+            "object"
+          ],
+          "author.headline": [
+            "string"
+          ],
+          "author.name": [
+            "string"
+          ],
+          "author.profile_picture": [
+            "string"
+          ],
+          "author.profile_url": [
+            "string"
+          ],
+          "media": [
+            "array"
+          ],
+          "media[]": [
+            "object"
+          ],
+          "media[].duration": [
+            "number"
+          ],
+          "media[].thumbnail": [
+            "string"
+          ],
+          "media[].type": [
+            "string"
+          ],
+          "post": [
+            "object"
+          ],
+          "post.created_at": [
+            "object"
+          ],
+          "post.created_at.date": [
+            "string"
+          ],
+          "post.created_at.relative": [
+            "string"
+          ],
+          "post.created_at.timestamp": [
+            "number"
+          ],
+          "post.id": [
+            "string"
+          ],
+          "post.text": [
+            "string"
+          ],
+          "post.type": [
+            "string"
+          ],
+          "post.url": [
+            "string"
+          ],
+          "stats": [
+            "object"
+          ],
+          "stats.comments": [
+            "number"
+          ],
+          "stats.reactions": [
+            "object"
+          ],
+          "stats.reactions.appreciation": [
+            "number"
+          ],
+          "stats.reactions.empathy": [
+            "number"
+          ],
+          "stats.reactions.entertainment": [
+            "number"
+          ],
+          "stats.reactions.interest": [
+            "number"
+          ],
+          "stats.reactions.like": [
+            "number"
+          ],
+          "stats.reactions.praise": [
+            "number"
+          ],
+          "stats.shares": [
+            "number"
+          ],
+          "stats.total_reactions": [
+            "number"
+          ]
+        },
+        "scope": "README JSON illustrates a post object with IDs, timestamps, media and engagement.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "14-jobs-search",
+      "competitorId": "apimaestro/linkedin-jobs-scraper-api",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-14-jobs-scraper-api/README.md",
+        "inputSchema": "competitor-research/public-research/actor-14-jobs-scraper-api/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-14-jobs-scraper-api/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-14-jobs-scraper-api/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor15/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-14-jobs-scraper-api/input-schema.json",
+        "fields": [
+          {
+            "field": "keywords",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "field": "company_id",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string"
+            }
+          },
+          {
+            "field": "location",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": "[see captured input schema]"
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "remote",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "enum": [
+                "",
+                "onsite",
+                "remote",
+                "hybrid"
+              ]
+            }
+          },
+          {
+            "field": "sort",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "enum": [
+                "",
+                "relevant",
+                "recent"
+              ]
+            }
+          },
+          {
+            "field": "date_posted",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "enum": [
+                "",
+                "month",
+                "week",
+                "day"
+              ]
+            }
+          },
+          {
+            "field": "experienceLevel",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "enum": [
+                "",
+                "internship",
+                "entry",
+                "associate",
+                "mid_senior",
+                "director",
+                "executive"
+              ]
+            }
+          },
+          {
+            "field": "easy_apply",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "enum": [
+                "",
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "field": "under_10_applicants",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "enum": [
+                "",
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "documentedPagination": "Manual page_number and limit 1–100.",
+        "documentedBatch": "Single filtered query"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "SAVED_DOCUMENTED_FRAGMENT",
+        "source": "competitor-research/public-research/actor-14-jobs-scraper-api/README.md",
+        "observedFieldTypes": {
+          "jobsFound": [
+            "number"
+          ],
+          "results": [
+            "array"
+          ],
+          "results[]": [
+            "object"
+          ],
+          "results[].company": [
+            "string"
+          ],
+          "results[].company_url": [
+            "string"
+          ],
+          "results[].is_easy_apply": [
+            "boolean"
+          ],
+          "results[].job_title": [
+            "string"
+          ],
+          "results[].job_type": [
+            "string"
+          ],
+          "results[].job_url": [
+            "string"
+          ],
+          "results[].location": [
+            "string"
+          ],
+          "results[].posted_at": [
+            "string"
+          ],
+          "results[].remote": [
+            "string"
+          ],
+          "searchParams": [
+            "object"
+          ],
+          "searchParams.keywords": [
+            "string"
+          ],
+          "searchParams.location_id": [
+            "string"
+          ],
+          "status": [
+            "string"
+          ]
+        },
+        "scope": "README JSON illustrates status, search parameters and a results array. Its location_id examples differ from the schema’s location field.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "The README illustrates location_id. The captured input calls the field location, and the Actor accepts a location ID in that field."
+      ]
+    },
+    {
+      "number": 15,
+      "id": "15-job-detail",
+      "competitorId": "apimaestro/linkedin-job-detail",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-15-job-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-15-job-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-15-job-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-15-job-detail/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "competitor-research/public-research/actor-15-job-detail/README.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-15-job-detail/input-schema.json",
+        "fields": [
+          {
+            "field": "job_id",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "default": "[see captured input schema]",
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          }
+        ],
+        "documentedPagination": "None exposed",
+        "documentedBatch": "Array up to 100"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "SAVED_DOCUMENTED_EXAMPLE",
+        "source": "competitor-research/public-research/actor-15-job-detail/README.md",
+        "observedFieldTypes": {
+          "apply_details": [
+            "object"
+          ],
+          "apply_details.is_easy_apply": [
+            "boolean"
+          ],
+          "apply_details.total_applies": [
+            "number"
+          ],
+          "apply_details.total_views": [
+            "number"
+          ],
+          "company_info": [
+            "object"
+          ],
+          "company_info.description": [
+            "string"
+          ],
+          "company_info.industries": [
+            "array"
+          ],
+          "company_info.industries[]": [
+            "string"
+          ],
+          "company_info.logo_url": [
+            "string"
+          ],
+          "company_info.name": [
+            "string"
+          ],
+          "company_info.staff_count": [
+            "number"
+          ],
+          "job_info": [
+            "object"
+          ],
+          "job_info.description": [
+            "string"
+          ],
+          "job_info.employment_status": [
+            "string"
+          ],
+          "job_info.experience_level": [
+            "string"
+          ],
+          "job_info.is_remote_allowed": [
+            "boolean"
+          ],
+          "job_info.location": [
+            "string"
+          ],
+          "job_info.title": [
+            "string"
+          ],
+          "salary_info": [
+            "object"
+          ],
+          "salary_info.currency_code": [
+            "string"
+          ],
+          "salary_info.max_salary": [
+            "number"
+          ],
+          "salary_info.min_salary": [
+            "number"
+          ]
+        },
+        "scope": "README JSON illustrates job_info plus company and employment fields.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "16-profile-reactions",
+      "competitorId": "apimaestro/linkedin-profile-reactions",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-16-profile-reactions/README.md",
+        "inputSchema": "competitor-research/public-research/actor-16-profile-reactions/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-16-profile-reactions/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-16-profile-reactions/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "API MESTRO/output structure actor7/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-16-profile-reactions/input-schema.json",
+        "fields": [
+          {
+            "field": "usernames",
+            "referenceRequired": false,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 3000
+            }
+          }
+        ],
+        "documentedPagination": "Per-profile cap drives collection. No caller page field.",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-16-profile-reactions/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README gives a partial reactions-array illustration and mentions a pagination token.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "Invalid JSON syntax",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "The README also mentions a 100-result maximum. The captured schema allows up to 3,000 per profile.",
+        "The README illustrates metadata.pagination_token. Local output has no upstream cursor to report."
+      ]
+    },
+    {
+      "number": 17,
+      "id": "17-post-reactions",
+      "competitorId": "apimaestro/linkedin-post-reactions",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-17-post-reactions/README.md",
+        "inputSchema": "competitor-research/public-research/actor-17-post-reactions/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-17-post-reactions/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-17-post-reactions/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor8/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-17-post-reactions/input-schema.json",
+        "fields": [
+          {
+            "field": "post_urls",
+            "referenceRequired": false,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "reaction_type",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": "ALL",
+              "enum": [
+                "ALL",
+                "LIKE",
+                "PRAISE",
+                "EMPATHY",
+                "APPRECIATION",
+                "INTEREST"
+              ]
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "documentedPagination": "Shared page_number across batch, limit 1–100 per post.",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor8/output_Structure.json",
+        "observedFieldTypes": {
+          "_metadata": [
+            "object"
+          ],
+          "_metadata.page_number": [
+            "number"
+          ],
+          "_metadata.post_url": [
+            "string"
+          ],
+          "_metadata.reaction_type": [
+            "string"
+          ],
+          "reaction_type": [
+            "string"
+          ],
+          "reactor": [
+            "object"
+          ],
+          "reactor.headline": [
+            "string"
+          ],
+          "reactor.name": [
+            "string"
+          ],
+          "reactor.profile_pictures": [
+            "object"
+          ],
+          "reactor.profile_pictures.large": [
+            "string"
+          ],
+          "reactor.profile_pictures.medium": [
+            "string"
+          ],
+          "reactor.profile_pictures.original": [
+            "string"
+          ],
+          "reactor.profile_pictures.small": [
+            "string"
+          ],
+          "reactor.profile_url": [
+            "string"
+          ],
+          "reactor.urn": [
+            "string"
+          ]
+        },
+        "scope": "README JSON illustrates reaction_type and a reactor object.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence",
+        "The README gives a default limit of 50. The captured schema and our Actor use 100."
+      ]
+    },
+    {
+      "number": 18,
+      "id": "18-profile-comments",
+      "competitorId": "apimaestro/linkedin-profile-comments",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-18-profile-comments/README.md",
+        "inputSchema": "competitor-research/public-research/actor-18-profile-comments/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-18-profile-comments/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-18-profile-comments/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor10/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-18-profile-comments/input-schema.json",
+        "fields": [
+          {
+            "field": "usernames",
+            "referenceRequired": false,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 3000
+            }
+          }
+        ],
+        "documentedPagination": "Automatic through limit, no caller page field.",
+        "documentedBatch": "Array up to 100"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor10/output_Structure.json",
+        "observedFieldTypes": {
+          "comments": [
+            "array"
+          ],
+          "comments[]": [
+            "object"
+          ],
+          "comments[].author": [
+            "object"
+          ],
+          "comments[].author.first_name": [
+            "string"
+          ],
+          "comments[].author.headline": [
+            "string"
+          ],
+          "comments[].author.last_name": [
+            "string"
+          ],
+          "comments[].author.profile_picture": [
+            "string"
+          ],
+          "comments[].author.profile_url": [
+            "string"
+          ],
+          "comments[].media": [
+            "object"
+          ],
+          "comments[].media.thumbnail": [
+            "string"
+          ],
+          "comments[].media.type": [
+            "string"
+          ],
+          "comments[].media.url": [
+            "string"
+          ],
+          "comments[].posted_at": [
+            "string"
+          ],
+          "comments[].stats": [
+            "object"
+          ],
+          "comments[].stats.appreciations": [
+            "number"
+          ],
+          "comments[].stats.comments": [
+            "number"
+          ],
+          "comments[].stats.empathy": [
+            "number"
+          ],
+          "comments[].stats.interests": [
+            "number"
+          ],
+          "comments[].stats.likes": [
+            "number"
+          ],
+          "comments[].stats.praises": [
+            "number"
+          ],
+          "comments[].stats.reposts": [
+            "number"
+          ],
+          "comments[].stats.total_reactions": [
+            "number"
+          ],
+          "comments[].text": [
+            "string"
+          ],
+          "comments[].url": [
+            "string"
+          ],
+          "metadata": [
+            "object"
+          ],
+          "metadata.pagination_token": [
+            "string"
+          ]
+        },
+        "scope": "README JSON illustrates comment lists, associated posts and a pagination-token example.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence",
+        "The JSON sample includes metadata.pagination_token. Local output has no upstream cursor to report."
+      ]
+    },
+    {
+      "number": 19,
+      "id": "19-post-engagements",
+      "competitorId": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "READABLE_PAIR",
+      "fallbackReadme": "API MESTRO/output structure actor11/readme.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/input-schema.json",
+        "fields": [
+          {
+            "field": "postIds",
+            "referenceRequired": true,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "sortOrder",
+            "referenceRequired": false,
+            "rules": {
+              "type": "string",
+              "default": "most recent",
+              "enum": [
+                "most recent",
+                "most relevant"
+              ]
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "documentedPagination": "Manual page_number and limit 1–100 per post.",
+        "documentedBatch": "Array up to 500"
+      },
+      "output": {
+        "status": "PARTIAL",
+        "evidenceKind": "PRIMARY_DOCUMENTED_EXAMPLE",
+        "source": "API MESTRO/output structure actor11/output_Structure.json",
+        "observedFieldTypes": {
+          "author": [
+            "object"
+          ],
+          "author.headline": [
+            "string"
+          ],
+          "author.name": [
+            "string"
+          ],
+          "author.profile_picture": [
+            "string"
+          ],
+          "author.profile_url": [
+            "string"
+          ],
+          "comment_id": [
+            "string"
+          ],
+          "comment_type": [
+            "string"
+          ],
+          "comment_url": [
+            "string"
+          ],
+          "is_edited": [
+            "boolean"
+          ],
+          "is_pinned": [
+            "boolean"
+          ],
+          "post_input": [
+            "string"
+          ],
+          "posted_at": [
+            "object"
+          ],
+          "posted_at.date": [
+            "string"
+          ],
+          "posted_at.relative": [
+            "string"
+          ],
+          "posted_at.timestamp": [
+            "number"
+          ],
+          "stats": [
+            "object"
+          ],
+          "stats.comments": [
+            "number"
+          ],
+          "stats.reactions": [
+            "object"
+          ],
+          "stats.reactions.appreciation": [
+            "number"
+          ],
+          "stats.reactions.empathy": [
+            "number"
+          ],
+          "stats.reactions.interest": [
+            "number"
+          ],
+          "stats.reactions.like": [
+            "number"
+          ],
+          "stats.reactions.praise": [
+            "number"
+          ],
+          "stats.total_reactions": [
+            "number"
+          ],
+          "text": [
+            "string"
+          ]
+        },
+        "scope": "README JSON illustrates comment IDs, timestamps, parent_comment_id on reply examples and engagement counters.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "No formal output schema in the reference or saved evidence",
+        "Reply nesting uses parent IDs in dataset rows. Live tie-breaking, paging and billable units remain unmeasured."
+      ]
+    },
+    {
+      "number": 20,
+      "id": "20-post-reshares",
+      "competitorId": "apimaestro/linkedin-post-reshares",
+      "sourceFiles": {
+        "readme": "competitor-research/public-research/actor-20-post-reshares/README.md",
+        "inputSchema": "competitor-research/public-research/actor-20-post-reshares/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-20-post-reshares/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-20-post-reshares/analysis.md",
+        "historicalComparison": null
+      },
+      "originalReferenceStatus": "INCOMPLETE",
+      "fallbackReadme": "competitor-research/public-research/actor-20-post-reshares/README.md",
+      "input": {
+        "source": "competitor-research/public-research/actor-20-post-reshares/input-schema.json",
+        "fields": [
+          {
+            "field": "post_urls",
+            "referenceRequired": false,
+            "rules": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            }
+          },
+          {
+            "field": "page_number",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "field": "limit",
+            "referenceRequired": false,
+            "rules": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "documentedPagination": "Manual shared page_number with a per-post limit of 1–100.",
+        "documentedBatch": "Array up to 1,000"
+      },
+      "output": {
+        "status": "UNKNOWN",
+        "evidenceKind": "SAVED_DOCUMENTATION",
+        "source": "competitor-research/public-research/actor-20-post-reshares/output-schema.json",
+        "observedFieldTypes": null,
+        "scope": "README describes reposts and related context. Availability of timestamps and engagement needs measurement.",
+        "unestablished": [
+          "Complete output paths and optionality",
+          "Runtime error and null behavior",
+          "Live accuracy and collection limits"
+        ]
+      },
+      "unknowns": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    }
+  ]
+}

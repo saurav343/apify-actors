@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README JSON illustrates comment lists, associated posts and a pagination-token example.",
+  "documentationEvidence": "README JSON illustration",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-comments/builds/default",
+    "https://api.apify.com/v2/actor-builds/f6ugfwxiDxucWhIcb/openapi.json",
+    "https://apify.com/apimaestro/linkedin-profile-comments"
+  ]
+}

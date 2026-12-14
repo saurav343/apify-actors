@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Company Search result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "linkedin_url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "company_id": {
+        "type": [
+          "string",
+          "integer",
+          "null"
+        ]
+      },
+      "employee_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

@@ -1,0 +1,24 @@
+{
+  "title": "LinkedIn Post Detail Scraper",
+  "description": "Extract detailed LinkedIn post information including post content, author details, stats, and media content. Supports batch processing.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "post_urls": {
+      "title": "Post URLs or IDs",
+      "type": "array",
+      "description": "List of LinkedIn post identifiers. You can use either:\n- Full post URLs (e.g., 'https://www.linkedin.com/posts/satyanadella_activity-7302346926123798528')\n- Post IDs (e.g., '7302346926123798528')\n- Comma-separated values will be split automatically",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "prefill": [
+        "https://www.linkedin.com/posts/satyanadella_no-one-becomes-a-clinician-to-do-paperwork-activity-7302346926123798528-jitu",
+        "7302346926123798528"
+      ]
+    }
+  },
+  "required": [
+    "post_urls"
+  ]
+}

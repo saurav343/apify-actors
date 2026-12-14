@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-profile-reactions",
+  "title": "Scoped Profile Reactions",
+  "description": "Group supplied reaction activity by approved profile and apply the result limit per profile.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

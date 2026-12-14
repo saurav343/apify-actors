@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Reactions result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "reactions": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "profile_input": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {}
+}

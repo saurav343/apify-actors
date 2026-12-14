@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.841907626337277,
+    "ratingsTotal": 65,
+    "visibleWrittenCardsOnFirstPage": 10,
+    "summary": "Sampled users praise ease and older-post pagination. Some request additional fields.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-posts/reviews"
+  },
+  "issues": {
+    "total": 67,
+    "open": 0,
+    "closed": 67,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-posts/issues/bug-extraction-fails-cMPonC9mZbjzW2CrZ",
+      "https://apify.com/apimaestro/linkedin-profile-posts/issues/missing-links-in-tex-g6EUroDRQJFyCgvIo",
+      "https://apify.com/apimaestro/linkedin-profile-posts/issues/actor-returns-posts-11lvBSrhnLdQ9010i"
+    ],
+    "summary": "Reported regressions include accented profile URLs, dropped links, and wrong-profile results.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-posts/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

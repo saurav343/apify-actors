@@ -1,0 +1,82 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Batch result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "object",
+        "additionalProperties": {
+          "properties": {
+            "basic_info": {
+              "properties": {
+                "location": {
+                  "description": "Optional field from the supplied record.",
+                  "properties": {
+                    "city": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "country": {
+                      "description": "Optional field from the supplied record."
+                    },
+                    "full": {
+                      "description": "Optional field from the supplied record."
+                    }
+                  }
+                }
+              }
+            },
+            "education": {
+              "description": "Optional field from the supplied record.",
+              "items": {
+                "description": "Optional field from the supplied record.",
+                "properties": {
+                  "degree": {
+                    "description": "Optional field from the supplied record."
+                  },
+                  "school": {
+                    "description": "Optional field from the supplied record."
+                  }
+                }
+              }
+            },
+            "experience": {
+              "items": {
+                "properties": {
+                  "duration": {
+                    "description": "Optional field from the supplied record."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "failedUsernames": {
+        "type": "array"
+      },
+      "failedReasons": {
+        "type": "object",
+        "additionalProperties": {
+          "enum": [
+            "RECORD_NOT_FOUND",
+            "AMBIGUOUS_IDENTIFIER"
+          ]
+        }
+      },
+      "duplicateUsernames": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "totalProcessed": {
+        "type": "integer"
+      },
+      "totalFailed": {
+        "type": "integer"
+      }
+    }
+  },
+  "views": {}
+}

@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 17,
+  "priority": "P4.2",
+  "trackingTitle": "Post Reactions Scraper for LinkedIn",
+  "trackingSummary": "Retrieves reactions to a specific post, including reaction types and public reactor details. Used for post engagement analysis.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "J9UfswnR3Kae4O6vm",
+  "publisher": "apimaestro",
+  "slug": "linkedin-post-reactions",
+  "title": "Post Reactions Scraper for LinkedIn",
+  "description": "Scrape all reactions data for a given post",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "gFIskjo5CJUGKDeg8",
+  "buildNumber": "0.1.28",
+  "buildFinishedAt": "2026-12-02T23:32:57.629Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-post-reactions",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-post-reactions.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-post-reactions/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-post-reactions/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-post-reactions/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-post-reactions/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-post-reactions/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-post-reactions/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-post-reactions/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-post-reactions/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-post-reactions",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-post-reactions/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/gFIskjo5CJUGKDeg8/openapi.json"
+  },
+  "feedback": {
+    "rating": 5.000000000000001,
+    "ratingsTotal": 4,
+    "issuesTotal": 7,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README JSON illustration"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

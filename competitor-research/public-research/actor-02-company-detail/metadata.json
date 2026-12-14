@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 2,
+  "priority": "P1.2",
+  "trackingTitle": "Company Detail Scraper for LinkedIn (No Cookies)",
+  "trackingSummary": "Retrieves company details such as industry, locations, employee count and overview. Used for company and market research.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "ipHw77V2NMJPy8sbS",
+  "publisher": "apimaestro",
+  "slug": "linkedin-company-detail",
+  "title": "Company Detail Scraper for LinkedIn (No Cookies)",
+  "description": "Extract detailed LinkedIn company data instantly. Get company overview, employee count, locations, funding info, and more. Perfect for market research, lead generation, and competitor analysis. Clean, structured data ready for your business needs.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "aOOSKKf3g2NZF8xKz",
+  "buildNumber": "0.1.53",
+  "buildFinishedAt": "2026-12-02T23:26:15.419Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-company-detail",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-company-detail.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-company-detail/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-company-detail/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-company-detail/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-company-detail/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-company-detail/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-company-detail/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-company-detail/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-company-detail/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-company-detail",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-company-detail/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/aOOSKKf3g2NZF8xKz/openapi.json"
+  },
+  "feedback": {
+    "rating": 2.958792267756778,
+    "ratingsTotal": 23,
+    "issuesTotal": 26,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README output preview"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

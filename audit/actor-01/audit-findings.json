@@ -1,0 +1,193 @@
+{
+  "actor": "01-profile-detail",
+  "followUpMatrix": "audit/capability-matrix.json",
+  "actorTitle": "Scoped Profile Details",
+  "competitorActor": "apimaestro/linkedin-profile-detail",
+  "competitorActorId": "VhxlqQXRwhW8H5hNV",
+  "competitorBuild": "0.1.59",
+  "auditedAtUtc": "2026-12-11T09:10:00Z",
+  "overallStatus": "BLOCKED",
+  "liveAcquisitionStatus": "BLOCKED",
+  "syntheticTestsStatus": "SYNTHETIC_TEST_PASSED",
+  "sourceFiles": [
+    "actors/01-profile-detail/actor.ts",
+    "actors/01-profile-detail/main.ts",
+    "actors/01-profile-detail/.actor/input_schema.json",
+    "actors/01-profile-detail/.actor/dataset_schema.json",
+    "actors/01-profile-detail/.actor/output_schema.json",
+    "packages/domains/src/profiles.ts",
+    "packages/domains/src/profile-company-utils.ts",
+    "packages/core/src/profile-html.ts",
+    "packages/core/src/source.ts",
+    "packages/core/src/engine.ts"
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-01-LIVE",
+      "area": "Data provenance & live acquisition",
+      "name": "Live arbitrary LinkedIn profile lookup without cookies or paid APIs",
+      "competitorStatus": "OBSERVED",
+      "competitorEvidence": "actor-01/evidence/competitor/output.json (Run Y6hzd89MsikEKb7Ii, build 0.1.59, $0.005); accuracy UNVERIFIED",
+      "ourStatus": "BLOCKED",
+      "implementation": "packages/core/src/source.ts:46-48",
+      "notes": "Fails closed with LIVE_SOURCE_BLOCKED when sourceData and sourceHtml are omitted (verified for all 4 registry.json URLs/slugs). Permitted live arbitrary profile acquisition blocked under ENGINEERING_STANDARDS.md Section 5."
+    },
+    {
+      "id": "CAP-01-INPUT",
+      "area": "Input schema & validation",
+      "name": "Single profile selector (username, /in/ URL, URN) + includeEmail + authorized sources",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-01-profile-detail/input-schema.json",
+      "ourStatus": "PARTIAL",
+      "implementation": "actors/01-profile-detail/.actor/input_schema.json:1-49; packages/domains/src/profile-company-utils.ts:84-113",
+      "notes": "Matches username + includeEmail and rejects foreign properties (additionalProperties: false). Adds sourceData and sourceHtml. Fails on valid dotted LinkedIn slugs (john.doe, clara.moreau) and bare ACw... member URNs."
+    },
+    {
+      "id": "CAP-01-SECTIONS",
+      "area": "Output schema & field mappings",
+      "name": "6 top-level competitor sections and 28 basic_info keys",
+      "competitorStatus": "OBSERVED",
+      "competitorEvidence": "actor-01/evidence/competitor/output.json (basic_info, experience, education, projects, certifications, languages)",
+      "ourStatus": "SYNTHETIC_TEST_PASSED",
+      "implementation": "packages/domains/src/profiles.ts:7-35,78-97,118-123",
+      "notes": "In sourceData mode, profileOutput supports all 6 top-level sections and all 28 basic_info keys (deleting current_job_title). Note dataset_schema.json lacks nested property schemas and additionalProperties constraints; scalar fields accept non-boolean/non-numeric strings."
+    },
+    {
+      "id": "CAP-01-HTML",
+      "area": "HTML extraction",
+      "name": "Authorized HTML profile parsing (sourceHtml)",
+      "competitorStatus": "UNKNOWN",
+      "competitorEvidence": "Not applicable to competitor; internal authorized HTML fallback",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/core/src/profile-html.ts:10-85",
+      "notes": "Parses JSON-LD Person and og:title/og:description/og:image into only 8 basic_info keys. Ignores address, worksFor, alumniOf, knowsAbout, hasCredential, knowsLanguage present in actor01-profile/fixtures/profile.html, ignores profile:first_name/last_name meta tags, rejects m.linkedin.com, leaves percent-encoded public_identifier undecoded, and fails image fallback via ??."
+    },
+    {
+      "id": "CAP-01-EMAIL",
+      "area": "Email inclusion & authorization",
+      "name": "Consent-gated email inclusion (includeEmail)",
+      "competitorStatus": "OBSERVED",
+      "competitorEvidence": "actor-01/evidence/competitor/output.json:43 (includeEmail: true -> email: null; email-off behavior UNKNOWN)",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:69-76; packages/core/src/engine.ts:32-36,50",
+      "notes": "Requires both includeEmail: true and email_authorized: true; strips unauthorized email keys via sanitize(). Drops emails with leading/trailing spaces, omits email instead of emitting null when unauthorized/missing, and allows root email_authorized: true to override basic_info.email_authorized: false."
+    },
+    {
+      "id": "CAP-01-MISSING",
+      "area": "Missing data & error handling",
+      "name": "Null/empty preservation & structured error codes",
+      "competitorStatus": "UNKNOWN",
+      "competitorEvidence": "competitor-research/public-research/actor-01-profile-detail/analysis.md",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profile-company-utils.ts:41-72; packages/core/src/source.ts:37-63",
+      "notes": "Preserves supplied null, 0, false, [], and empty string scalars without fabricating defaults. Drops empty-string URL fields (''), throws INVALID_OUTPUT (HTTP 500) if scheme-less profile_url is the only identity field, and throws LIVE_SOURCE_BLOCKED on whitespace-only sourceHtml."
+    }
+  ],
+  "bugs": [
+    {
+      "id": "A01-BUG-01",
+      "severity": "HIGH",
+      "title": "Dotted LinkedIn profile slugs (e.g., clara.moreau, john.doe) rejected as INVALID_INPUT",
+      "files": [
+        "packages/domains/src/profile-company-utils.ts:99",
+        "packages/domains/src/profile-company-utils.ts:111"
+      ],
+      "reproducedCase": {
+        "input": { "username": "clara.moreau", "sourceData": "controlled-dataset.json" },
+        "urlInput": { "username": "https://www.linkedin.com/in/clara.moreau/", "sourceData": "controlled-dataset.json" },
+        "htmlInput": { "username": "john.doe", "sourceHtml": "<link rel=\"canonical\" href=\"https://www.linkedin.com/in/john.doe/\"><script type=\"application/ld+json\">{\"@type\":\"Person\",\"name\":\"John Doe\"}</script>" },
+        "observedError": "ActorError(INVALID_INPUT): A profile identifier must be a LinkedIn /in/ URL, username, or supported profile URN."
+      },
+      "rootCause": "Both linkedinPath() (line 99) and profileKey() (line 111) enforce /^[\\p{L}\\p{N}][\\p{L}\\p{N}_-]*$/u, which excludes periods (.). Meanwhile parseOwnedProfileHtml() accepts and emits public_identifier: 'john.doe', and controlled-dataset.json includes clara.moreau, creating an internal contract mismatch.",
+      "feasibleFix": "Update the slug pattern in linkedinPath() and profileKey() to allow interior single periods (e.g., /^[\\p{L}\\p{N}](?:[\\p{L}\\p{N}_-]|\\.(?=[\\p{L}\\p{N}_-]))*$/u) so dotted slugs work without allowing '.', '..', or trailing dots."
+    },
+    {
+      "id": "A01-BUG-02",
+      "severity": "HIGH",
+      "title": "parseOwnedProfileHtml ignores 6 structured JSON-LD fields present in fixtures/profile.html",
+      "files": [
+        "packages/core/src/profile-html.ts:69-84",
+        "actor01-profile/fixtures/profile.html:29-88"
+      ],
+      "reproducedCase": {
+        "input": { "username": "example-user", "sourceHtml": "actor01-profile/fixtures/profile.html" },
+        "observedOutput": "Only basic_info with 8 keys (fullname, first_name, last_name, headline, public_identifier, profile_url, profile_picture_url, about). Zero experience, education, certifications, languages, location, current_company, or top_skills."
+      },
+      "rootCause": "parseOwnedProfileHtml() only reads name, givenName, familyName, jobTitle, description, url, and image from the JSON-LD Person object, ignoring address, worksFor, alumniOf, knowsAbout, hasCredential, and knowsLanguage.",
+      "feasibleFix": "Map Schema.org Person properties in parseOwnedProfileHtml(): address -> basic_info.location, worksFor -> experience[] + basic_info.current_company, alumniOf -> education[] + basic_info.top_education_school, knowsAbout -> basic_info.top_skills, hasCredential -> certifications[], knowsLanguage -> languages[] (parsing ISO/partial dates into {year, month})."
+    },
+    {
+      "id": "A01-BUG-03",
+      "severity": "MEDIUM",
+      "title": "Scheme-less profile_url accepted for lookup but dropped on output, causing INVALID_OUTPUT (HTTP 500)",
+      "files": [
+        "packages/domains/src/profile-company-utils.ts:44-50",
+        "packages/domains/src/profile-company-utils.ts:84-90",
+        "packages/domains/src/profiles.ts:94-95",
+        "packages/backend/src/server.ts:107"
+      ],
+      "reproducedCase": {
+        "input": { "username": "no-scheme", "sourceData": { "profiles": [{ "profile_url": "linkedin.com/in/no-scheme" }] } },
+        "observedError": "ActorError(INVALID_OUTPUT): Schema validation failed (required)."
+      },
+      "rootCause": "profileKey() prepends https:// to linkedin.com/in/no-scheme so entityIndex() matches the record, but project(..., { profile_url: 'url' }) runs new URL('linkedin.com/in/no-scheme') which throws and drops profile_url. When no other basic_info fields exist, basicInfo is empty, basic_info is omitted, and dataset_schema.json required:['basic_info'] fails with INVALID_OUTPUT (HTTP 500).",
+      "feasibleFix": "Normalize scheme-less LinkedIn profile_url in basic() (or projected() for LinkedIn paths) to https://..., and guarantee basic_info is always emitted or normalized before projection."
+    },
+    {
+      "id": "A01-BUG-04",
+      "severity": "MEDIUM",
+      "title": "profile-html.ts edge-case defects (image fallback, m.linkedin.com, encoded slugs, meta tags, whitespace sourceHtml)",
+      "files": [
+        "packages/core/src/profile-html.ts:15",
+        "packages/core/src/profile-html.ts:69",
+        "packages/core/src/profile-html.ts:70-76",
+        "packages/core/src/source.ts:40"
+      ],
+      "reproducedCase": [
+        { "case": "m.linkedin.com canonical URL", "observedError": "UNSUPPORTED_PROFILE_HTML: HTML must identify its LinkedIn member profile." },
+        { "case": "https://www.linkedin.com/in/jos%C3%A9/", "observedOutput": "public_identifier: 'jos%C3%A9' (undecoded; breaks bare slug lookup)" },
+        { "case": "og:url + profile:first_name + profile:last_name without JSON-LD", "observedError": "UNSUPPORTED_PROFILE_HTML: HTML did not contain readable profile attributes." },
+        { "case": "JSON-LD person.image={url:'http://insecure.example/x.jpg'} + valid og:image", "observedOutput": "profile_picture_url omitted instead of falling back to og:image" },
+        { "case": "sourceHtml: '   ' without sourceData", "observedError": "LIVE_SOURCE_BLOCKED instead of UNSUPPORTED_PROFILE_HTML/INVALID_INPUT" }
+      ],
+      "rootCause": "linkedInMemberUrl requires 2-3 char subdomain (rejecting m.); public_identifier omits decodeURIComponent; og:image fallback uses ?? before validation (person?.['image'] ?? og:image); profile:first_name/last_name meta tags are not read; source.ts treats whitespace sourceHtml as absent.",
+      "feasibleFix": "Allow m. or multi-label subdomains matching linkedinPath, decodeURIComponent(public_identifier), evaluate linkedinImage(person?.['image']) ?? linkedinImage($('meta[property=\"og:image\"]').attr('content')), read profile:first_name/last_name and meta[name='description'], and throw UNSUPPORTED_PROFILE_HTML/INVALID_INPUT when sourceHtml is explicitly supplied but whitespace-only."
+    },
+    {
+      "id": "A01-BUG-05",
+      "severity": "MEDIUM",
+      "title": "entityIndex duplicate-record handling is order-dependent and silently masks duplicate URNs",
+      "files": [
+        "packages/domains/src/profile-company-utils.ts:134-150"
+      ],
+      "reproducedCase": {
+        "orderAB": "[{ public_identifier: 'dup' }, { urn: 'urn:li:fsd_profile:ACoAADup0001', public_identifier: 'dup' }] -> AMBIGUOUS_IDENTIFIER",
+        "orderBA": "[{ urn: 'urn:li:fsd_profile:ACoAADup0001', public_identifier: 'dup' }, { public_identifier: 'dup' }] -> returns B silently",
+        "sameUrn": "Two records sharing urn but distinct public_identifiers -> querying second slug silently returns first record"
+      },
+      "rootCause": "entityIndex uses aliases(row)[0] as canonical key and reuses index.get(identity) ?? row, so a shared first alias silently merges distinct rows while a shared secondary alias only triggers null collision if the primary keys differ and appear in a specific order.",
+      "feasibleFix": "Track distinct Row references for every alias key independently of input order so any two distinct records sharing any identifier consistently trigger AMBIGUOUS_IDENTIFIER (or deterministic conflict reporting)."
+    },
+    {
+      "id": "A01-BUG-06",
+      "severity": "LOW",
+      "title": "Email authorization edge cases and empty-string URL dropping",
+      "files": [
+        "packages/domains/src/profiles.ts:69-75",
+        "packages/domains/src/profile-company-utils.ts:44-50"
+      ],
+      "reproducedCase": [
+        { "case": "email_authorized: true at root + basic_info.email_authorized: false", "observedOutput": "email exposed anyway" },
+        { "case": "email: ' u1@example.test ' with whitespace", "observedOutput": "email silently dropped" },
+        { "case": "profile_picture_url: '' (empty string)", "observedOutput": "key silently dropped (whereas null is preserved)" }
+      ],
+      "rootCause": "includeAuthorizedEmail uses OR (profile['email_authorized'] === true || info['email_authorized'] === true) and does not trim email before regex check; projected() drops '' for 'url' fields because new URL('') throws.",
+      "feasibleFix": "Let basic_info.email_authorized explicitly override root email_authorized when present, trim email before validation, and decide consistently whether empty-string URLs are preserved or omitted."
+    }
+  ],
+  "schemaComparison": {
+    "inputSchemaExtraFields": ["sourceData", "sourceHtml"],
+    "inputSchemaMissingCompetitorDefaults": ["username.default ('sarptecimer')"],
+    "datasetSchemaNote": "dataset_schema.json declares top-level types for the 6 sections and required: ['basic_info'], but leaves additionalProperties open and omits nested property types for basic_info (28 keys) and section items."
+  }
+}

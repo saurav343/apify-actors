@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-company-detail",
+  "title": "Scoped Company Details",
+  "description": "Look up company identifiers in an authorized company collection and return available company attributes.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

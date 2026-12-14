@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 2.958792267756778,
+    "ratingsTotal": 23,
+    "visibleWrittenCardsOnFirstPage": 10,
+    "summary": "Reviews praise speed and standard company fields. Similar review text appears more than once.",
+    "url": "https://apify.com/apimaestro/linkedin-company-detail/reviews"
+  },
+  "issues": {
+    "total": 26,
+    "open": 0,
+    "closed": 26,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-company-detail/issues/returned-result-is-c-nhkVj8obbf8XvGX9F",
+      "https://apify.com/apimaestro/linkedin-company-detail/issues/fails-scrapping-on-a-B3O4EYmgrg0BFU0Bx",
+      "https://apify.com/apimaestro/linkedin-company-detail/issues/schools-dont-get-ind-1PFJmBQ6eHrWfgQt2"
+    ],
+    "summary": "Reports include valid links returning blank datasets and school coverage gaps.",
+    "url": "https://apify.com/apimaestro/linkedin-company-detail/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

@@ -1,0 +1,59 @@
+{
+  "buildNumber": "0.1.53",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "19-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "postIds": [
+          "{{post_a_id}}"
+        ],
+        "page_number": 1,
+        "sortOrder": "most recent",
+        "limit": 2
+      },
+      "goal": "Small positive smoke test against the authorized reference. Check known comment and reply linkage on a controlled post, sort ordering, duplicates, nesting and actual charged item count.",
+      "scopeNote": "Use a controlled thread with consenting contributors. Save only the approved comments and replies.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "postIds": [
+          "{{post_a_id}}"
+        ],
+        "page_number": 1,
+        "sortOrder": "most recent",
+        "limit": 1
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "19-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "postIds": [
+          "{{post_a_id}}"
+        ],
+        "page_number": 1,
+        "sortOrder": "most relevant",
+        "limit": 1
+      },
+      "goal": "Compare sorts using a controlled thread with a known reply and consenting participants. Inspect whether a nested reply consumes an extra event.",
+      "scopeNote": "Use a controlled thread with consenting contributors. Save only the approved comments and replies.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "19-A",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "postIds": [],
+    "limit": 1
+  }
+}

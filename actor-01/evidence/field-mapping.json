@@ -1,0 +1,108 @@
+{
+  "contractVersion": "0.2-target-parity",
+  "note": "Target parity schema aligned to API Maestro Run Y6hzd89MsikEKb7Ii. Under ENGINEERING_STANDARDS.md Section 4, missing booleans/numbers must remain null unless directly observed.",
+  "nullabilityRule": "Do NOT coerce missing booleans to false or missing integers to 0.",
+  "sections": {
+    "basic_info": {
+      "fullname": { "type": "string|null", "currentOurField": "fullName" },
+      "first_name": { "type": "string|null", "currentOurField": "firstName" },
+      "last_name": { "type": "string|null", "currentOurField": "lastName" },
+      "headline": { "type": "string|null", "currentOurField": "headline" },
+      "public_identifier": { "type": "string|null", "currentOurField": "username" },
+      "profile_url": { "type": "string|null", "currentOurField": "profileUrl" },
+      "profile_picture_url": { "type": "string|null", "currentOurField": "profilePicture" },
+      "about": { "type": "string|null", "currentOurField": "about" },
+      "location": {
+        "type": "object|null",
+        "fields": {
+          "country": "string|null",
+          "city": "string|null",
+          "full": "string|null",
+          "postal_code": "string|null",
+          "country_code": "string|null"
+        },
+        "currentOurField": "location (flat string)"
+      },
+      "creator_hashtags": { "type": "array<string>", "currentOurField": null },
+      "is_creator": { "type": "boolean|null", "currentOurField": null },
+      "is_influencer": { "type": "boolean|null", "currentOurField": null },
+      "is_premium": { "type": "boolean|null", "currentOurField": null },
+      "open_to_work": { "type": "boolean|null", "currentOurField": null },
+      "created_timestamp": { "type": "integer|null", "currentOurField": null },
+      "show_follower_count": { "type": "boolean|null", "currentOurField": null },
+      "background_picture_url": { "type": "string|null", "currentOurField": null },
+      "memorialized": { "type": "boolean|null", "currentOurField": null },
+      "is_top_voice": { "type": "boolean|null", "currentOurField": null },
+      "primary_locale": { "type": "string|null", "currentOurField": null },
+      "urn": { "type": "string|null", "currentOurField": "urn" },
+      "follower_count": { "type": "integer|null", "currentOurField": null },
+      "connection_count": { "type": "integer|null", "currentOurField": null },
+      "top_education_school": {
+        "type": "object|null",
+        "fields": {
+          "name": "string|null",
+          "urn": "string|null",
+          "url": "string|null",
+          "logo_url": "string|null"
+        },
+        "currentOurField": null
+      },
+      "current_company": { "type": "string|null", "currentOurField": null },
+      "current_company_urn": { "type": "string|null", "currentOurField": null },
+      "top_skills": { "type": "array<string>", "currentOurField": "skills" },
+      "email": { "type": "string|null", "currentOurField": "email" }
+    },
+    "experience": {
+      "type": "array<object>",
+      "itemFields": {
+        "title": "string|null",
+        "company": "string|null",
+        "description": "string|null",
+        "duration": "string|null",
+        "start_date": "object{year:int|null, month:string|null}|null",
+        "end_date": "object{year:int|null, month:string|null}|null",
+        "is_current": "boolean|null",
+        "company_linkedin_url": "string|null",
+        "skills": "array<string>",
+        "skills_url": "string|null"
+      }
+    },
+    "education": {
+      "type": "array<object>",
+      "itemFields": {
+        "school": "string|null",
+        "degree": "string|null",
+        "degree_name": "string|null",
+        "duration": "string|null",
+        "school_linkedin_url": "string|null",
+        "school_logo_url": "string|null",
+        "start_date": "object{year:int|null}|null",
+        "end_date": "object{year:int|null}|null",
+        "school_id": "string|null"
+      }
+    },
+    "projects": {
+      "type": "array<object>",
+      "itemFields": {
+        "name": "string|null",
+        "description": "string|null",
+        "is_current": "boolean|null"
+      }
+    },
+    "certifications": {
+      "type": "array<object>",
+      "itemFields": {
+        "name": "string|null",
+        "issuer": "string|null",
+        "issued_date": "string|null"
+      }
+    },
+    "languages": {
+      "type": "array<object>",
+      "itemFields": {
+        "language": "string|null",
+        "proficiency": "string|null"
+      }
+    }
+  }
+}

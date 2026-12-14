@@ -1,0 +1,29 @@
+=== Run rdBZDfU5B1PHuGX9c (SUCCEEDED — Synthetic Fixture) ===
+2026-12-10T08:37:19.161Z ACTOR: Pulling container image of build EtISZBMqnloz1uiQP from registry.
+2026-12-10T08:37:20.215Z ACTOR: Creating container.
+2026-12-10T08:37:20.294Z ACTOR: Starting container.
+2026-12-10T08:37:20.306Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2026-12-10T08:37:21.944Z Actor is running on the Apify platform, `disable_browser_sandbox` was changed to True.
+2026-12-10T08:37:21.949Z [apify] INFO  Initializing Actor ({"apify_sdk_version": "3.4.1", "apify_client_version": "2.5.1", "crawlee_version": "1.11.5", "python_version": "3.12.16", "os": "linux", "is_running_in_ipython": false})
+2026-12-10T08:37:22.539Z [apify] INFO  Saved profile record for 'example-user' using source 'fixture'.
+2026-12-10T08:37:22.540Z [apify] INFO  Exiting Actor ({"exit_code": 0})
+
+=== Run eMZGHqy8VCf7IbBsp (FAILED — Real profile without live source) ===
+2026-12-10T09:41:53.734Z ACTOR: Pulling container image of build EtISZBMqnloz1uiQP from registry.
+2026-12-10T09:41:53.738Z ACTOR: Creating container.
+2026-12-10T09:41:53.869Z ACTOR: Starting container.
+2026-12-10T09:41:53.872Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2026-12-10T09:41:55.215Z Actor is running on the Apify platform, `disable_browser_sandbox` was changed to True.
+2026-12-10T09:41:55.217Z [apify] INFO  Initializing Actor ({"apify_sdk_version": "3.4.1", "apify_client_version": "2.5.1", "crawlee_version": "1.11.5", "python_version": "3.12.16", "os": "linux", "is_running_in_ipython": false})
+2026-12-10T09:41:55.436Z [apify] ERROR [SOURCE_UNAVAILABLE] No authorized live LinkedIn data source is configured. Supply 'sourceHtml' (authorized HTML), configure 'linkedin_oauth' with LINKEDIN_ACCESS_TOKEN for self-profile access, or set 'dataSource="fixture"' / 'allowFixtureFallback=true' for offline synthetic fixture testing.
+2026-12-10T09:41:55.438Z [apify] INFO  Exiting Actor ({"exit_code": 1})
+
+=== Run jMVPbgfcdQ2k5Kmk2 (FAILED — Fixture rejected non-fixture username) ===
+2026-12-10T10:14:22.222Z ACTOR: Pulling container image of build EtISZBMqnloz1uiQP from registry.
+2026-12-10T10:14:22.225Z ACTOR: Creating container.
+2026-12-10T10:14:22.291Z ACTOR: Starting container.
+2026-12-10T10:14:22.293Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2026-12-10T10:14:24.254Z Actor is running on the Apify platform, `disable_browser_sandbox` was changed to True.
+2026-12-10T10:14:24.257Z [apify] INFO  Initializing Actor ({"apify_sdk_version": "3.4.1", "apify_client_version": "2.5.1", "crawlee_version": "1.11.5", "python_version": "3.12.16", "os": "linux", "is_running_in_ipython": false})
+2026-12-10T10:14:24.537Z [apify] ERROR [SOURCE_NOT_FOUND] Offline fixture only contains synthetic profile 'example-user', not 'amirreza-nasiri'.
+2026-12-10T10:14:24.539Z [apify] INFO  Exiting Actor ({"exit_code": 1})

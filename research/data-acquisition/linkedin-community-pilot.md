@@ -1,0 +1,79 @@
+# Managed Page acquisition pilot
+
+**Decision on 13 December 2026.** Use the existing Community Management app for the first controlled Pashupatastra Page read. The project owner reports product approval. The approved use case, app scopes and Page role are unverified, and the operator token is absent in the current runtime. The Page post read fits the documented Community Management Posts API, so Pages Data Portability can wait. The live milestone is `BLOCKED`. All 20 general-purpose Actors remain the product target. [Probe command](../../scripts/probe-linkedin-community.ts) · [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-07)
+
+## 1. Developer Portal setup
+
+1. Open **My Apps → existing app → Products** and verify the active Community Management tier. Check the app approval or approved use case for a managed Page read. Either active tier can support the bounded single-Page discovery and detail reads if the app has the required permissions and use case. [Developer Portal](https://www.linkedin.com/developers/apps) · [Community Management review](https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review)
+2. In the Pashupatastra Page admin view, open **Settings → Manage admins → Page admins**. Use an authorized super admin for the consent flow. The probe requires an approved `ADMINISTRATOR` role on that Page and checks the role upstream. [Page admin roles](https://www.linkedin.com/help/linkedin/answer/a569144/) · [Organization ACLs](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-access-control-by-role?view=li-lms-2026-11)
+3. In **My Apps → existing app → Auth**, check for `r_organization_social` for post reads. For the command below using the Page URL, also check `rw_organization_admin` for vanity-name lookup and the role check. With a separately verified numeric organization ID, `r_organization_admin` can cover the ACL check. The first post read uses neither engagement expansion nor a write endpoint. [Organization Lookup](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-lookup-api?view=li-lms-2026-11) · [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-07)
+4. Open **Docs and Tools → OAuth Token Generator**. Select that existing app, choose **3-legged OAuth**, select the scopes required for your command, and have the Page admin complete consent on LinkedIn. Confirm the scopes and expiry on the token details screen. Enter the token directly into the local PowerShell prompt below. For a persistent integration, keep the app credentials and authorized tokens in the backend's secret store. [Token Generator](https://www.linkedin.com/developers/tools/oauth/token-generator) · [Authorization code flow](https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow)
+
+## 2. Run the first permitted read
+
+### Actor Studio
+
+Confirm in the existing app’s **Products** and **Auth** tabs that its approved use covers the Pashupatastra Page read. An approved administrator of that Page grants `rw_organization_admin` for Page identity lookup and `r_organization_social` for reading posts. Generate the three-legged OAuth token through **Docs and Tools → OAuth Token Generator**. The existing Community Management product covers this scoped read when the app and member have both grants. [Developer Portal](https://www.linkedin.com/developers/apps) · [Token Generator](https://www.linkedin.com/developers/tools/oauth/token-generator) · [Organization Lookup](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-lookup-api?view=li-lms-2026-11) · [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-11)
+
+In a new local PowerShell terminal opened in the project folder, run the following. Port `8788` lets the existing default `8787` instance continue serving.
+
+```powershell
+npm run build:studio
+$cmOperatorSecret = Read-Host 'Approved operator OAuth access token' -AsSecureString
+try {
+  $env:ACTOR_LINKEDIN_CM_PAGE = 'https://www.linkedin.com/company/pashupatastra/'
+  $env:ACTOR_LINKEDIN_CM_ACCESS_TOKEN = [pscredential]::new('actor-studio-operator', $cmOperatorSecret).GetNetworkCredential().Password
+  $env:ACTOR_HOST = '127.0.0.1'
+  $env:ACTOR_PORT = '8788'
+  node packages/backend/src/main.ts
+} finally {
+  Remove-Item -LiteralPath Env:ACTOR_LINKEDIN_CM_ACCESS_TOKEN, Env:ACTOR_LINKEDIN_CM_PAGE -ErrorAction SilentlyContinue
+  $cmOperatorSecret.Dispose()
+}
+```
+
+Open [the scoped local Studio](http://127.0.0.1:8788/), select **Company Posts**, enter the Pashupatastra Page URL, keep **Recent**, choose a small limit and click **Run Actor**. Verify the typed post URN, text and timestamps against the Page admin view and inspect `source_provenance` in the result. The browser receives display-only results. Built-in export, copy and run history require separate approval before they can be enabled for this source. An empty result leaves the record acceptance milestone pending. [Marketing Developer Terms](https://www.linkedin.com/legal/l/marketing-api-terms)
+
+### Diagnostic CLI
+
+For Pashupatastra, the project owner confirmed Community Management product approval. The actual app scopes and Page role still need verification. In **My Apps → Auth**, check the granted scopes. The Page URL path uses the Organization Lookup grant listed as `rw_organization_admin` and the posts finder uses `r_organization_social`. Ask the member who has the Page's approved `ADMINISTRATOR` role to generate a three-legged OAuth token for that app. Use **Docs and Tools → OAuth Token Generator**. [Organization Lookup and vanity names](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-lookup-api?view=li-lms-2026-09) · [Token Generator](https://learn.microsoft.com/en-us/linkedin/shared/authentication/developer-portal-tools)
+
+```powershell
+$cmSecret = Read-Host 'Approved member OAuth access token' -AsSecureString
+try {
+  $env:ACTOR_LINKEDIN_CM_ACCESS_TOKEN = [pscredential]::new('local-probe', $cmSecret).GetNetworkCredential().Password
+  node scripts/probe-linkedin-community.ts --page 'https://www.linkedin.com/company/pashupatastra/' --sample-detail
+} finally {
+  Remove-Item -LiteralPath Env:ACTOR_LINKEDIN_CM_ACCESS_TOKEN -ErrorAction SilentlyContinue
+  $cmSecret.Dispose()
+}
+```
+
+Run from the workspace in a local terminal. The Page URL path uses `GET /rest/organizations?q=vanityName&vanityName={slug}` and requires one exact match. The probe verifies the member's Page role and confirms the Page identity by ID before reading posts. If the token has `r_organization_admin` and `r_organization_social` only, replace the `--page` argument with `--organization <verified-id>` to skip Organization Lookup. The command prints request counts, elapsed time, field names present and paging status. After the finder succeeds, `--sample-detail` checks the first observed published post using its typed URN. `--post` accepts a known `urn:li:share:…` or `urn:li:ugcPost:…` returned by that Page's finder. Add `--engagement` with one of those detail modes when the app has the engagement read grant. Compare the published records from the same window with the Page admin view. A zero-post response establishes access for an empty or filtered Page window. A `401` calls for checking the token's app and expiry. A `403` calls for checking the product grant, consent scopes, Page role and allowed use. A `429` stops the probe and surfaces a numeric `Retry-After` if supplied.
+
+The first run uses the registered Page and lets the finder choose a Page-owned post. Registered post `7536694111009943553` still needs a verified connection to that Page and scope before a detail or engagement test. A successful diagnostic confirms the authorized Page, upstream post identity, and field presence. Acceptance for Actor 12 additionally needs an independent comparison of the actual allowed values, including timestamp and text, and evidence that the mapped record passes the Actor contract. Export testing applies only to data approved for export to the intended recipient. [Registered fixtures](../../audit/fixtures/registry.json) · [Marketing Developer Terms](https://www.linkedin.com/legal/l/marketing-api-terms)
+
+The default Marketing API version is `202611`, which the reviewed official version table lists as active. Override with `--version` when verifying a different active version. The probe sends the version and Rest.li 2.0 headers. Each request targets the official host, uses GET, and rejects redirects. The local diagnostic bounds the ACL search and post finder to three pages of ten items each. It follows the API's next offset and reconstructs every query with the original Page scope. It stops before fetching a detail object unless the Page finder confirmed that exact typed URN. A public activity URL or a bare 19-digit number alone cannot identify the content type. A Social Metadata response carrying a different entity URN remains unattributed until a reliable mapping is verified. [Active versions](https://learn.microsoft.com/en-us/linkedin/marketing/integrations/migrations?view=li-lms-2026-11) · [Posts finder and paging](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-08)
+
+## 3. Supported scope by Actor
+
+| Actor | Official endpoint and data available with the relevant grant | Product capability still blocked |
+| --- | --- | --- |
+| 02 Company Details | `GET /rest/organizations/{id}` can return organization ID, vanity name, localized name, website, locations and logo references. Admin scope can expose description, industries, specialties and other documented organization properties. The pilot checks a single company ID and slug match. | Unrestricted company batches, funding, and competitor-complete headcount or profile fields. |
+| 08 Company Posts Batch | `GET /rest/posts?q=author&author={organizationUrn}` can be used for individually authorized Pages inside the approved application. It returns typed ID, author, commentary, content references and timestamps when supplied. | Cross-Page batch parity, arbitrary companies, and export from merged Page datasets. The probe reads one Page per invocation. |
+| 12 Company Posts | The same author finder returns a published reader view. Use `sortBy=CREATED` for recent order with `start`, `count` and the returned next link. LinkedIn documents up to 100 per page. | Competitor `top` sort, an unrestricted source and Studio exports. The API also documents `LAST_MODIFIED`, which is edit order. |
+| 13 Post Details | `GET /rest/posts/{encodedShareOrUgcPostURN}?viewContext=READER` can read an authorized typed post, with commentary, lifecycle, visibility, content or reshare references, and timestamps when supplied. | Arbitrary activity URL resolution, universal media expansion and competitor-complete metadata. Separate media reads and grants may be needed. |
+| 17 Post Reactions | `GET /rest/socialMetadata/{encodedPostURN}` can expose reaction summaries. `GET /rest/reactions/(entity:{encodedEntityUrn})?q=entity` lists reactions on a permitted share. Member-level records require approved in-app use. | Actor-style reactor lists, identities and exports. The probe checks only summary field presence. |
+| 19 Post Comments & Replies | Social Metadata exposes comment and top-level counts when supplied. `GET /rest/socialActions/{encodedPostURN}/comments` lists authorized comments. Use a verified parent comment URN for the reply endpoint. | Actor-style comment text, authors, reply lists and exports. The probe checks only summary field presence. |
+
+Sources for this scope include the [Organization Lookup API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-lookup-api?view=li-lms-2026-09), [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-08), [Social Metadata API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/social-metadata-api?view=li-lms-2026-06), [Reactions API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/reactions-api?view=li-lms-2026-07) and [Comments API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/comments-api?view=li-lms-2026-07).
+
+## 4. Costs, retention and exports
+
+- The public program and rate-limit documentation specifies vetting and quotas. It does not list a per-call price for these reads. Verify any app-specific commercial terms in the approval. The documented Development defaults are **500 requests per application** and **100 per member** in 24 hours. Limits reset at midnight UTC. Check actual endpoint allocations in the portal's Analytics or Usage & Limits view. Standard tier removes Development tier constraints and remains subject to the applicable rate limits. [Community Management quotas](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview?view=li-lms-2026-11) · [Endpoint rate limits](https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits)
+- LinkedIn limits member profile data about other members to 24-hour caching and member social activity to 48 hours. Organization social activity has a six-week limit, or up to six months for data relating to an organization that authenticated into the app. Organization profile data has an eight-week limit for an authenticated organization. Otherwise the storage exception is name and logo URL for up to 30 days. Page admin and reporting data has a one-year limit and excludes individual member data. Apply the more restrictive provision, honor consent and deletion requirements, and use shorter limits when fields overlap. [Data storage requirements](https://learn.microsoft.com/en-us/linkedin/marketing/data-storage-requirements) · [Marketing Developer Terms](https://www.linkedin.com/legal/l/marketing-api-terms)
+- The terms restrict third-party export of Organization Profile Data and Standardized Data and prohibit exporting Member Data from the application for these use cases. The Organization Profile and Standardized Data provision has a narrow Authorized Client reporting exception. Data access and retention windows do not grant a general right to export. The pilot exposes diagnostic coverage only and leaves acquired responses out of Studio, run history, files and exports. [Marketing Developer Terms](https://www.linkedin.com/legal/l/marketing-api-terms) · [Restricted uses](https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases)
+
+## 5. When Pages Data Portability is relevant
+
+Pages Data Portability is for a verified business or authorized third-party developer with Page-admin consent. For a distinct Page-owner portability use case, apply in **Developer Portal → My Apps → application → Products → Pages Data Portability API** and submit the business verification and access form. After approval, verify `r_dma_admin_pages_content` and authorize the target Page. Member privacy choices can limit engagement fields. The portability terms restrict third-party distribution of standardized data and combining data across the portability and Community Management apps. This product is deferred for the first Community Management read. [Eligibility and application review](https://www.linkedin.com/help/linkedin/answer/a6217670) · [Scope and member privacy](https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability-overview) · [Portability terms](https://www.linkedin.com/legal/l/portability-api-terms)

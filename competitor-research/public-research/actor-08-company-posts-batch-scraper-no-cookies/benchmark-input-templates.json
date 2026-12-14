@@ -1,0 +1,53 @@
+{
+  "buildNumber": "0.1.28",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "08-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "company_names": [
+          "{{company_a_url}}",
+          "{{company_b_url}}"
+        ],
+        "limit": 1
+      },
+      "goal": "Small positive smoke test against the authorized reference. Confirm one result per authorized company when available, stable post IDs, source attribution, and applied caps.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "company_names": [
+          "{{company_a_url}}"
+        ],
+        "limit": 1
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "08-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "company_names": [],
+        "limit": 1
+      },
+      "goal": "Check empty company-batch validation. Unexpected output or charge is an observed failure mode.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "company_names": [],
+    "limit": 1
+  }
+}

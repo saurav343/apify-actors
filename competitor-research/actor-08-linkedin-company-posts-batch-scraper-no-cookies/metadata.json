@@ -1,0 +1,265 @@
+{
+  "serialNumber": 8,
+  "priority": "P2.4",
+  "deadline": "2026-12-11",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Company Posts Batch Scraper for LinkedIn | No Cookies",
+  "sheetDescription": "Retrieves public posts from multiple companies in one run. Used for bulk brand monitoring and competitor content analysis.",
+  "slug": "linkedin-company-posts-batch-scraper-no-cookies",
+  "apifyIdentifier": "apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+  "actorId": "eUv8d0ndjClMLtT1B",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+  "title": "Company Posts Batch Scraper for LinkedIn | No Cookies",
+  "seoTitle": "LinkedIn Company Posts Scraper",
+  "description": "Extract public posts data in batch from companies including post content, reactions, comments count, and media attachments",
+  "seoDescription": "Scrape in batch LinkedIn company page posts without an account. Collect post content, reactions, comment counts, and media from any company\u2019s LinkedIn feed for marketing or competitive analysis.",
+  "categories": [
+    "AUTOMATION",
+    "DEVELOPER_TOOLS"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-05-04T23:51:06.386Z",
+  "modifiedAt": "2026-12-02T23:29:02.863Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "uzkPdZKqbGIrOIPVS",
+      "finishedAt": "2026-12-02T23:28:54.879Z",
+      "buildNumberInt": 100028,
+      "buildNumber": "0.1.28"
+    }
+  },
+  "defaultBuild": {
+    "id": "uzkPdZKqbGIrOIPVS",
+    "buildNumber": "0.1.28",
+    "finishedAt": "2026-12-02T23:28:54.879Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 128,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 28,
+    "totalRuns": 329875,
+    "totalUsers": 884,
+    "totalUsers7Days": 49,
+    "totalUsers30Days": 95,
+    "totalUsers90Days": 189,
+    "lastRunStartedAt": "2026-12-10T10:47:55.706Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 1,
+      "FAILED": 1,
+      "SUCCEEDED": 20743,
+      "TIMED-OUT": 0,
+      "TOTAL": 20745
+    },
+    "actorReviewCount": 1,
+    "actorReviewRating": 5,
+    "bookmarkCount": 35
+  },
+  "storeSummary": {
+    "id": "eUv8d0ndjClMLtT1B",
+    "title": "Company Posts Batch Scraper for LinkedIn | No Cookies",
+    "name": "linkedin-company-posts-batch-scraper-no-cookies",
+    "username": "apimaestro",
+    "description": "Extract public posts data in batch from companies including post content, reactions, comments count, and media attachments",
+    "pictureUrl": "https://images.apifyusercontent.com/M54SU9OCLeZftmsA1XRW7MkbnzBq6VECRXCeIg4DYx4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItZVV2OGQwbmRqQ2xNTHRUMUItY1JTZWJXTTFmMS1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "RESEARCH_MARKETS_AND_COMPETITORS",
+      "BRAND_MONITORING",
+      "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+      "TRACK_COMPETITORS",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "SOCIAL_POSTS",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Company Posts Batch Scraper\n\nA batch LinkedIn scraper that extracts public company posts and activity at scale, designed to collect post content, timestamps, engagement metrics, and media for many companies in a single run. The Actor performs concurrent requests to process large company lists (up to 1,000 companies per run) and returns recent posts (up to 100 posts per company) including post text, media attachments (images, articles), post source URLs, and engagement data broken down by reaction types and comment counts. Processing features include parallel company processing, automatic deduplication of company entries, order preservation of results, and basic retry logic for transient failures.\n\n## Use cases\n\n- Bulk extraction of recent posts and activity from multiple LinkedIn company pages for monitoring or archival purposes  \n- Aggregating post content and media across companies for content analysis or competitive research  \n- Collecting engagement metrics (reaction breakdowns and comment counts) for social performance measurement  \n- Large-scale batch scraping workflows that require concurrent processing of many company profiles  \n- Harvesting post URLs and media attachments for downstream indexing or enrichment",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 884,
+      "totalRuns": 329874,
+      "totalUsers7Days": 49,
+      "totalUsers30Days": 95,
+      "totalUsers90Days": 189,
+      "actorReviewRating": 5,
+      "actorReviewCount": 1
+    },
+    "url": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 5,
+      "reviewsCount": 1,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Company Posts Batch Scraper\n\nA batch LinkedIn scraper that extracts public company posts and activity at scale, designed to collect post content, timestamps, engagement metrics, and media for many companies in a single run. The Actor performs concurrent requests to process large company lists (up to 1,000 companies per run) and returns recent posts (up to 100 posts per company) including post text, media attachments (images, articles), post source URLs, and engagement data broken down by reaction types and comment counts. Processing features include parallel company processing, automatic deduplication of company entries, order preservation of results, and basic retry logic for transient failures.\n\n## Use cases\n\n- Bulk extraction of recent posts and activity from multiple LinkedIn company pages for monitoring or archival purposes  \n- Aggregating post content and media across companies for content analysis or competitive research  \n- Collecting engagement metrics (reaction breakdowns and comment counts) for social performance measurement  \n- Large-scale batch scraping workflows that require concurrent processing of many company profiles  \n- Harvesting post URLs and media attachments for downstream indexing or enrichment",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-05-05T00:02:50.381Z",
+      "startedAt": "2025-05-05T00:02:50.381Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-05-05T02:05:21.398Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-21T18:05:20.278Z",
+      "startedAt": "2026-01-21T18:05:20.278Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T08:37:23.190Z",
+      "createdAt": "2026-11-02T08:37:24.224Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T09:00:28.222Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T08:37:23.190Z",
+    "createdAt": "2026-11-02T08:37:24.224Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T09:00:28.222Z"
+  }
+}

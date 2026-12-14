@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Maestro Actor 01 historical dataset item",
+  "description": "Observed JSON types and property presence in one redacted dataset row. This sample does not establish which fields are required, all possible types or array bounds, or independently verified field accuracy.",
+  "x-benchmark-evidence": {
+    "caseId": "01-HIST",
+    "runId": "Y6hzd89MsikEKb7Ii",
+    "datasetId": "BnBxZMeWrGVWPYKVC",
+    "buildNumber": "0.1.59",
+    "rowCount": 1,
+    "includeEmailInHistoricalInput": true,
+    "rowEvidence": "../../../actor-01/evidence/competitor/output.json",
+    "independentAccuracy": "UNVERIFIED",
+    "localAnnotationExcluded": "_redaction_note"
+  },
+  "type": "object",
+  "x-observed-count": 1,
+  "properties": {
+    "basic_info": {
+      "type": "object",
+      "x-observed-count": 1,
+      "properties": {
+        "fullname": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "first_name": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "last_name": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "headline": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "public_identifier": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "profile_url": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "profile_picture_url": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "about": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "location": {
+          "type": "object",
+          "x-observed-count": 1,
+          "properties": {
+            "country": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "city": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "full": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "postal_code": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "country_code": {
+              "type": "string",
+              "x-observed-count": 1
+            }
+          }
+        },
+        "creator_hashtags": {
+          "type": "array",
+          "x-observed-count": 1,
+          "x-observed-length-range": [
+            0,
+            0
+          ]
+        },
+        "is_creator": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "is_influencer": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "is_premium": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "open_to_work": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "created_timestamp": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "show_follower_count": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "background_picture_url": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "memorialized": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "is_top_voice": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "primary_locale": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "urn": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "follower_count": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "connection_count": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "top_education_school": {
+          "type": "object",
+          "x-observed-count": 1,
+          "properties": {
+            "name": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "urn": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "url": {
+              "type": "string",
+              "x-observed-count": 1
+            },
+            "logo_url": {
+              "type": "string",
+              "x-observed-count": 1
+            }
+          }
+        },
+        "current_company": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "current_company_urn": {
+          "type": "string",
+          "x-observed-count": 1
+        },
+        "top_skills": {
+          "type": "array",
+          "x-observed-count": 1,
+          "x-observed-length-range": [
+            0,
+            0
+          ]
+        },
+        "email": {
+          "type": "null",
+          "x-observed-count": 1
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "x-observed-count": 1,
+      "x-observed-length-range": [
+        1,
+        1
+      ],
+      "items": {
+        "type": "object",
+        "x-observed-count": 1,
+        "properties": {
+          "title": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "company": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "description": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "duration": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "start_date": {
+            "type": "object",
+            "x-observed-count": 1,
+            "properties": {
+              "year": {
+                "type": "string",
+                "x-observed-count": 1
+              },
+              "month": {
+                "type": "string",
+                "x-observed-count": 1
+              }
+            }
+          },
+          "end_date": {
+            "type": "object",
+            "x-observed-count": 1,
+            "properties": {
+              "year": {
+                "type": "string",
+                "x-observed-count": 1
+              },
+              "month": {
+                "type": "string",
+                "x-observed-count": 1
+              }
+            }
+          },
+          "is_current": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "company_linkedin_url": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "skills": {
+            "type": "array",
+            "x-observed-count": 1,
+            "x-observed-length-range": [
+              1,
+              1
+            ],
+            "items": {
+              "type": "string",
+              "x-observed-count": 1
+            }
+          },
+          "skills_url": {
+            "type": "string",
+            "x-observed-count": 1
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "x-observed-count": 1,
+      "x-observed-length-range": [
+        1,
+        1
+      ],
+      "items": {
+        "type": "object",
+        "x-observed-count": 1,
+        "properties": {
+          "school": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "degree": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "degree_name": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "duration": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "school_linkedin_url": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "school_logo_url": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "start_date": {
+            "type": "object",
+            "x-observed-count": 1,
+            "properties": {
+              "year": {
+                "type": "string",
+                "x-observed-count": 1
+              }
+            }
+          },
+          "end_date": {
+            "type": "object",
+            "x-observed-count": 1,
+            "properties": {
+              "year": {
+                "type": "string",
+                "x-observed-count": 1
+              }
+            }
+          },
+          "school_id": {
+            "type": "string",
+            "x-observed-count": 1
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "x-observed-count": 1,
+      "x-observed-length-range": [
+        2,
+        2
+      ],
+      "items": {
+        "type": "object",
+        "x-observed-count": 2,
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-observed-count": 2
+          },
+          "description": {
+            "type": "string",
+            "x-observed-count": 2
+          },
+          "is_current": {
+            "type": "string",
+            "x-observed-count": 2
+          }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "x-observed-count": 1,
+      "x-observed-length-range": [
+        1,
+        1
+      ],
+      "items": {
+        "type": "object",
+        "x-observed-count": 1,
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "issuer": {
+            "type": "string",
+            "x-observed-count": 1
+          },
+          "issued_date": {
+            "type": "string",
+            "x-observed-count": 1
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "x-observed-count": 1,
+      "x-observed-length-range": [
+        2,
+        2
+      ],
+      "items": {
+        "type": "object",
+        "x-observed-count": 2,
+        "properties": {
+          "language": {
+            "type": "string",
+            "x-observed-count": 2
+          },
+          "proficiency": {
+            "type": "string",
+            "x-observed-count": 2
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.983058958732839,
+    "ratingsTotal": 6,
+    "visibleWrittenCardsOnFirstPage": 1,
+    "summary": "One visible written review discusses the cost of obtaining additional detail.",
+    "url": "https://apify.com/apimaestro/linkedin-companies-search-scraper/reviews"
+  },
+  "issues": {
+    "total": 9,
+    "open": 0,
+    "closed": 9,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues/request-failed-unexp-KDw1l9x39SGdjVoEJ",
+      "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues/charges-for-empty-re-jOaXmAnN5KerwWhj5",
+      "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues/how-can-i-scrape-mor-3E38gmOj3cb6aRX5q"
+    ],
+    "summary": "Reports flag upstream response parsing, empty-result charges and the per-page ceiling.",
+    "url": "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

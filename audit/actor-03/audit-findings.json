@@ -1,0 +1,201 @@
+{
+  "actor": "03-profile-search",
+  "followUpMatrix": "audit/capability-matrix.json",
+  "actorTitle": "Scoped Profile Search",
+  "competitorActor": "apimaestro/linkedin-profile-search-scraper",
+  "competitorActorId": "pIyH7237rHZBxoO7q",
+  "competitorBuild": "0.0.38",
+  "auditedAtUtc": "2026-12-11T09:10:00Z",
+  "overallStatus": "BLOCKED",
+  "liveAcquisitionStatus": "BLOCKED",
+  "syntheticTestsStatus": "SYNTHETIC_TEST_PASSED",
+  "sourceFiles": [
+    "actors/03-profile-search/actor.ts",
+    "actors/03-profile-search/main.ts",
+    "actors/03-profile-search/.actor/input_schema.json",
+    "actors/03-profile-search/.actor/dataset_schema.json",
+    "actors/03-profile-search/.actor/output_schema.json",
+    "packages/domains/src/profiles.ts",
+    "packages/domains/src/profile-company-utils.ts",
+    "packages/core/src/source.ts",
+    "packages/core/src/engine.ts"
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-03-LIVE",
+      "area": "Data provenance & live acquisition",
+      "name": "Live arbitrary LinkedIn people search without cookies or paid APIs",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-03-profile-search-scraper/README.md (no live run executed; accuracy UNVERIFIED)",
+      "ourStatus": "BLOCKED",
+      "implementation": "packages/core/src/source.ts:46-48",
+      "notes": "Fails closed with LIVE_SOURCE_BLOCKED when sourceData is omitted. Broad LinkedIn people search has no permitted live feed under ENGINEERING_STANDARDS.md Section 5."
+    },
+    {
+      "id": "CAP-03-INPUT",
+      "area": "Input schema & validation",
+      "name": "Filter inputs (firstname, lastname, location, current_job_title, max_profiles, include_email)",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-03-profile-search-scraper/input-schema.json",
+      "ourStatus": "PARTIAL",
+      "implementation": "actors/03-profile-search/.actor/input_schema.json:1-66; packages/domains/src/profiles.ts:125-131",
+      "notes": "Matches all 6 competitor parameter names, snake_case include_email, and max_profiles bounds (1..5000, default 100). Adds sourceData. Requires at least one non-whitespace filter (stricter than competitor schema required: []), but omits string defaults ('') and accepts punctuation-only strings like '---' that return [] instead of INVALID_INPUT."
+    },
+    {
+      "id": "CAP-03-FILTERS",
+      "area": "Search filters & matching",
+      "name": "Token-based matching across name, location, and current job title",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-03-profile-search-scraper/README.md; runtime filter semantics UNKNOWN",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:99-112,134-141; packages/domains/src/profile-company-utils.ts:14-16,152-161",
+      "notes": "Matches case-insensitive word-boundary tokens across first_name, last_name, location, and currentTitle. Fails on ASCII queries against diacritics (Jose/Garcia/Muller vs José García-López/Lukas Müller), fullname-only records, multi-current-role profiles, 'Present' experience without is_current boolean, and postal_code searches; suffers cross-field location concatenation false positives."
+    },
+    {
+      "id": "CAP-03-OUTPUT",
+      "area": "Output schema & field mappings",
+      "name": "Search result item schema vs emitted fields",
+      "competitorStatus": "UNKNOWN",
+      "competitorEvidence": "competitor-research/public-research/actor-03-profile-search-scraper/output-schema.json (NO_PUBLISHED_RESULT_SCHEMA_FOUND)",
+      "ourStatus": "FAILED",
+      "implementation": "actors/03-profile-search/.actor/dataset_schema.json:4-26; packages/domains/src/profiles.ts:9-13,145-148",
+      "notes": "dataset_schema.json declares basic_info, profile_url, and experience, whereas profileSearch emits 12 flat identityFields keys and NEVER emits basic_info or experience. Validation passes only because dataset_schema.json omits additionalProperties: false and required."
+    },
+    {
+      "id": "CAP-03-SORT-PAGE",
+      "area": "Sorting, pagination & limits",
+      "name": "Result cap (max_profiles), sorting, and pagination",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-03-profile-search-scraper/analysis.md (no caller page field; max_profiles 1..5000 default 100; runtime paging/ranking UNKNOWN)",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:131,149",
+      "notes": "Enforces max_profiles (1..5000, default 100) cleanly. No relevance/date sorting (returns source order) and no pagination cursor or page_number."
+    },
+    {
+      "id": "CAP-03-DEDUPE",
+      "area": "Duplicate handling",
+      "name": "Deduplicating matched profiles across identifiers",
+      "competitorStatus": "UNKNOWN",
+      "competitorEvidence": "Undocumented in competitor public artifacts",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:142-144; packages/domains/src/profile-company-utils.ts:99,111",
+      "notes": "Tracks seen alias keys to skip duplicate records. However, profiles without a URN whose slug/URL contains a dot (e.g., clara.moreau) yield empty profileAliases() and are silently dropped even when all search filters match."
+    },
+    {
+      "id": "CAP-03-EMAIL",
+      "area": "Email inclusion & authorization",
+      "name": "Consent-gated email inclusion (include_email)",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-03-profile-search-scraper/README.md (email discovery advertised; output behavior UNKNOWN)",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:69-76,147",
+      "notes": "Uses include_email (snake_case) and requires email_authorized: true; strips unauthorized emails. Shares whitespace-email drop and root/nested email_authorized precedence edge cases."
+    }
+  ],
+  "bugs": [
+    {
+      "id": "A03-BUG-01",
+      "severity": "HIGH",
+      "title": "dataset_schema.json contradicts profileSearch actual output structure",
+      "files": [
+        "actors/03-profile-search/.actor/dataset_schema.json:4-26",
+        "packages/domains/src/profiles.ts:9-13",
+        "packages/domains/src/profiles.ts:145-148"
+      ],
+      "reproducedCase": {
+        "input": { "firstname": "Aarav", "sourceData": "controlled-dataset.json" },
+        "emittedKeys": ["fullname", "first_name", "last_name", "headline", "public_identifier", "profile_url", "profile_picture_url", "location", "urn", "current_company", "current_job_title", "current_company_urn"],
+        "schemaDeclaredKeys": ["basic_info", "profile_url", "experience"],
+        "undeclaredInSchema": ["fullname", "first_name", "last_name", "headline", "public_identifier", "profile_picture_url", "location", "urn", "current_company", "current_job_title", "current_company_urn"],
+        "declaredNeverEmitted": ["basic_info", "experience"]
+      },
+      "rootCause": "dataset_schema.json was modeled on nested { basic_info, profile_url, experience } rows, while profileSearch() projects flat identityFields and omits experience/basic_info. Ajv does not catch this because dataset_schema.json has no additionalProperties: false or required.",
+      "feasibleFix": "Align dataset_schema.json with the flat identityFields (+ optional email) output contract (or verify competitor benchmark output first if nested basic_info+experience is actually required)."
+    },
+    {
+      "id": "A03-BUG-02",
+      "severity": "HIGH",
+      "title": "Dotted-slug profiles without a URN are silently omitted from search results",
+      "files": [
+        "packages/domains/src/profiles.ts:142-143",
+        "packages/domains/src/profile-company-utils.ts:99",
+        "packages/domains/src/profile-company-utils.ts:111"
+      ],
+      "reproducedCase": {
+        "input": {
+          "firstname": "Clara",
+          "sourceData": { "profiles": [{ "basic_info": { "public_identifier": "clara.moreau", "profile_url": "https://www.linkedin.com/in/clara.moreau/", "first_name": "Clara", "last_name": "Moreau" } }] }
+        },
+        "observedOutput": "rows: [] (Clara is matched by filters then silently skipped because !profiles.length is true)"
+      },
+      "rootCause": "profileKey() rejects slugs with '.', so profileAliases() returns [] whenever a dotted-slug profile lacks an urn; line 143 skips any row with !profiles.length.",
+      "feasibleFix": "Support interior dots in profileKey() and linkedinPath()."
+    },
+    {
+      "id": "A03-BUG-03",
+      "severity": "MEDIUM",
+      "title": "Diacritic-insensitive search fails (Jose/Garcia/Muller miss José García-López and Lukas Müller)",
+      "files": [
+        "packages/domains/src/profile-company-utils.ts:14-16",
+        "packages/domains/src/profile-company-utils.ts:152-161"
+      ],
+      "reproducedCase": [
+        { "input": { "firstname": "Jose", "sourceData": "controlled-dataset.json" }, "observedOutput": "rows: []" },
+        { "input": { "lastname": "Garcia", "sourceData": "controlled-dataset.json" }, "observedOutput": "rows: []" },
+        { "input": { "lastname": "Muller", "sourceData": "controlled-dataset.json" }, "observedOutput": "rows: []" }
+      ],
+      "rootCause": "normalized() applies NFKC + toLowerCase() without NFD decomposition and diacritic stripping (/\\p{Mn}+/gu).",
+      "feasibleFix": "Strip combining marks via value.normalize('NFKD').replace(/\\p{Mn}+/gu, '').toLowerCase() inside words() (or normalized() for search matching)."
+    },
+    {
+      "id": "A03-BUG-04",
+      "severity": "MEDIUM",
+      "title": "currentTitle() misses secondary current roles and 'Present' roles lacking is_current boolean",
+      "files": [
+        "packages/domains/src/profiles.ts:99-112"
+      ],
+      "reproducedCase": [
+        { "case": "Multi-role profile with CEO (is_current: true) then Board Member (is_current: true)", "input": { "current_job_title": "Board Member" }, "observedOutput": "rows: []" },
+        { "case": "Profile with experience: [{ title: 'CEO', duration: '2023 - Present' }] (no is_current)", "input": { "current_job_title": "CEO" }, "observedOutput": "rows: []" }
+      ],
+      "rootCause": "currentTitle() returns on the very first position with is_current === true or 'true', ignoring other concurrent current positions and ignoring roles marked current by missing end_date or 'Present' duration.",
+      "feasibleFix": "Check all current positions (is_current === true/'true' or active duration/missing end_date when is_current is omitted) against the job filter while emitting the primary current_job_title."
+    },
+    {
+      "id": "A03-BUG-05",
+      "severity": "MEDIUM",
+      "title": "Cross-field location concatenation creates false positives and omits postal_code",
+      "files": [
+        "packages/domains/src/profiles.ts:138",
+        "packages/domains/src/profiles.ts:141"
+      ],
+      "reproducedCase": [
+        { "case": "Query 'United States Austin' matches Maya Patel ({ full: 'Austin, TX, United States', city: 'Austin', country: 'United States' })", "observedOutput": "1 match (false positive across country->city join boundary)" },
+        { "case": "Query '560001' against Aarav Sharma (postal_code: '560001')", "observedOutput": "rows: [] (postal_code ignored)" }
+      ],
+      "rootCause": "Line 138 joins full, city, country, and country_code into one string with single spaces instead of calling includesWords() per location field, and omits postal_code.",
+      "feasibleFix": "Evaluate includesWords(fieldVal, area) per non-empty location field (['full', 'city', 'country', 'country_code', 'postal_code']) with .some(...), and also parse fullname into first/last fallback tokens when first_name/last_name are absent."
+    },
+    {
+      "id": "A03-BUG-06",
+      "severity": "LOW",
+      "title": "fullname-only records and punctuation-only queries",
+      "files": [
+        "packages/domains/src/profiles.ts:130",
+        "packages/domains/src/profiles.ts:139-140",
+        "packages/domains/src/profile-company-utils.ts:152-161"
+      ],
+      "reproducedCase": [
+        { "case": "firstname: 'Incomplete' against syn-incomplete-10 (fullname: 'Incomplete Member', no first_name)", "observedOutput": "rows: []" },
+        { "case": "firstname: '---'", "observedOutput": "rows: [] instead of INVALID_INPUT" }
+      ],
+      "rootCause": "profileSearch() only checks info['first_name'] and info['last_name'] with no fullname fallback; line 130 checks string truthiness before words() tokenization.",
+      "feasibleFix": "Validate that at least one non-empty filter yields non-empty words(), and optionally fall back to fullname tokens when first_name/last_name are missing."
+    }
+  ],
+  "schemaComparison": {
+    "inputSchemaExtraFields": ["sourceData"],
+    "inputSchemaMissingCompetitorDefaults": ["firstname ('')", "lastname ('')", "location ('')", "current_job_title ('')"],
+    "datasetSchemaNote": "CRITICAL MISMATCH: dataset_schema.json declares { basic_info, profile_url, experience } while profileSearch() emits flat identityFields without basic_info or experience."
+  }
+}

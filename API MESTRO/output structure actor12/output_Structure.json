@@ -1,0 +1,27 @@
+{
+    "basic_info": {
+        "name": "Google",
+        "description": "...",
+        "website": "https://www.google.com",
+        "industries": [
+            "Technology",
+            "Information Services"
+        ],
+        "specialties": [
+            "Search",
+            "Cloud Computing",
+            "AI"
+        ]
+    },
+    "stats": {
+        "employee_count": 156789,
+        "follower_count": 123456
+    },
+    "locations": {
+        "headquarters": {
+            "country": "United States",
+            "city": "Mountain View",
+            "state": "California"
+        }
+    }
+}

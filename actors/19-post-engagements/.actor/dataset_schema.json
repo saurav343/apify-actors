@@ -1,0 +1,117 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Post Comments and Replies result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "author": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "headline": {
+            "description": "Optional field from the supplied record."
+          },
+          "profile_picture": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "posted_at": {
+        "type": [
+          "object",
+          "string",
+          "number",
+          "null"
+        ],
+        "properties": {
+          "date": {
+            "description": "Optional field from the supplied record."
+          },
+          "relative": {
+            "description": "Optional field from the supplied record."
+          },
+          "timestamp": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "parent_comment_id": {
+        "type": "string"
+      },
+      "comment_type": {
+        "type": "string"
+      },
+      "post_input": {
+        "type": "string"
+      },
+      "is_edited": {
+        "description": "Edit flag from the supplied comment.",
+        "examples": [
+          false,
+          true,
+          null
+        ]
+      },
+      "is_pinned": {
+        "description": "Pin flag from the supplied comment.",
+        "examples": [
+          false,
+          true,
+          null
+        ]
+      },
+      "comment_url": {
+        "description": "Comment link from the supplied record."
+      },
+      "stats": {
+        "description": "Supplied engagement counts and reaction breakdown.",
+        "properties": {
+          "comments": {
+            "description": "Optional field from the supplied record."
+          },
+          "reactions": {
+            "description": "Optional field from the supplied record.",
+            "properties": {
+              "appreciation": {
+                "description": "Optional field from the supplied record."
+              },
+              "empathy": {
+                "description": "Optional field from the supplied record."
+              },
+              "interest": {
+                "description": "Optional field from the supplied record."
+              },
+              "like": {
+                "description": "Optional field from the supplied record."
+              },
+              "praise": {
+                "description": "Optional field from the supplied record."
+              }
+            }
+          },
+          "total_reactions": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "media": {
+        "description": "Attachments from the supplied comment."
+      }
+    }
+  },
+  "views": {}
+}

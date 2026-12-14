@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 7,
+  "priority": "P2.3",
+  "trackingTitle": "Company Employees Scraper for LinkedIn | No Cookies",
+  "trackingSummary": "Finds public professional profiles associated with a company. Used for organizational and workforce research.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "cIdqlEvw6afc1do1p",
+  "publisher": "apimaestro",
+  "slug": "linkedin-company-employees-scraper-no-cookies",
+  "title": "Company Employees Scraper for LinkedIn | No Cookies",
+  "description": "Extract LinkedIn company employees without sharing your cookies or  account. Get structured data including profile details, job titles, and current positions. No login required.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "yInQ4rvg4yQRLYEqJ",
+  "buildNumber": "0.1.57",
+  "buildFinishedAt": "2026-12-02T23:27:02.247Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 10800,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-company-employees-scraper-no-cookies",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-company-employees-scraper-no-cookies/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/yInQ4rvg4yQRLYEqJ/openapi.json"
+  },
+  "feedback": {
+    "rating": 2.920506649617973,
+    "ratingsTotal": 18,
+    "issuesTotal": 34,
+    "issuesOpen": 1
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README output descriptions"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

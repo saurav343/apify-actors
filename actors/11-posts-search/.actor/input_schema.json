@@ -1,0 +1,122 @@
+{
+  "title": "Scoped Post Search",
+  "description": "Search authorized posts by keywords and supplied author or company filters. Sort by date or local relevance.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "keyword": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Keyword",
+      "description": "Keyword or phrase to match against the supplied records."
+    },
+    "sort_type": {
+      "type": "string",
+      "enum": [
+        "relevance",
+        "date_posted"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Date Posted"
+      ],
+      "editor": "select",
+      "title": "Sort type",
+      "description": "Sort type to apply to the supplied posts.",
+      "default": "relevance"
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "title": "Page number",
+      "description": "Page number to apply to the supplied posts.",
+      "default": 1
+    },
+    "date_filter": {
+      "type": "string",
+      "enum": [
+        "",
+        "past-1h",
+        "past-24h",
+        "past-week",
+        "past-month"
+      ],
+      "enumTitles": [
+        "No filter",
+        "Past 1 hour",
+        "Past 24 hours",
+        "Past Week",
+        "Past Month"
+      ],
+      "editor": "select",
+      "title": "Date filter",
+      "description": "Date filter to apply to the supplied posts."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "editor": "number",
+      "title": "Limit",
+      "description": "Limit to apply to the supplied posts.",
+      "default": 50
+    },
+    "company_urns": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Company urns",
+      "description": "Company urns to apply to the supplied posts."
+    },
+    "author_company_urns": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Author company urns",
+      "description": "Author company urns to apply to the supplied posts."
+    },
+    "author_industry_urns": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Author industry urns",
+      "description": "Author industry urns to apply to the supplied posts."
+    },
+    "author_job_title": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Author job title",
+      "description": "Author job title to apply to the supplied posts."
+    },
+    "member_urns": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Member urns",
+      "description": "Member urns to apply to the supplied posts."
+    },
+    "total_posts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "editor": "number",
+      "title": "Total posts",
+      "description": "Maximum total posts requested across local pages for each requested subject."
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the posts collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "posts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": []
+}

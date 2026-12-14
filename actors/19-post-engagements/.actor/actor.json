@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-post-engagements",
+  "title": "Scoped Post Comments and Replies",
+  "description": "Reconstruct comment threads and page comment and reply rows linked by parent_comment_id.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

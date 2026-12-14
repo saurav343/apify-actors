@@ -1,0 +1,69 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 20,
+  "priority": "P4.5",
+  "trackingTitle": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+  "trackingSummary": "Retrieves reposts of a specific LinkedIn post, with shared content and engagement metrics. Used for content distribution analysis.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "WTiV7eppiChuBc8Xq",
+  "publisher": "apimaestro",
+  "slug": "linkedin-post-reshares",
+  "title": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+  "description": "LinkedIn Post Reposts Scraper:\nExtract reposts for a given LinkedIn post including author data, stats, media attachments and more.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "Dh6b1OQOtjqSBT8Mk",
+  "buildNumber": "0.1.26",
+  "buildFinishedAt": "2026-12-02T23:33:55.937Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null,
+    "restartOnError": true
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-post-reshares",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-post-reshares.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-post-reshares/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-post-reshares/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-post-reshares/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-post-reshares/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-post-reshares/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-post-reshares/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-post-reshares/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-post-reshares/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-post-reshares",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-post-reshares/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/Dh6b1OQOtjqSBT8Mk/openapi.json"
+  },
+  "feedback": {
+    "rating": 5,
+    "ratingsTotal": 1,
+    "issuesTotal": 4,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README output descriptions"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

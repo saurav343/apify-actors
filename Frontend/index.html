@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Actor Studio</title>
+    <link rel="stylesheet" href="/studio/app.css">
+    <script type="module" src="/studio/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" data-icon="layers"></span>
+        <div><p>Actor Studio<span>.</span></p><small>Local extraction workspace</small></div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="button menu" id="menu" aria-expanded="false" aria-controls="sidebar">Actors</button>
+        <span class="connection" id="connection" role="status"><i></i> Connecting</span>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="Actor library">
+        <div class="sidebar-nav">
+          <p class="eyebrow">Workspace</p>
+          <button type="button" class="nav-button active" id="library" aria-current="page"><span data-icon="grid"></span>Actor Library</button>
+          <button type="button" class="nav-button" id="history"><span data-icon="history"></span>Run History</button>
+        </div>
+        <div class="sidebar-library">
+          <div class="sidebar-title"><label class="eyebrow" for="actor-search">Actors</label><span id="actor-count" class="count"></span></div>
+          <div class="searchbox"><span data-icon="search"></span><input id="actor-search" type="search" placeholder="Search actors…" autocomplete="off"></div>
+          <nav id="actor-list" aria-label="Actors" class="actor-list"></nav>
+        </div>
+        <div class="storage-note"><span data-icon="shield"></span><div><strong>Local workspace</strong><small>Runs and exports stay on this device.</small></div></div>
+      </aside>
+      <main id="main" class="main" tabindex="-1">
+        <div class="workspace" id="workspace">
+          <p class="breadcrumb"><span>Actor Library</span><span aria-hidden="true" data-icon="chevron"></span><span id="breadcrumb">Loading</span></p>
+          <div class="workspace-heading">
+            <span class="workspace-icon" id="workspace-icon" data-icon="users"></span>
+            <div><h1 id="actor-title">Loading Actors</h1><p class="muted" id="actor-description">Connecting to the local backend.</p></div>
+          </div>
+          <ol class="workflow" aria-label="Actor workflow">
+            <li class="current" id="step-configure" aria-current="step"><span>1</span>Configure</li>
+            <li id="step-run"><span>2</span>Run</li>
+            <li id="step-export"><span>3</span>Export</li>
+          </ol>
+          <section class="card input-card" aria-labelledby="input-heading">
+            <header class="card-header">
+              <h2 id="input-heading">Input configuration</h2>
+              <div class="segmented" aria-label="Input mode">
+                <button type="button" id="form-mode" aria-pressed="true">Form</button><button type="button" id="json-mode" aria-pressed="false">JSON</button>
+              </div>
+            </header>
+            <div class="card-body" id="input-body"></div>
+            <footer class="card-footer">
+              <div class="input-status" id="input-status" role="status"></div>
+              <div class="actions"><button type="button" id="reset" class="button">Reset</button><button type="button" id="run" class="button primary" disabled><span data-icon="play"></span>Run Actor</button></div>
+            </footer>
+          </section>
+          <section class="card results-card" aria-labelledby="results-heading">
+            <header class="card-header">
+              <h2 id="results-heading">Output results</h2>
+              <div class="segmented" aria-label="Result view">
+                <button type="button" id="table-mode" aria-pressed="true">Table</button><button type="button" id="result-json-mode" aria-pressed="false">JSON</button>
+              </div>
+            </header>
+            <div id="results-body" class="card-body"></div>
+            <footer id="results-actions" class="card-footer export-footer"></footer>
+          </section>
+        </div>
+        <section id="history-view" class="workspace" aria-labelledby="history-title" hidden></section>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" class="notice" role="status" hidden></div>
+  </body>
+</html>

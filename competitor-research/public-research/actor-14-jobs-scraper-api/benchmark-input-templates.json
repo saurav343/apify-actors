@@ -1,0 +1,60 @@
+{
+  "buildNumber": "0.1.84",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "14-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "keywords": "{{job_query}}",
+        "company_id": "{{company_a_id}}",
+        "location": "{{job_location}}",
+        "sort": "recent",
+        "page_number": 1,
+        "limit": 2
+      },
+      "goal": "Small positive smoke test against the authorized reference. Constrain by a controlled employer ID and verify filter and page behavior against its live ATS listings.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "keywords": "{{job_query}}",
+        "company_id": "{{company_a_id}}",
+        "location": "{{job_location}}",
+        "sort": "recent",
+        "page_number": 1,
+        "limit": 1
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "14-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "keywords": "{{job_query}}",
+        "company_id": "{{company_a_id}}",
+        "location": "{{job_location}}",
+        "sort": "recent",
+        "page_number": 2,
+        "limit": 1
+      },
+      "goal": "Verify duplicate handling and exhaustion on page 2. Compare to employer ATS records, using the same query.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "14-A",
+      "paginationObservation": "Record both requested limits. Changes in page size can change offsets or overlap and cannot establish a pagination defect on their own.",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "company_id": "{{company_a_id}}",
+    "limit": 0
+  }
+}

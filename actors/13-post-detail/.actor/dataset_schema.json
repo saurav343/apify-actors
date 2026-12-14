@@ -1,0 +1,120 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Post Details result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "post": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "created_at": {
+            "properties": {
+              "date": {
+                "description": "Optional field from the supplied record."
+              },
+              "relative": {
+                "description": "Optional field from the supplied record."
+              },
+              "timestamp": {
+                "description": "Optional field from the supplied record."
+              }
+            }
+          },
+          "type": {
+            "description": "Optional field from the supplied record."
+          },
+          "url": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "author": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "headline": {
+            "description": "Optional field from the supplied record."
+          },
+          "profile_picture": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "media": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "description": "Optional field from the supplied record.",
+          "properties": {
+            "duration": {
+              "description": "Optional field from the supplied record."
+            },
+            "thumbnail": {
+              "description": "Optional field from the supplied record."
+            },
+            "type": {
+              "description": "Optional field from the supplied record."
+            }
+          }
+        }
+      },
+      "stats": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "comments": {
+            "description": "Optional field from the supplied record."
+          },
+          "reactions": {
+            "description": "Optional field from the supplied record.",
+            "properties": {
+              "appreciation": {
+                "description": "Optional field from the supplied record."
+              },
+              "empathy": {
+                "description": "Optional field from the supplied record."
+              },
+              "entertainment": {
+                "description": "Optional field from the supplied record."
+              },
+              "interest": {
+                "description": "Optional field from the supplied record."
+              },
+              "like": {
+                "description": "Optional field from the supplied record."
+              },
+              "praise": {
+                "description": "Optional field from the supplied record."
+              }
+            }
+          },
+          "shares": {
+            "description": "Optional field from the supplied record."
+          },
+          "total_reactions": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "article": {
+        "description": "Optional field from the supplied record."
+      },
+      "document": {
+        "description": "Optional field from the supplied record."
+      },
+      "reshared_post": {
+        "description": "Optional field from the supplied record."
+      }
+    }
+  },
+  "views": {}
+}

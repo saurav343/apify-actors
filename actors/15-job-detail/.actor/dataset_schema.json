@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Job Details result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "job_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "job_info": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "job_input": {
+        "type": "string",
+        "description": "Original job selector used for the matched record."
+      },
+      "company_info": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "apply_details": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "salary_info": {
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

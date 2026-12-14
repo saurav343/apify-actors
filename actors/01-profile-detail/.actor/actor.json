@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-profile-detail",
+  "title": "Scoped Profile Details",
+  "description": "Read one authorized profile and emit the supplied basic_info and profile sections. Supplied HTML can provide a subset of these fields.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

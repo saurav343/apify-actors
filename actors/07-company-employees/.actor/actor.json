@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-company-employees",
+  "title": "Scoped Company Employee Lookup",
+  "description": "Search an authorized roster by company and job title and limit the matching employee results.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

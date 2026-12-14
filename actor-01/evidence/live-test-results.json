@@ -1,0 +1,103 @@
+{
+  "recordedAtUtc": "2026-12-10T11:20:00Z",
+  "competitorRuns": [
+    {
+      "runId": "Y6hzd89MsikEKb7Ii",
+      "actorId": "VhxlqQXRwhW8H5hNV",
+      "actorSlug": "apimaestro/linkedin-profile-detail",
+      "buildNumber": "0.1.59",
+      "status": "SUCCEEDED",
+      "origin": "WEB",
+      "startedAt": "2026-12-10T10:15:43.938Z",
+      "finishedAt": "2026-12-10T10:15:47.556Z",
+      "durationMillis": 3475,
+      "memoryMbytes": 128,
+      "memAvgBytes": 41865583,
+      "memMaxBytes": 46227456,
+      "computeUnits": 0.00012065972222222222,
+      "netRxBytes": 19753,
+      "netTxBytes": 10104,
+      "usageTotalUsd": 0.005,
+      "datasetId": "BnBxZMeWrGVWPYKVC",
+      "inputSummary": { "username": "<REDACTED_PROFILE_URL>", "includeEmail": true },
+      "outputSummary": {
+        "itemsCount": 1,
+        "sectionsPresent": ["basic_info", "experience", "education", "projects", "certifications", "languages"],
+        "emailReturned": null
+      }
+    }
+  ],
+  "ourActorRuns": [
+    {
+      "runId": "rdBZDfU5B1PHuGX9c",
+      "actorId": "T6jTrwGtGhl3b4AxC",
+      "buildNumber": "0.1.1",
+      "testKind": "SYNTHETIC_FIXTURE",
+      "status": "SUCCEEDED",
+      "origin": "CLI",
+      "durationMillis": 3599,
+      "memoryMbytes": 256,
+      "memMaxBytes": 49057792,
+      "computeUnits": 0.00024993055555555554,
+      "usageTotalUsd": 0.00011164661269552178,
+      "datasetId": "lc9wnXjB9oBkmVBFg"
+    },
+    {
+      "runId": "0c5iBXP2jCEu06PyB",
+      "actorId": "T6jTrwGtGhl3b4AxC",
+      "buildNumber": "0.1.1",
+      "testKind": "SYNTHETIC_FIXTURE",
+      "status": "SUCCEEDED",
+      "origin": "DEVELOPMENT",
+      "durationMillis": 3191,
+      "usageTotalUsd": 0.00010323305754363538,
+      "datasetId": "hdk3YmeqoyfKapT7y"
+    },
+    {
+      "runId": "eMZGHqy8VCf7IbBsp",
+      "actorId": "T6jTrwGtGhl3b4AxC",
+      "buildNumber": "0.1.1",
+      "testKind": "NEGATIVE_LIVE_NO_SOURCE",
+      "status": "FAILED",
+      "errorCode": "SOURCE_UNAVAILABLE",
+      "durationMillis": 2125,
+      "usageTotalUsd": 0.00008304216510885292
+    },
+    {
+      "runId": "ibhh3vYeR9airglL7",
+      "actorId": "T6jTrwGtGhl3b4AxC",
+      "buildNumber": "0.1.1",
+      "testKind": "NEGATIVE_LIVE_NO_SOURCE",
+      "status": "FAILED",
+      "errorCode": "SOURCE_UNAVAILABLE",
+      "durationMillis": 2914,
+      "usageTotalUsd": 0.00009366569719380804
+    },
+    {
+      "runId": "84AyKsuUNTm3WOIBk",
+      "actorId": "T6jTrwGtGhl3b4AxC",
+      "buildNumber": "0.1.1",
+      "testKind": "NEGATIVE_LIVE_NO_SOURCE",
+      "status": "FAILED",
+      "durationMillis": 2606,
+      "usageTotalUsd": 0.00009021342018246651
+    },
+    {
+      "runId": "jMVPbgfcdQ2k5Kmk2",
+      "actorId": "T6jTrwGtGhl3b4AxC",
+      "buildNumber": "0.1.1",
+      "testKind": "NEGATIVE_FIXTURE_MISMATCH",
+      "status": "FAILED",
+      "errorCode": "SOURCE_NOT_FOUND",
+      "durationMillis": 2873,
+      "usageTotalUsd": 0.00009285995537373755
+    }
+  ],
+  "localAutomatedSuite": {
+    "pytest": "43 passed in 1.42s (synthetic/mocked; coverage 89%)",
+    "ruff": "passed",
+    "mypy": "passed (25 source files)",
+    "apifyValidateSchema": "passed",
+    "dockerImage": "actor01-profile:0.1 (436MB, synthetic execution verified)"
+  }
+}

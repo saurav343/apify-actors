@@ -1,0 +1,154 @@
+{
+  "title": "LinkedIn Jobs Search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "string",
+      "description": "Search keywords for jobs. Leave empty to return all jobs (useful with company_id to get a company's full job count).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "company_id": {
+      "title": "Company ID (optional)",
+      "type": "string",
+      "description": "LinkedIn company ID (e.g., '1035' for Microsoft, '10608457' for Apify). Filters jobs to this company. Use with empty keywords to get the full count of open positions at a company.",
+      "editor": "textfield"
+    },
+    "location": {
+      "title": "Country name or City name or GeoID",
+      "type": "string",
+      "description": "Location (e.g., 'United States', 'London'). Leave empty for Worldwide.",
+      "editor": "textfield",
+      "default": "Worldwide"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination (starts from 1)",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "remote": {
+      "title": "Workplace Type",
+      "type": "string",
+      "description": "Filter by workplace type",
+      "editor": "select",
+      "enum": [
+        "",
+        "onsite",
+        "remote",
+        "hybrid"
+      ],
+      "enumTitles": [
+        "",
+        "On-site",
+        "Remote",
+        "Hybrid"
+      ]
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort order for job listings",
+      "editor": "select",
+      "enum": [
+        "",
+        "relevant",
+        "recent"
+      ],
+      "enumTitles": [
+        "",
+        "Most Relevant",
+        "Most Recent"
+      ]
+    },
+    "date_posted": {
+      "title": "Posted time range",
+      "type": "string",
+      "description": "Show results on Past month/week/day",
+      "editor": "select",
+      "enum": [
+        "",
+        "month",
+        "week",
+        "day"
+      ],
+      "enumTitles": [
+        "",
+        "Past month",
+        "Past week",
+        "Today"
+      ]
+    },
+    "experienceLevel": {
+      "title": "Experience Level",
+      "type": "string",
+      "description": "Filter by experience level",
+      "editor": "select",
+      "enum": [
+        "",
+        "internship",
+        "entry",
+        "associate",
+        "mid_senior",
+        "director",
+        "executive"
+      ],
+      "enumTitles": [
+        "",
+        "Internship",
+        "Entry Level",
+        "Associate",
+        "Mid-Senior Level",
+        "Director",
+        "Executive"
+      ]
+    },
+    "easy_apply": {
+      "title": "Easy Apply Only",
+      "type": "string",
+      "description": "Show only LinkedIn Easy Apply jobs",
+      "editor": "select",
+      "enum": [
+        "",
+        "true",
+        "false"
+      ],
+      "enumTitles": [
+        "",
+        "true",
+        "false"
+      ]
+    },
+    "under_10_applicants": {
+      "title": "Under 10 Applicants",
+      "type": "string",
+      "description": "Show only jobs with less than 10 applicants",
+      "editor": "select",
+      "enum": [
+        "",
+        "true",
+        "false"
+      ],
+      "enumTitles": [
+        "",
+        "true",
+        "false"
+      ]
+    },
+    "limit": {
+      "title": "Result limit",
+      "type": "integer",
+      "description": "Optional: Limit the number of results (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Advanced options"
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,58 @@
+{
+  "buildNumber": "0.0.38",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "03-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "firstname": "{{profile_a_first}}",
+        "lastname": "{{profile_a_last}}",
+        "location": "{{profile_a_location}}",
+        "current_job_title": "{{profile_a_title}}",
+        "max_profiles": 2,
+        "include_email": false
+      },
+      "goal": "Small positive smoke test against the authorized reference. Check a uniquely named consented target and explicit title/location constraints. Compare returned identity to the approved record.",
+      "scopeNote": "Disambiguate the consenting member before running. The query may still surface an unrelated person. Stop the sequence if it does.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "firstname": "{{profile_a_first}}",
+        "lastname": "{{profile_a_last}}",
+        "location": "{{profile_a_location}}",
+        "current_job_title": "{{profile_a_title}}",
+        "max_profiles": 1,
+        "include_email": false
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "03-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "firstname": "{{profile_a_first}}",
+        "lastname": "{{profile_a_last}}",
+        "location": "{{profile_a_location}}",
+        "current_job_title": "{{profile_a_title}}",
+        "max_profiles": 1,
+        "include_email": false
+      },
+      "goal": "Test exact authorized name, title and location with a one-result cap. Compare identity and filter behavior with A.",
+      "scopeNote": "Disambiguate the consenting member before running. The query may still surface an unrelated person. Stop the sequence if it does.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "03-A",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "max_profiles": 0
+  }
+}

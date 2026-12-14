@@ -1,0 +1,114 @@
+[
+  {
+    "_redaction_note": "Derived from d:\\dataset_linkedin-profile-detail_2026-12-10_10-15-47-403.json (Run Y6hzd89MsikEKb7Ii, Dataset BnBxZMeWrGVWPYKVC). All personal values are redacted while preserving exact JSON keys, nesting, array counts, empty strings, and null values.",
+    "basic_info": {
+      "fullname": "<REDACTED_STRING>",
+      "first_name": "<REDACTED_STRING>",
+      "last_name": "<REDACTED_STRING>",
+      "headline": "<REDACTED_STRING>",
+      "public_identifier": "<REDACTED_SLUG>",
+      "profile_url": "<REDACTED_PROFILE_URL>",
+      "profile_picture_url": "<REDACTED_IMAGE_URL>",
+      "about": "",
+      "location": {
+        "country": "<REDACTED_STRING>",
+        "city": "<REDACTED_STRING>",
+        "full": "<REDACTED_STRING>",
+        "postal_code": "",
+        "country_code": "<REDACTED_ISO2>"
+      },
+      "creator_hashtags": [],
+      "is_creator": "<OBSERVED_BOOL>",
+      "is_influencer": "<OBSERVED_BOOL>",
+      "is_premium": "<OBSERVED_BOOL>",
+      "open_to_work": "<OBSERVED_BOOL>",
+      "created_timestamp": "<OBSERVED_INT_UNIX_MS>",
+      "show_follower_count": "<OBSERVED_BOOL>",
+      "background_picture_url": "<REDACTED_IMAGE_URL>",
+      "memorialized": "<OBSERVED_BOOL>",
+      "is_top_voice": "<OBSERVED_BOOL>",
+      "primary_locale": "<OBSERVED_LOCALE_STR>",
+      "urn": "<REDACTED_URN>",
+      "follower_count": "<OBSERVED_INT>",
+      "connection_count": "<OBSERVED_INT>",
+      "top_education_school": {
+        "name": "<REDACTED_SCHOOL_NAME>",
+        "urn": "<REDACTED_SCHOOL_ID>",
+        "url": "<REDACTED_SCHOOL_URL>",
+        "logo_url": "<REDACTED_IMAGE_URL>"
+      },
+      "current_company": "",
+      "current_company_urn": "",
+      "top_skills": [],
+      "email": null
+    },
+    "experience": [
+      {
+        "title": "<REDACTED_STRING>",
+        "company": "<REDACTED_STRING>",
+        "description": "<REDACTED_STRING>",
+        "duration": "<OBSERVED_DURATION_STR>",
+        "start_date": {
+          "year": "<OBSERVED_INT_YEAR>",
+          "month": "<OBSERVED_MONTH_ABBR>"
+        },
+        "end_date": {
+          "year": "<OBSERVED_INT_YEAR>",
+          "month": "<OBSERVED_MONTH_ABBR>"
+        },
+        "is_current": "<OBSERVED_BOOL>",
+        "company_linkedin_url": "<REDACTED_URL>",
+        "skills": [
+          "<REDACTED_SKILL>"
+        ],
+        "skills_url": "<REDACTED_URL>"
+      }
+    ],
+    "education": [
+      {
+        "school": "<REDACTED_SCHOOL_NAME>",
+        "degree": "<REDACTED_STRING>",
+        "degree_name": "<REDACTED_STRING>",
+        "duration": "<OBSERVED_DURATION_STR>",
+        "school_linkedin_url": "<REDACTED_URL>",
+        "school_logo_url": "<REDACTED_IMAGE_URL>",
+        "start_date": {
+          "year": "<OBSERVED_INT_YEAR>"
+        },
+        "end_date": {
+          "year": "<OBSERVED_INT_YEAR>"
+        },
+        "school_id": "<REDACTED_SCHOOL_ID>"
+      }
+    ],
+    "projects": [
+      {
+        "name": "<REDACTED_STRING>",
+        "description": "<REDACTED_STRING>",
+        "is_current": "<OBSERVED_BOOL>"
+      },
+      {
+        "name": "<REDACTED_STRING>",
+        "description": "<REDACTED_STRING>",
+        "is_current": "<OBSERVED_BOOL>"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "<REDACTED_STRING>",
+        "issuer": "<REDACTED_STRING>",
+        "issued_date": "<OBSERVED_ISSUED_STR>"
+      }
+    ],
+    "languages": [
+      {
+        "language": "<REDACTED_LANGUAGE>",
+        "proficiency": "<OBSERVED_PROFICIENCY_STR>"
+      },
+      {
+        "language": "<REDACTED_LANGUAGE>",
+        "proficiency": "<OBSERVED_PROFICIENCY_STR>"
+      }
+    ]
+  }
+]

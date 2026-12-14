@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README describes structured profile data and batch tracking. Field and failure granularity remain unknown.",
+  "documentationEvidence": "README output descriptions",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-batch-scraper-no-cookies-required/builds/default",
+    "https://api.apify.com/v2/actor-builds/4bRBnxPvwTGPK1JTv/openapi.json",
+    "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required"
+  ]
+}

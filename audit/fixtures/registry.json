@@ -1,0 +1,157 @@
+{
+  "registryVersion": "1.2.0",
+  "createdAtUtc": "2026-12-11T08:55:00Z",
+  "policy": "ENGINEERING_STANDARDS.md — Strict separation of synthetic, authorized_real, and live_verified datasets. Never claim synthetic or supplied-JSON processing as live acquisition.",
+  "tracks": {
+    "synthetic": {
+      "description": "Reproducible synthetic fixtures for unit, integration, batch, export, UI, and edge-case testing.",
+      "datasetPath": "audit/fixtures/controlled-dataset.json",
+      "counts": {
+        "profiles": 10,
+        "companies": 5,
+        "posts": 10,
+        "jobs": 5,
+        "commentsAndReplies": 8,
+        "reactions": 6,
+        "reshares": 4,
+        "employees": 8,
+        "searchQueries": 10,
+        "invalidInputCases": 20,
+        "incompleteAndDuplicateCases": 4,
+        "emptyDatasets": 8
+      }
+    },
+    "authorized_real": {
+      "liveCollectionEnabled": false,
+      "description": "Real selectors supplied for controlled testing. External acquisition requires the applicable source grants and consent for the records returned.",
+      "profileIdentifiers": [
+        {
+          "index": 1,
+          "url": "https://www.linkedin.com/in/saurav-kumar-017603455/",
+          "slug": "saurav-kumar-017603455",
+          "authorizationStatus": "AUTHORIZED_CONTROLLED_BENCHMARK",
+          "ownerTestingConsentConfirmed": true,
+          "eligibleActors": ["01-profile-detail", "03-profile-search", "05-profile-batch", "06-profile-full-sections", "09-profile-posts", "10-mass-profile-posts", "16-profile-reactions", "18-profile-comments"],
+          "permittedTests": [
+            "URL and username normalization",
+            "Fail-closed LIVE_SOURCE_BLOCKED check without sourceData",
+            "Batch deduplication and input attribution without fabricating profile content"
+          ],
+          "prohibitedTests": [
+            "Unauthorized live scraping bypassing LinkedIn User Agreement Section 8.2 or access controls"
+          ]
+        },
+        {
+          "index": 2,
+          "url": "https://www.linkedin.com/in/odai-ayyad",
+          "slug": "odai-ayyad",
+          "authorizationStatus": "AUTHORIZED_CONTROLLED_TESTING",
+          "ownerTestingConsentConfirmed": true,
+          "eligibleActors": ["01-profile-detail", "03-profile-search", "05-profile-batch", "06-profile-full-sections", "09-profile-posts", "10-mass-profile-posts", "16-profile-reactions", "18-profile-comments"],
+          "permittedTests": [
+            "URL and username normalization",
+            "Fail-closed LIVE_SOURCE_BLOCKED check",
+            "Controlled testing through a permitted source with the applicable scopes"
+          ],
+          "prohibitedTests": [
+            "Collection outside the confirmed test scope or without the required source access"
+          ]
+        },
+        {
+          "index": 3,
+          "url": "https://www.linkedin.com/in/aiengineeautomation",
+          "slug": "aiengineeautomation",
+          "authorizationStatus": "AUTHORIZED_CONTROLLED_TESTING",
+          "ownerTestingConsentConfirmed": true,
+          "eligibleActors": ["01-profile-detail", "03-profile-search", "05-profile-batch", "06-profile-full-sections", "09-profile-posts", "10-mass-profile-posts", "16-profile-reactions", "18-profile-comments"],
+          "permittedTests": [
+            "URL and username normalization",
+            "Fail-closed LIVE_SOURCE_BLOCKED check",
+            "Controlled testing through a permitted source with the applicable scopes"
+          ],
+          "prohibitedTests": [
+            "Collection outside the confirmed test scope or without the required source access"
+          ]
+        },
+        {
+          "index": 4,
+          "url": "https://www.linkedin.com/in/pushpendratips",
+          "slug": "pushpendratips",
+          "authorizationStatus": "AUTHORIZED_CONTROLLED_TESTING",
+          "ownerTestingConsentConfirmed": true,
+          "eligibleActors": ["01-profile-detail", "03-profile-search", "05-profile-batch", "06-profile-full-sections", "09-profile-posts", "10-mass-profile-posts", "16-profile-reactions", "18-profile-comments"],
+          "permittedTests": [
+            "URL and username normalization",
+            "Fail-closed LIVE_SOURCE_BLOCKED check",
+            "Controlled testing through a permitted source with the applicable scopes"
+          ],
+          "prohibitedTests": [
+            "Collection outside the confirmed test scope or without the required source access"
+          ]
+        }
+      ],
+      "companyIdentifiers": [
+        {
+          "url": "https://www.linkedin.com/company/pashupatastra/",
+          "slug": "pashupatastra",
+          "searchKeyword": "Pashupatastra",
+          "organizationId": null,
+          "pageAdministrator": "UNVERIFIED",
+          "employeeDataAuthorization": "PENDING",
+          "eligibleActors": ["02-company-detail", "04-company-search", "07-company-employees", "08-company-posts-batch", "12-company-posts"]
+        }
+      ],
+      "postIdentifiers": [
+        {
+          "url": "https://lnkd.in/p/dRcQR7DF",
+          "resolvedUrl": "https://www.linkedin.com/posts/ankita-53a213213_hiring-rollingmill-rmquality-share-7536694111009943553-jL-b/",
+          "postId": "7536694111009943553",
+          "urnCandidate": "urn:li:share:7536694111009943553",
+          "apiIdentity": "UNVERIFIED",
+          "participantDataAuthorization": "PENDING",
+          "resolutionEvidence": "test-results/actor-input-acceptance/post-resolution.json",
+          "eligibleActors": ["11-posts-search", "13-post-detail", "17-post-reactions", "19-post-engagements", "20-post-reshares"]
+        }
+      ],
+      "jobIdentifiers": [
+        {
+          "url": "https://www.linkedin.com/jobs/view/4474153170/",
+          "jobId": "4474153170",
+          "employerDataAuthorization": "PENDING",
+          "eligibleActors": ["14-jobs-search", "15-job-detail"]
+        }
+      ],
+      "searchKeywords": ["AI Automation", "Software Engineer", "AI Engineer"],
+      "communityManagement": {
+        "productApproval": "OWNER_CONFIRMED",
+        "appAndGrantedScopes": "UNVERIFIED",
+        "eligibleUseAndRetention": "UNVERIFIED",
+        "pageAccess": "UNVERIFIED"
+      },
+      "benchmarkArtifacts": [
+        {
+          "name": "Actor 01 Competitor Benchmark Output (Redacted)",
+          "path": "actor-01/evidence/competitor/output.json",
+          "runId": "Y6hzd89MsikEKb7Ii",
+          "datasetId": "BnBxZMeWrGVWPYKVC",
+          "scopeNote": "Used strictly for schema/field parity comparison and redacted contract processing; not a substitute for our own live acquisition."
+        },
+        {
+          "name": "Authorized Synthetic HTML Fixture (Actor 01)",
+          "path": "actor01-profile/fixtures/profile.html",
+          "scopeNote": "Offline synthetic HTML document containing Schema.org ProfilePage/Person JSON-LD and meta tags."
+        },
+        {
+          "name": "CAP-01 PoC Live Probe Evidence",
+          "path": "research/data-acquisition/poc/poc-results.json",
+          "scopeNote": "Bounded unauthenticated HTTP probe showing guest-HTML limitations, Common Crawl 404 absence, Wayback staleness/999, and policy blocker."
+        }
+      ]
+    },
+    "live_verified": {
+      "status": "BLOCKED",
+      "records": [],
+      "reason": "Independent live LinkedIn extraction remains BLOCKED under ENGINEERING_STANDARDS.md Section 5 (no Bright Data, no paid third-party APIs, no customer cookies/passwords, no auth/ToS bypass). See research/data-acquisition/blocker-report.md."
+    }
+  }
+}

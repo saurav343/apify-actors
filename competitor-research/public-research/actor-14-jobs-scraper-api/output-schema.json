@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README JSON illustrates status, search parameters and a results array. Its location_id examples differ from the schema’s location field.",
+  "documentationEvidence": "README JSON illustration",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-jobs-scraper-api/builds/default",
+    "https://api.apify.com/v2/actor-builds/0FAffIPAXt9nqvxO0/openapi.json",
+    "https://apify.com/apimaestro/linkedin-jobs-scraper-api"
+  ]
+}

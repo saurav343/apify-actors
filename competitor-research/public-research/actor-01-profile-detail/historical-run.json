@@ -1,0 +1,37 @@
+{
+  "id": "Y6hzd89MsikEKb7Ii",
+  "actId": "VhxlqQXRwhW8H5hNV",
+  "buildId": "AFDbWF76qGqLbfHaf",
+  "buildNumber": "0.1.59",
+  "startedAt": "2026-12-10T10:15:43.938Z",
+  "finishedAt": "2026-12-10T10:15:47.556Z",
+  "status": "SUCCEEDED",
+  "datasetId": "BnBxZMeWrGVWPYKVC",
+  "allocatedMemoryMbytes": 128,
+  "durationMillis": 3475.0,
+  "statsDurationMillis": 3475,
+  "peakMemoryBytes": 46227456,
+  "avgCpuPercent": 20.801628776076974,
+  "computeUnits": 0.00012065972222222222,
+  "platformUsageBillingModel": "DEVELOPER",
+  "chargedEventCounts": {
+    "apify-default-dataset-item": 1
+  },
+  "usageTotalUsd": 0.005,
+  "source": "https://api.apify.com/v2/actor-runs/Y6hzd89MsikEKb7Ii",
+  "inputEvidence": "../../../actor-01/evidence/competitor/input.json",
+  "outputEvidence": "../../../actor-01/evidence/competitor/output.json",
+  "logEvidence": "../../../actor-01/evidence/competitor/run-log.txt",
+  "historicalCaseNote": "Email enabled in the historical input. Independent field accuracy and consent provenance were not established in this research pass.",
+  "includeEmail": true,
+  "outputRowsInLocalEvidence": 1,
+  "observedResultSections": [
+    "basic_info",
+    "experience",
+    "education",
+    "projects",
+    "certifications",
+    "languages"
+  ],
+  "basicInfoKeyCount": 28
+}

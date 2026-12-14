@@ -1,0 +1,84 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Company Details result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "basic_info": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "description": {
+            "description": "Optional field from the supplied record."
+          },
+          "industries": {
+            "description": "Optional field from the supplied record.",
+            "items": {
+              "description": "Optional field from the supplied record."
+            }
+          },
+          "specialties": {
+            "description": "Optional field from the supplied record.",
+            "items": {
+              "description": "Optional field from the supplied record."
+            }
+          },
+          "website": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "locations": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "headquarters": {
+            "description": "Optional field from the supplied record.",
+            "properties": {
+              "city": {
+                "description": "Optional field from the supplied record."
+              },
+              "country": {
+                "description": "Optional field from the supplied record."
+              },
+              "state": {
+                "description": "Optional field from the supplied record."
+              }
+            }
+          }
+        }
+      },
+      "funding": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "stats": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "employee_count": {
+            "description": "Optional field from the supplied record."
+          },
+          "follower_count": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "requested_identifier": {
+        "type": "string"
+      },
+      "error": {
+        "type": "object"
+      }
+    }
+  },
+  "views": {}
+}

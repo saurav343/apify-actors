@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 16,
+  "priority": "P4.1",
+  "trackingTitle": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+  "trackingSummary": "Retrieves public reactions made by a profile, with associated posts. Used for public engagement analysis.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "FNhKFjeL8hWQtMeZI",
+  "publisher": "apimaestro",
+  "slug": "linkedin-profile-reactions",
+  "title": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+  "description": "Linkedin User Reactions Scraper:\nExtract reactions for LinkedIn profiles and users including post content, reactions, stats, article, media attachments and more.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "j4j7yrJSy28PgpOus",
+  "buildNumber": "0.1.36",
+  "buildFinishedAt": "2026-12-02T23:42:12.822Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-profile-reactions",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-profile-reactions.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-profile-reactions/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-profile-reactions/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-profile-reactions/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-profile-reactions/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-profile-reactions/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-profile-reactions/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-profile-reactions/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-profile-reactions/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-reactions",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-reactions/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/j4j7yrJSy28PgpOus/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.999999999999999,
+    "ratingsTotal": 6,
+    "issuesTotal": 12,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "Partial README illustration"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

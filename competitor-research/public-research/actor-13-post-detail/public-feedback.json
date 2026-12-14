@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5,
+    "ratingsTotal": 3,
+    "visibleWrittenCardsOnFirstPage": 1,
+    "summary": "The visible written review praises speed and ease.",
+    "url": "https://apify.com/apimaestro/linkedin-post-detail/reviews"
+  },
+  "issues": {
+    "total": 5,
+    "open": 0,
+    "closed": 5,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-post-detail/issues/result-does-not-incl-qNLLoIzwoxi9w8GWO",
+      "https://apify.com/apimaestro/linkedin-post-detail/issues/crawling-not-working-liGcf5Yqz9B793nFJ",
+      "https://apify.com/apimaestro/linkedin-post-detail/issues/linkedin-post-data-s-hkYqzJZiF3fXX7YOQ"
+    ],
+    "summary": "Reports flag share-URN compatibility, missing reshare context and missing media.",
+    "url": "https://apify.com/apimaestro/linkedin-post-detail/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

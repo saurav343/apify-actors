@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.70925057689115,
+    "ratingsTotal": 36,
+    "visibleWrittenCardsOnFirstPage": 10,
+    "summary": "Comments include useful monitoring workflows plus complaints about relevance and complex queries.",
+    "url": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/reviews"
+  },
+  "issues": {
+    "total": 40,
+    "open": 0,
+    "closed": 40,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues/too-many-unrelated-p-v4YCEfRLLQXeWAB20",
+      "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues/not-pulling-correct-b9z4fOlgZDZVHeKyq",
+      "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues/no-results-returned-aFN8QegTdSyxMqr6T"
+    ],
+    "summary": "Issues report unrelated results, incorrect rows for known inputs, and zero-result queries.",
+    "url": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

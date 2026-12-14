@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-mass-profile-posts",
+  "title": "Scoped Profile Post Batch",
+  "description": "Process multiple authorized profile selectors with a separate post limit per profile.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

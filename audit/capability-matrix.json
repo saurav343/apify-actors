@@ -1,0 +1,456 @@
+{
+  "scope": "TypeScript local Actors and Actor Studio",
+  "date": "2026-12-13",
+  "fixtureRegistry": "audit/fixtures/registry.json",
+  "referenceAudit": "audit/actor-reference-gap-matrix.json",
+  "normalizedContracts": "audit/normalized-actor-contracts.json",
+  "apiIndependentAcquisition": {
+    "status": "BLOCKED",
+    "liveActorsVerified": 0,
+    "required": "For general-purpose acquisition, a permitted source covering the required LinkedIn identifiers, searches, fields, and intended output use.",
+    "optionalCommunityManagement": true,
+    "directLinkedinFeasibility": {
+      "status": "BLOCKED",
+      "finding": "The direct managed-Page adapter is present and no approved operator authorization is configured. A public post embed does not establish structured acquisition or export permission.",
+      "firstPilotActor": "12-company-posts",
+      "evidence": "test-results/direct-linkedin-acquisition/feasibility.json"
+    },
+    "registeredInputBrowserRetest": {
+      "base": "http://127.0.0.1:8787",
+      "actorsTested": 20,
+      "browserRuns": 21,
+      "sourceSelectionBlocks": 21,
+      "liveRecords": 0,
+      "liveExports": 0,
+      "syntheticSourcePayloadsSubmitted": 0,
+      "testsPassed": 212,
+      "evidence": "test-results/live-ui-retest/acceptance-summary.json"
+    },
+    "mainRuntimeInvestigation": {
+      "base": "http://127.0.0.1:8787",
+      "actorsBrowserTested": 20,
+      "beforeRuns": 21,
+      "afterRuns": 21,
+      "sourceConfigurationStatus": "BLOCKED_PENDING_WIKIDATA_OPERATOR_CONTACT",
+      "mainIndependentLiveActors": 0,
+      "mainDirectLinkedInLiveActors": 0,
+      "fullReferenceLiveActors": 0,
+      "baselineTestsPreserved": 210,
+      "testsPassed": 212,
+      "evidence": "test-results/main-runtime-investigation/runtime-comparison.json",
+      "browser": "test-results/main-runtime-investigation/browser-network.json",
+      "rootCauses": "test-results/main-runtime-investigation/root-causes.json",
+      "fixes": "test-results/main-runtime-investigation/fixes.json"
+    },
+    "wikidataCompany": {
+      "status": "LIVE_TEST_PASSED",
+      "actors": ["02-company-detail", "04-company-search"],
+      "source": "Wikidata company enrichment",
+      "liveLinkedInAcquisition": "BLOCKED",
+      "automaticMappings": { "microsoft": "Q2283", "apple": "Q312" },
+      "pashupatastra": { "exactLookup": "NO_MATCH", "keywordSearchRows": 0 },
+      "scope": "Live P4264 URL and slug lookup, mixed-detail batch, label keyword search, dated Wikidata fields, and six permitted detail exports.",
+      "specification": "docs/wikidata-company.md",
+      "browserEvidence": "test-results/wikidata-company/studio-live.json",
+      "suiteEvidence": "test-results/wikidata-company/suite.json",
+      "registeredProfileEligibility": {
+        "status": "BLOCKED",
+        "source": "Wikidata P6634",
+        "httpStatus": 200,
+        "consentedFixturesChecked": 4,
+        "fixturesWithMatches": 0,
+        "evidence": "test-results/wikidata-profile-eligibility/exact-profile-coverage.json"
+      },
+      "numericCompanyLookup": {
+        "status": "LIVE_TEST_PASSED",
+        "actor": "02-company-detail",
+        "source": "Wikidata P4264 with P14756 qualifier",
+        "browserRunsPassed": 2,
+        "mappedCompanies": 2,
+        "browserExportFormats": 6,
+        "testsPassed": 217,
+        "evidence": "test-results/wikidata-numeric-company/verification-summary.json"
+      },
+      "companySearchNumericHandoff": {
+        "status": "LIVE_TEST_PASSED",
+        "actors": ["04-company-search", "02-company-detail"],
+        "source": "Wikidata P4264 with P14756 qualifier",
+        "browserRunsPassed": 3,
+        "sourceRecordsCrossChecked": 2,
+        "verifiedExports": 12,
+        "testsPassed": 218,
+        "evidence": "test-results/wikidata-company-search-handoff/verification-summary.json"
+      },
+      "exactCompanyNameLookup": {
+        "status": "LIVE_TEST_PASSED",
+        "actor": "02-company-detail",
+        "scope": "Exact English or language-neutral display label with a unique Wikidata candidate and a matching active P4264 claim. Verified single and mixed bulk input.",
+        "screenshotReplayActors": ["02-company-detail", "04-company-search"],
+        "verifiedExports": 12,
+        "testsPassed": 219,
+        "evidence": "test-results/wikidata-company-name/verification-summary.json"
+      },
+      "mainRuntime": {
+        "base": "http://127.0.0.1:8787",
+        "status": "LIVE_TEST_PASSED",
+        "browserCasesPassed": 9,
+        "rowsCrossChecked": 20,
+        "distinctWikidataItems": 17,
+        "verifiedExports": 12,
+        "baselineTestsPreserved": 212,
+        "testsPassed": 216,
+        "evidence": "test-results/wikidata-main/verification-summary.json"
+      }
+    },
+    "publisherFeed": {
+      "integrationStatus": "SYNTHETIC_TEST_PASSED",
+      "liveAcquisitionStatus": "BLOCKED",
+      "actors": ["01-profile-detail", "02-company-detail", "05-profile-batch", "06-profile-full-sections", "13-post-detail", "15-job-detail"],
+      "realPublisherRequests": 0,
+      "suitePassed": 208,
+      "baselineTestsPreserved": 204,
+      "browserCoverage": "Controlled Job Details single and batch runs, six export formats, and display-only restrictions.",
+      "specification": "docs/independent-publisher-feed.md",
+      "browserEvidence": "test-results/publisher-feed/studio-controlled.json",
+      "suiteEvidence": "test-results/publisher-feed/suite.json"
+    },
+    "ownerPortfolioProfile": {
+      "status": "PARTIAL",
+      "actors": ["01-profile-detail", "05-profile-batch", "06-profile-full-sections"],
+      "scope": "Two consented profiles cross-checked against public GitHub and a linked portfolio. Six live Studio scenarios verified scalar lookup, batch lookup and partial-batch attribution.",
+      "source": "Owner-published GitHub profiles and linked portfolios",
+      "displayOnly": true,
+      "directLinkedInAcquisition": "BLOCKED",
+      "preservedTests": 221,
+      "testsPassed": 222,
+      "evidence": "test-results/owner-profile-batch/verification-summary.json",
+      "initialPilotEvidence": "test-results/portfolio-profile-pilot/verification-summary.json"
+    },
+    "registeredFixturesOn8787": "test-results/api-independent/studio-8787/studio-runs.json",
+    "registeredJobAndPostSourceEligibility": {
+      "status": "BLOCKED",
+      "actors": ["13-post-detail", "15-job-detail"],
+      "jobFinding": "Two exact-title employer requisitions in the same location. No verified crosswalk to LinkedIn job 4474153170 or reuse grant.",
+      "postFinding": "No verified independent publisher source for LinkedIn post 7536694111009943553.",
+      "evidence": "test-results/registered-source-eligibility/verification.json"
+    },
+    "officialChatGptProfileSearchEligibility": {
+      "status": "BLOCKED",
+      "actor": "03-profile-search",
+      "finding": "The official LinkedIn ChatGPT tool returned an exact authorized fixture match inside ChatGPT. An Actor Studio endpoint and export authorization remain unavailable.",
+      "evidence": "test-results/registered-source-eligibility/linkedin-chatgpt-plugin.json"
+    },
+    "currentBackendRetest": "test-results/api-independent/studio-current/studio-runs.json",
+    "port8787BuildVerification": "test-results/api-independent/port-8787-refresh.json",
+    "latestActorVerification": "test-results/live-actor-verification/report.md",
+    "baseline": "test-results/api-independent/suite.json",
+    "sourceEvidence": "research/data-acquisition/linkedin-capability-access.md#api-independent-source-decision"
+  },
+  "managedPageStudio": {
+    "actor": "12-company-posts",
+    "integrationStatus": "CONTROLLED_HTTP_FIXTURE_PASSED",
+    "liveAcquisitionStatus": "BLOCKED",
+    "bounds": "One approved Page on loopback. Public, published Page posts in the main feed. Display-only results.",
+    "required": "Operator Page configuration, approved use, and backend OAuth token with the organization read grants.",
+    "evidence": "test-results/end-to-end-investigation/managed-page/actor-12-controlled-browser.json",
+    "registeredFixtureRuns": "test-results/end-to-end-investigation/managed-page/all-actors/studio-runs.json",
+    "report": "audit/managed-page-studio.md"
+  },
+  "independentAcquisitionEngineering": {
+    "status": "BLOCKED",
+    "liveActorsVerified": 0,
+    "upstreamLinkedInRequests": 0,
+    "evidence": "research/data-acquisition/linkedin-capability-access.md#new-source-code-checks-for-independent-acquisition",
+    "externalDependency": "Verified Community Management use case, Page-admin authorization, and operator OAuth grant for Pashupatastra",
+    "firstLiveRead": "research/data-acquisition/linkedin-community-pilot.md#2-run-the-first-permitted-read"
+  },
+  "customerCredentialFreeAcquisition": {
+    "status": "BLOCKED",
+    "liveActorsVerified": 0,
+    "evidence": "research/data-acquisition/linkedin-capability-access.md#customer-credential-free-source-checks",
+    "localSourceGate": "test-results/actor-input-acceptance/studio-runs.json",
+    "externalAvailabilityCheck": {
+      "source": "Data Legion Company Firmographics",
+      "metadataHttp": 200,
+      "anonymousDatasetHeadHttp": 401,
+      "recordsRetrieved": 0
+    },
+    "operatorGrantCandidate": "Managed Page pilot plus endpoint-specific Company Search access where explicitly granted"
+  },
+  "liveAcquisition": {
+    "status": "BLOCKED",
+    "actors": 20,
+    "reason": "No actor-specific permitted LinkedIn read source is configured.",
+    "actor01Decision": "research/data-acquisition/p0-actor-01.md",
+    "perActorSourceGate": "test-results/linkedin-scope/source-gate.json",
+    "accessReview": "research/data-acquisition/linkedin-capability-access.md"
+  },
+  "alternativeSourcePilot": {
+    "actor": "15-job-detail",
+    "source": "nyc_open_data",
+    "status": "VERIFIED",
+    "enabledByDefault": false,
+    "linkedinParity": "NOT_APPLICABLE",
+    "scope": "Two public external City jobs and six Studio exports",
+    "report": "research/data-acquisition/p0-actor-15-nyc.md",
+    "evidence": "test-results/nyc-open-data/live-test-results.json",
+    "exports": "test-results/nyc-open-data/export-validation.json"
+  },
+  "competitor": {
+    "01": {
+      "evidence": "actor-01/evidence/competitor/output.json",
+      "scope": "Saved redacted benchmark shape",
+      "fieldComparison": "test-results/profile-audit/field-comparison.json",
+      "liveAccuracyStatus": "BLOCKED"
+    },
+    "02-20": {
+      "evidence": "competitor-research/public-research/feature-parity-matrix.md",
+      "scope": "Saved documented capabilities",
+      "liveAccuracyStatus": "BLOCKED"
+    }
+  },
+  "capabilities": [
+    {
+      "actors": "01-20",
+      "capability": "LinkedIn selector-only scope gate and explicit offline mode",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/linkedin-scope/source-gate.json",
+      "gap": "A permitted live source is required for each acquisition capability."
+    },
+    {
+      "actors": [
+        "17"
+      ],
+      "capability": "Official reaction display names normalize to API filter types",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "before": "test-results/linkedin-scope/reactions-before.json",
+      "evidence": "test-results/linkedin-scope/suite.json"
+    },
+    {
+      "actors": [
+        "01",
+        "03",
+        "05",
+        "06",
+        "09",
+        "10",
+        "16",
+        "18"
+      ],
+      "capability": "Profile selector normalization, scoped matching and attribution",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/cross-actor.json"
+    },
+    {
+      "actors": [
+        "01"
+      ],
+      "capability": "Supplied HTML section mappings and metadata fallbacks",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/after.json",
+      "gap": "HTML coverage depends on fields explicitly supplied by the document. It cannot provide arbitrary profile history."
+    },
+    {
+      "actors": [
+        "01",
+        "03",
+        "05",
+        "06"
+      ],
+      "capability": "Consented supplied email; nested explicit denial honored",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/after.json",
+      "gap": "No email discovery. Benchmark structure test ran with email disabled."
+    },
+    {
+      "actors": [
+        "03"
+      ],
+      "capability": "Flat result contract, Latin accent folding, per-field location and multiple current roles",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/after.json",
+      "gap": "No saved competitor runtime output to verify ranking, matching or completeness."
+    },
+    {
+      "actors": [
+        "05",
+        "06"
+      ],
+      "capability": "Missing and conflicting records, alias deduplication and partial failure status",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/after.json",
+      "gap": "Actor 05 details per-selector reasons and alias mapping; exact duplicates collapse. Actor 06 emits per-item lookup errors."
+    },
+    {
+      "actors": [
+        "05"
+      ],
+      "capability": "Automatic byte-aware splitting of supplied Profile Batch data in Studio",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/batch-automation/browser.json",
+      "gap": "The rich 1,000-profile upload completed in two bounded requests. Direct HTTP requests retain the 8 MiB cap and each shared identity group needs to fit in one request."
+    },
+    {
+      "actors": [
+        "13",
+        "17",
+        "19"
+      ],
+      "capability": "Explicit synthetic post ID handoff and engagement attribution",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/cross-actor.json"
+    },
+    {
+      "actors": [
+        "09"
+      ],
+      "capability": "Null first-page cursor in Studio and the local API",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/reference-audit/actor-09-after.json",
+      "before": "test-results/reference-audit/actor-09-before.json"
+    },
+    {
+      "actors": [
+        "07",
+        "15",
+        "19"
+      ],
+      "capability": "Declared dataset fields cover the tested API row fields",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/reference-audit/dataset-after.json",
+      "before": "test-results/reference-audit/dataset-before.json"
+    },
+    {
+      "actors": "01-20",
+      "capability": "Local execution with separate synthetic collections and fixture types",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/cross-actor.json"
+    },
+    {
+      "actors": [
+        "05"
+      ],
+      "capability": "Six generated Studio download formats in Chrome",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/profile-audit/export-validation.json"
+    },
+    {
+      "actors": "01-20",
+      "capability": "Six Studio export formats from local HTTP results",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/deep-contracts/exports/export-validation.json"
+    },
+    {
+      "actors": [
+        "02",
+        "05",
+        "09",
+        "10",
+        "13",
+        "17",
+        "18",
+        "19"
+      ],
+      "capability": "Rich supplied-data contract and optional field declarations",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/deep-contracts/adjudication.json",
+      "gap": "The fixture comparison confirms local values and types. Upstream reply and cursor behavior, full reference contracts and live accuracy remain unverified."
+    },
+    {
+      "actors": [
+        "09",
+        "10",
+        "13",
+        "17",
+        "18",
+        "19"
+      ],
+      "capability": "Supplied post and comment aliases, nested post input, post enrichment and reaction attribution",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "before": [
+        "test-results/deep-contracts/tests-before.json",
+        "test-results/deep-contracts/nested-identity-before.json"
+      ],
+      "evidence": "test-results/deep-contracts/tests-after.json"
+    },
+    {
+      "actors": [
+        "09",
+        "10"
+      ],
+      "capability": "Local batch pagination resume with the same profile, corpus and limit",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "evidence": "test-results/deep-contracts/adjudication.json",
+      "gap": "Upstream token interoperability remains unknown."
+    },
+    {
+      "actors": [
+        "18"
+      ],
+      "capability": "Upstream comment metadata and pagination cursor",
+      "status": "BLOCKED",
+      "evidence": "test-results/deep-contracts/adjudication.json",
+      "gap": "The connected runtime has no upstream comment cursor."
+    },
+    {
+      "actors": "01-20",
+      "capability": "Supplied LinkedIn selectors through Studio and the actual Actor API",
+      "status": "PARTIAL",
+      "evidence": "test-results/actor-input-acceptance/studio-runs.json",
+      "gap": "The local results verify input handling and the acquisition gate. All 60 selector-only requests returned LIVE_SOURCE_BLOCKED."
+    },
+    {
+      "actors": [
+        "08",
+        "10",
+        "13",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "capability": "Supported comma-separated inputs in Studio",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "before": "test-results/actor-input-acceptance/batch-before.json",
+      "after": "test-results/actor-input-acceptance/batch-after.json"
+    },
+    {
+      "actors": [
+        "02",
+        "08",
+        "12"
+      ],
+      "capability": "Official managed-Page URL lookup and scoped diagnostic",
+      "status": "BLOCKED",
+      "before": "test-results/actor-input-acceptance/page-lookup-before.json",
+      "after": "test-results/actor-input-acceptance/page-lookup-after.json",
+      "preflight": "test-results/actor-input-acceptance/community-preflight.json",
+      "gap": "The finder and identity checks passed simulated API tests. The real command stopped before calling LinkedIn because the approved app OAuth token was absent."
+    }
+  ],
+  "authorizedInputAcceptance": {
+    "recordedAtUtc": "2026-12-12T21:35:20.478Z",
+    "actorsExercised": 20,
+    "studioRequests": 60,
+    "priorBaselineTestsPreserved": 174,
+    "testsPassed": 191,
+    "failed": 0,
+    "updatedBaselineTest": "FIXTURE-01 changed the expected consent statuses, retained fail-closed assertions, and added checks for pending grants.",
+    "liveVerifiedActors": 0,
+    "liveRecordsRetrieved": 0,
+    "localPerformance": {
+      "scope": "Chrome to loopback API elapsed time and Node test runner peak RSS. Browser subprocesses are outside the RSS measure.",
+      "medianMs": 24,
+      "p95Ms": 29,
+      "peakRssKiB": 154868
+    },
+    "referenceFilesSha256Verified": 40,
+    "standaloneSmokesPassed": 20,
+    "communityPreflight": "test-results/actor-input-acceptance/community-preflight.json",
+    "postUrlResolution": "test-results/actor-input-acceptance/post-resolution.json",
+    "evidence": "test-results/actor-input-acceptance/actor-results.json",
+    "report": "audit/actor-input-acceptance.md"
+  }
+}

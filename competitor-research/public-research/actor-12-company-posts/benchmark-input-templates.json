@@ -1,0 +1,54 @@
+{
+  "buildNumber": "0.1.56",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "12-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "company_name": "{{company_a_url}}",
+        "page_number": 1,
+        "limit": 2,
+        "sort": "recent"
+      },
+      "goal": "Small positive smoke test against the authorized reference. Verify organization author, selected sort, unique pages, and normalized media and engagement fields.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "company_name": "{{company_a_url}}",
+        "page_number": 1,
+        "limit": 1,
+        "sort": "recent"
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "12-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "company_name": "{{company_a_url}}",
+        "page_number": 2,
+        "limit": 1,
+        "sort": "recent"
+      },
+      "goal": "Compare page 2 results and sort order with page 1 for the same authorized company.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "12-A",
+      "paginationObservation": "Record both requested limits. Changes in page size can change offsets or overlap and cannot establish a pagination defect on their own.",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "company_name": "{{company_a_url}}",
+    "sort": "unsupported-sort"
+  }
+}

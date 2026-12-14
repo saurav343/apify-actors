@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Details result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "basic_info": {
+        "type": "object"
+      },
+      "experience": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "education": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "projects": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "certifications": {
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "languages": {
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "basic_info"
+    ]
+  },
+  "views": {}
+}

@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 6,
+  "priority": "P2.2",
+  "trackingTitle": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+  "trackingSummary": "Retrieves detailed profile sections such as experience, skills, education and certifications. Used for comprehensive professional research.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "5fajYOBUfeb6fgKlB",
+  "publisher": "apimaestro",
+  "slug": "linkedin-profile-full-sections-scraper",
+  "title": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+  "description": "Scrape complete LinkedIn profile data  including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "0z889VP0iYRX5Hk2g",
+  "buildNumber": "0.1.127",
+  "buildFinishedAt": "2026-12-02T23:38:46.717Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 7200,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-full-sections-scraper",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-full-sections-scraper/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/0z889VP0iYRX5Hk2g/openapi.json"
+  },
+  "feedback": {
+    "rating": 5,
+    "ratingsTotal": 8,
+    "issuesTotal": 49,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README section list"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

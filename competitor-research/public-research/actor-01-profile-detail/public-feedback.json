@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.1019441083015575,
+    "ratingsTotal": 62,
+    "visibleWrittenCardsOnFirstPage": 10,
+    "summary": "Reviews mention incomplete profiles and occasional gaps. Some sampled reviews discuss posts, outside this Actor’s documented job.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-detail/reviews"
+  },
+  "issues": {
+    "total": 62,
+    "open": 0,
+    "closed": 62,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-detail/issues/daily-freetier-limit-wRhtjGkTHOwo8kQiW",
+      "https://apify.com/apimaestro/linkedin-profile-detail/issues/no-profile-found-or-vviABLH7eEJvrSLhB",
+      "https://apify.com/apimaestro/linkedin-profile-detail/issues/no-current-company-d-wrlr1tQS6uhKajpSZ"
+    ],
+    "summary": "Historical reports mention a free-tier profile cap, missing company domain, and failed lookups.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-detail/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

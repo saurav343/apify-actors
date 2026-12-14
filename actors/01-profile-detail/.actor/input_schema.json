@@ -1,0 +1,49 @@
+{
+  "title": "Scoped Profile Details",
+  "description": "Read one authorized profile and emit the supplied basic_info and profile sections. Supplied HTML can provide a subset of these fields.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "username": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Username",
+      "description": "LinkedIn profile URL, username or supported profile identifier.",
+      "minLength": 1
+    },
+    "includeEmail": {
+      "type": "boolean",
+      "editor": "checkbox",
+      "title": "Include email",
+      "description": "Include only email values supplied with explicit authorization.",
+      "default": false
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the profiles collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    },
+    "sourceHtml": {
+      "title": "Authorized profile HTML",
+      "type": "string",
+      "editor": "textarea",
+      "maxLength": 1048576,
+      "description": "Provide an authorized HTML document for the requested profile. Use this field or sourceData."
+    }
+  },
+  "required": [
+    "username"
+  ]
+}

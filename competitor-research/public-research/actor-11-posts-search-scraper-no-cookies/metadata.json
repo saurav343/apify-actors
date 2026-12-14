@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 11,
+  "priority": "P3.3",
+  "trackingTitle": "Posts Search Scraper for LinkedIn | No Cookies",
+  "trackingSummary": "Finds LinkedIn posts by keyword or phrase, with content and engagement metrics. Used for topic research and trend monitoring.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "5QnEH5N71IK2mFLrP",
+  "publisher": "apimaestro",
+  "slug": "linkedin-posts-search-scraper-no-cookies",
+  "title": "Posts Search Scraper for LinkedIn | No Cookies",
+  "description": "Scrape LinkedIn posts by keyword without login. Get post content, reactions, author details, and media. Sort by relevance or date. Perfect for research, analysis, and monitoring trends.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "STv2NZkzPyg4WS2Yy",
+  "buildNumber": "0.1.47",
+  "buildFinishedAt": "2026-12-02T23:34:45.910Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-posts-search-scraper-no-cookies",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-posts-search-scraper-no-cookies/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/STv2NZkzPyg4WS2Yy/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.70925057689115,
+    "ratingsTotal": 36,
+    "issuesTotal": 40,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README output descriptions"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

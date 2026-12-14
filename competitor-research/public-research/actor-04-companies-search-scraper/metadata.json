@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 4,
+  "priority": "P1.4",
+  "trackingTitle": "Companies Search Scraper for LinkedIn | No Cookies",
+  "trackingSummary": "Finds LinkedIn companies by keywords, location or industry. Used for market mapping and company discovery.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "QwLfX9hYQXhA84LY3",
+  "publisher": "apimaestro",
+  "slug": "linkedin-companies-search-scraper",
+  "title": "Companies Search Scraper for LinkedIn | No Cookies",
+  "description": "Scrape LinkedIn companies using keywords without login and get structured data including company profiles, industries, locations, and follower count.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "QG0YR2vcu7VAoUZNF",
+  "buildNumber": "0.1.14",
+  "buildFinishedAt": "2026-12-02T23:25:35.757Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 128,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-companies-search-scraper",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-companies-search-scraper.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-companies-search-scraper/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-companies-search-scraper/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-companies-search-scraper/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-companies-search-scraper/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-companies-search-scraper/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-companies-search-scraper/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-companies-search-scraper",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-companies-search-scraper/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/QG0YR2vcu7VAoUZNF/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.983058958732839,
+    "ratingsTotal": 6,
+    "issuesTotal": 9,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "No published result schema or row example identified"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

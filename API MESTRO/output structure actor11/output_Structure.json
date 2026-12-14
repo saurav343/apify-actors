@@ -1,0 +1,31 @@
+{
+    "comment_id": "7302375502034411520",
+    "text": "This is a great point! Healthcare professionals need...",
+    "posted_at": {
+        "timestamp": 1626782941000,
+        "date": "2023-07-20 12:49:01",
+        "relative": "2d"
+    },
+    "is_edited": false,
+    "is_pinned": false,
+    "comment_url": "https://www.linkedin.com/feed/update/...",
+    "comment_type": "comment",
+    "author": {
+        "name": "John Smith",
+        "headline": "Healthcare Professional | Digital Health Advocate",
+        "profile_url": "https://www.linkedin.com/in/johnsmith/",
+        "profile_picture": "https://media.licdn.com/dms/image/..."
+    },
+    "stats": {
+        "total_reactions": 25,
+        "reactions": {
+            "like": 20,
+            "appreciation": 3,
+            "empathy": 2,
+            "interest": 0,
+            "praise": 0
+        },
+        "comments": 3
+    },
+    "post_input": "7302346926123798528"
+}

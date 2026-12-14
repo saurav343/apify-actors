@@ -1,0 +1,75 @@
+{
+    "title": "LinkedIn Profile Details Scraper Input",
+    "description": "Provide a LinkedIn profile identifier (username slug, profile URL, or member URN) and an authorized data source. Does not bypass authentication or access controls.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "username": {
+            "title": "Profile Username, URL, or URN",
+            "type": "string",
+            "description": "LinkedIn profile username slug (e.g., example-user), full profile URL (https://www.linkedin.com/in/example-user/), or member URN (e.g., ACoAAExampleProfileId).",
+            "editor": "textfield",
+            "prefill": "example-user",
+            "minLength": 1,
+            "maxLength": 512
+        },
+        "includeEmail": {
+            "title": "Include Consented Email",
+            "type": "boolean",
+            "description": "Include an email address only if explicitly consented or returned by an authorized OAuth scope.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "dataSource": {
+            "title": "Authorized Data Source",
+            "type": "string",
+            "description": "Select how profile data is acquired: 'auto' uses sourceHtml if provided or falls back to fixture when enabled; 'authorized_html' requires sourceHtml; 'linkedin_oauth' uses official LinkedIn OAuth for the authenticated member only; 'fixture' uses the bundled synthetic fixture.",
+            "editor": "select",
+            "enum": [
+                "auto",
+                "authorized_html",
+                "linkedin_oauth",
+                "fixture"
+            ],
+            "enumTitles": [
+                "Auto (Authorized HTML -> Fixture fallback if enabled)",
+                "Authorized HTML (user-supplied sourceHtml)",
+                "Official LinkedIn OAuth (authenticated member only)",
+                "Bundled Synthetic Fixture (offline testing)"
+            ],
+            "default": "auto"
+        },
+        "sourceHtml": {
+            "title": "Authorized Profile HTML",
+            "type": "string",
+            "description": "Authorized HTML document (for example, member-exported HTML or Schema.org Person markup) to parse.",
+            "editor": "textarea",
+            "nullable": true
+        },
+        "consentedEmail": {
+            "title": "Consented Email Address",
+            "type": "string",
+            "description": "Optional email explicitly supplied with member consent. Only included in output when 'Include Consented Email' is enabled.",
+            "editor": "textfield",
+            "nullable": true
+        },
+        "allowFixtureFallback": {
+            "title": "Allow Offline Fixture Fallback",
+            "type": "boolean",
+            "description": "When true in 'auto' mode and no sourceHtml is supplied, fall back to the bundled synthetic fixture matching the requested identifier. Disable in production to fail loudly when no authorized source is supplied.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "linkedinAccessToken": {
+            "title": "LinkedIn OAuth Access Token (Secret)",
+            "type": "string",
+            "description": "Optional OAuth 2.0 Bearer token for the official LinkedIn API (used only when dataSource is 'linkedin_oauth'). Alternatively set the LINKEDIN_ACCESS_TOKEN environment variable.",
+            "editor": "textfield",
+            "isSecret": true,
+            "nullable": true
+        }
+    },
+    "required": [
+        "username"
+    ]
+}

@@ -1,0 +1,168 @@
+{
+  "actor": "05-profile-batch",
+  "followUpMatrix": "audit/capability-matrix.json",
+  "actorTitle": "Scoped Profile Batch",
+  "competitorActor": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+  "competitorActorId": "GOvL4O4RwFqsdIqXF",
+  "competitorBuild": "0.1.138",
+  "auditedAtUtc": "2026-12-11T09:10:00Z",
+  "overallStatus": "BLOCKED",
+  "liveAcquisitionStatus": "BLOCKED",
+  "syntheticTestsStatus": "SYNTHETIC_TEST_PASSED",
+  "sourceFiles": [
+    "actors/05-profile-batch/actor.ts",
+    "actors/05-profile-batch/main.ts",
+    "actors/05-profile-batch/.actor/input_schema.json",
+    "actors/05-profile-batch/.actor/dataset_schema.json",
+    "actors/05-profile-batch/.actor/output_schema.json",
+    "packages/domains/src/profiles.ts",
+    "packages/domains/src/profile-company-utils.ts",
+    "packages/core/src/source.ts",
+    "packages/core/src/engine.ts"
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-05-LIVE",
+      "area": "Data provenance & live acquisition",
+      "name": "Live batch LinkedIn profile lookup (up to 1,000 profiles, no cookies)",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/README.md (no live run; accuracy UNVERIFIED)",
+      "ourStatus": "BLOCKED",
+      "implementation": "packages/core/src/source.ts:46-48",
+      "notes": "Fails closed with LIVE_SOURCE_BLOCKED when sourceData is omitted. Automated arbitrary batch extraction blocked under ENGINEERING_STANDARDS.md Section 5."
+    },
+    {
+      "id": "CAP-05-INPUT",
+      "area": "Input schema & validation",
+      "name": "Batch array input (usernames: 1..1000, includeEmail) + sourceData",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/input-schema.json",
+      "ourStatus": "PARTIAL",
+      "implementation": "actors/05-profile-batch/.actor/input_schema.json:1-46; packages/domains/src/profiles.ts:114-116,154-155",
+      "notes": "Matches required usernames (minItems 1, maxItems 1000) and includeEmail. Omits competitor's uniqueItems: true in input_schema.json (deduplicating later in uniqueRequests). Rejects dotted LinkedIn slugs (clara.moreau, john.doe) with INVALID_INPUT."
+    },
+    {
+      "id": "CAP-05-WRAPPER",
+      "area": "Output schema & batching",
+      "name": "Batch wrapper format (results, failedUsernames, totalProcessed, totalFailed)",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/README.md:40-68 (output-schema.json status NO_PUBLISHED_RESULT_SCHEMA_FOUND; one-row-vs-wrapper runtime behavior UNKNOWN)",
+      "ourStatus": "PARTIAL",
+      "implementation": "actors/05-profile-batch/.actor/dataset_schema.json:4-20; packages/domains/src/profiles.ts:169-172",
+      "notes": "Emits documented wrapper with results object, failedUsernames array, totalProcessed, and totalFailed. However, packing up to 1,000 full profiles into sourceData/one dataset row hits the 8 MiB MAX_INPUT_BYTES / MAX_ROW_BYTES limit (~8.38 KiB/profile budget)."
+    },
+    {
+      "id": "CAP-05-DEDUPE",
+      "area": "Duplicates & attribution",
+      "name": "Mixed identifier attribution and cross-alias deduplication",
+      "competitorStatus": "UNKNOWN",
+      "competitorEvidence": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/analysis.md:37",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:157-168; packages/domains/src/profile-company-utils.ts:130-150",
+      "notes": "Normalizes results keys and failedUsernames entries via identifierLabel() (lowercased slug / stripped URN), silently skips subsequent aliases pointing to an already-seen profile object (reducing results.length below input count without adding to failedUsernames), and exposes order-dependent ambiguity in entityIndex()."
+    },
+    {
+      "id": "CAP-05-SECTIONS",
+      "area": "Field mappings & email",
+      "name": "6 profile sections + consent-gated includeEmail",
+      "competitorStatus": "DOCUMENTED",
+      "competitorEvidence": "README.md:10-16,42-63 (basic_info, experience, education shown in README; full field contract UNKNOWN)",
+      "ourStatus": "PARTIAL",
+      "implementation": "packages/domains/src/profiles.ts:23-35,69-97,166",
+      "notes": "Uses profileOutput(..., basicSections). Inherits scheme-less profile_url INVALID_OUTPUT crash, email whitespace drop, and root/nested email_authorized precedence edge case."
+    }
+  ],
+  "bugs": [
+    {
+      "id": "A05-BUG-01",
+      "severity": "HIGH",
+      "title": "Dotted LinkedIn profile slugs abort the entire batch with INVALID_INPUT",
+      "files": [
+        "packages/domains/src/profiles.ts:114-116",
+        "packages/domains/src/profile-company-utils.ts:99",
+        "packages/domains/src/profile-company-utils.ts:111"
+      ],
+      "reproducedCase": {
+        "input": { "usernames": ["clara.moreau"], "sourceData": "controlled-dataset.json" },
+        "observedError": "ActorError(INVALID_INPUT): A profile identifier must be a LinkedIn /in/ URL, username, or supported profile URN."
+      },
+      "rootCause": "uniqueRequests() maps every element through requestedProfile() -> profileKey(), which rejects periods ('.') before lookup. One dotted slug in a 1,000-profile batch crashes the whole batch.",
+      "feasibleFix": "Allow interior periods in linkedinPath() and profileKey()."
+    },
+    {
+      "id": "A05-BUG-02",
+      "severity": "MEDIUM",
+      "title": "entityIndex duplicate-profile handling is order-dependent and aborts entire batch",
+      "files": [
+        "packages/domains/src/profile-company-utils.ts:134-150",
+        "packages/domains/src/profiles.ts:161"
+      ],
+      "reproducedCase": [
+        {
+          "input": { "usernames": ["dup"], "sourceData": { "profiles": [{ "public_identifier": "dup", "first_name": "A" }, { "urn": "urn:li:fsd_profile:ACoAADup0001", "public_identifier": "dup", "first_name": "B" }] } },
+          "observedError": "ActorError(AMBIGUOUS_IDENTIFIER): The identifier matches more than one authorized entity."
+        },
+        {
+          "input": { "usernames": ["dup"], "sourceData": { "profiles": [{ "urn": "urn:li:fsd_profile:ACoAADup0001", "public_identifier": "dup", "first_name": "B" }, { "public_identifier": "dup", "first_name": "A" }] } },
+          "observedOutput": "totalProcessed: 1, results['dup'].basic_info.first_name === 'B' (no error)"
+        },
+        {
+          "input": { "usernames": ["dup-2"], "sourceData": { "profiles": [{ "urn": "urn:li:fsd_profile:ACoAADup0001", "public_identifier": "dup-1", "first_name": "First" }, { "urn": "urn:li:fsd_profile:ACoAADup0001", "public_identifier": "dup-2", "first_name": "Second" }] } },
+          "observedOutput": "results['dup-2'].basic_info.first_name === 'First' (second record silently overwritten)"
+        }
+      ],
+      "rootCause": "entityIndex() conflates duplicate primary identity keys with the first row while marking conflicting secondary keys as null depending on input order; profileBatch() calls lookup(key) without per-item error isolation.",
+      "feasibleFix": "Make entityIndex() order-independent for any shared key and clarify whether duplicate records should consistently fail or merge deterministically."
+    },
+    {
+      "id": "A05-BUG-03",
+      "severity": "MEDIUM",
+      "title": "Cross-alias duplicates in a batch are silently dropped without attribution or totalProcessed clarity",
+      "files": [
+        "packages/domains/src/profiles.ts:157-168"
+      ],
+      "reproducedCase": {
+        "input": { "usernames": ["https://www.linkedin.com/in/syn-aarav-sharma/", "Syn-Aarav-Sharma", "urn:li:fsd_profile:ACoAAASynthetic01", "absent-user"], "sourceData": "controlled-dataset.json" },
+        "observedOutput": "results keys=['syn-aarav-sharma'], failedUsernames=['absent-user'], totalProcessed=1, totalFailed=1 (ACoAAASynthetic01 silently absent from both results and failedUsernames; Syn-Aarav-Sharma key lowercased)"
+      },
+      "rootCause": "uniqueRequests() deduplicates identical normalized keys ('slug:syn-aarav-sharma') but not slug+URN pairs pointing to the same profile; line 164 skips !seen.has(profile) without recording attribution or alias mapping.",
+      "feasibleFix": "Document/preserve submitted keys or emit an explicit alias/deduplicated count so callers can reconcile input count vs totalProcessed + totalFailed."
+    },
+    {
+      "id": "A05-BUG-04",
+      "severity": "MEDIUM",
+      "title": "1,000-profile batch hits 8 MiB payload limit for rich profiles",
+      "files": [
+        "packages/core/src/source.ts:6,27",
+        "packages/core/src/engine.ts:10,60",
+        "packages/domains/src/profiles.ts:169-172"
+      ],
+      "reproducedCase": {
+        "input": "1,000 profiles with 9,000-byte 'about' field each (~9 MiB sourceData)",
+        "observedError": "ActorError(DATA_LIMIT): Input exceeds the 8 MiB processing limit."
+      },
+      "rootCause": "source.ts caps total input JSON at 8 MiB (MAX_INPUT_BYTES) and engine.ts caps each single dataset row at 8 MiB (MAX_ROW_BYTES). Because profileBatch emits all matched profiles in one single wrapper row, 1,000 full profiles (> ~8.38 KiB each) cannot fit in either input or a single output row.",
+      "feasibleFix": "Accept external/chunked storage references or split batch output rows if live acquisition is later enabled; document the ~8 KiB/profile effective payload cap under sourceData."
+    },
+    {
+      "id": "A05-BUG-05",
+      "severity": "LOW",
+      "title": "input_schema.json omits uniqueItems: true and scheme-less profile_url can trigger INVALID_OUTPUT",
+      "files": [
+        "actors/05-profile-batch/.actor/input_schema.json:8-18",
+        "packages/domains/src/profile-company-utils.ts:44-50"
+      ],
+      "reproducedCase": {
+        "input": { "usernames": ["syn-aarav-sharma", "syn-aarav-sharma"], "sourceData": "controlled-dataset.json" },
+        "observedOutput": "Passes input schema validation and returns totalProcessed: 1 (competitor schema specifies uniqueItems: true)"
+      },
+      "rootCause": "input_schema.json lacks uniqueItems: true; scheme-less profile_url alone causes basic_info to be empty (dataset_schema.json does not enforce required:['basic_info'] inside results{}, unlike Actor 01, though individual projected objects still omit profile_url).",
+      "feasibleFix": "Normalize scheme-less LinkedIn profile_url to https://... and align uniqueItems behavior explicitly."
+    }
+  ],
+  "schemaComparison": {
+    "inputSchemaExtraFields": ["sourceData"],
+    "inputSchemaMissingCompetitorConstraints": ["usernames.uniqueItems (true)", "usernames.default (['neal-mohan'])"],
+    "datasetSchemaNote": "dataset_schema.json declares results (object), failedUsernames (array), totalProcessed (integer), totalFailed (integer), without required[] or nested item schema."
+  }
+}

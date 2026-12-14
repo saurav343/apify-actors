@@ -1,0 +1,40 @@
+{
+  "title": "Scoped Job Details",
+  "description": "Match an authorized job ID or job URL to its description, employer and available application data.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "type": "array",
+      "x-allowCommaSeparatedIdentifiers": true,
+      "minItems": 1,
+      "maxItems": 100,
+      "editor": "stringList",
+      "title": "Job id",
+      "description": "Authorized job IDs as strings or job URLs.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the jobs collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": [
+    "job_id"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5,
+    "ratingsTotal": 8,
+    "visibleWrittenCardsOnFirstPage": 1,
+    "summary": "One visible written review gives general praise.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/reviews"
+  },
+  "issues": {
+    "total": 49,
+    "open": 0,
+    "closed": 49,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues/not-all-skills-are-e-wixVPSychuCHyD6d5",
+      "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues/experience-descripti-MCUpiq6sUZ7qn9Jqf",
+      "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues/distinguish-zero-res-dGkYbwKfg3tU4hx3R"
+    ],
+    "summary": "Reports raise incomplete skills, missing role descriptions, and ambiguity between zero recommendations and extraction errors.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

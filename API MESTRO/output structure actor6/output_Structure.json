@@ -1,0 +1,29 @@
+{
+    "results": {
+        "neal-mohan": {
+            "basic_info": {
+                "location": {
+                    "country": "United States",
+                    "city": "San Francisco",
+                    "full": "San Francisco Bay Area"
+                }
+            },
+            "experience": [
+                {
+                    "title": "CEO",
+                    "company": "YouTube",
+                    "duration": "2023 - Present"
+                }
+            ],
+            "education": [
+                {
+                    "school": "Stanford University",
+                    "degree": "Electrical Engineering"
+                }
+            ]
+        }
+    },
+    "failedUsernames": [],
+    "totalProcessed": 1,
+    "totalFailed": 0
+}

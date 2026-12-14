@@ -1,0 +1,11 @@
+{
+  "_meta": {
+    "actor": "apimaestro/linkedin-profile-detail",
+    "actorId": "VhxlqQXRwhW8H5hNV",
+    "runId": "Y6hzd89MsikEKb7Ii",
+    "keyValueStoreId": "dTbEPIQJ4GYxePCqp",
+    "redaction": "Personal LinkedIn URL redacted per ENGINEERING_STANDARDS.md Section 8"
+  },
+  "includeEmail": true,
+  "username": "<REDACTED_LINKEDIN_PROFILE_URL>"
+}

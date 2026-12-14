@@ -1,0 +1,268 @@
+{
+  "serialNumber": 15,
+  "priority": "P3.7",
+  "deadline": "2026-12-13",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Job Details Scraper for LinkedIn (No Cookies)",
+  "sheetDescription": "Retrieves detailed job descriptions, company information and salary or application statistics when available. Used for job evaluation.",
+  "slug": "linkedin-job-detail",
+  "apifyIdentifier": "apimaestro/linkedin-job-detail",
+  "actorId": "39xxtfNEwIEQ1hRiM",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-job-detail",
+  "title": "Job Details Scraper for LinkedIn (No Cookies)",
+  "seoTitle": "LinkedIn Job Details Scraper \u2013 No Login Required",
+  "description": "Extract comprehensive LinkedIn job details including full description, company information, salary insights, and application statistics. Get detailed data from any LinkedIn job ID.",
+  "seoDescription": "Extract comprehensive LinkedIn job posting details without an account. Get job descriptions, company info, seniority, salary insights, and applicant counts from any LinkedIn job listing.",
+  "categories": [
+    "AUTOMATION",
+    "JOBS",
+    "LEAD_GENERATION"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2024-11-20T23:20:03.243Z",
+  "modifiedAt": "2026-12-02T23:29:41.854Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "RiaP4l7kvAnDXfdbr",
+      "finishedAt": "2026-12-02T23:29:37.107Z",
+      "buildNumberInt": 100048,
+      "buildNumber": "0.1.48"
+    }
+  },
+  "defaultBuild": {
+    "id": "RiaP4l7kvAnDXfdbr",
+    "buildNumber": "0.1.48",
+    "finishedAt": "2026-12-02T23:29:37.107Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 256,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 48,
+    "totalRuns": 1448358,
+    "totalUsers": 1979,
+    "totalUsers7Days": 78,
+    "totalUsers30Days": 176,
+    "totalUsers90Days": 302,
+    "lastRunStartedAt": "2026-12-10T11:16:23.498Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 2,
+      "FAILED": 0,
+      "SUCCEEDED": 17992,
+      "TIMED-OUT": 3,
+      "TOTAL": 17997
+    },
+    "actorReviewCount": 4,
+    "actorReviewRating": 5,
+    "bookmarkCount": 81
+  },
+  "storeSummary": {
+    "id": "39xxtfNEwIEQ1hRiM",
+    "title": "Job Details Scraper for LinkedIn (No Cookies)",
+    "name": "linkedin-job-detail",
+    "username": "apimaestro",
+    "description": "Extract comprehensive LinkedIn job details including full description, company information, salary insights, and application statistics. Get detailed data from any LinkedIn job ID.",
+    "pictureUrl": "https://images.apifyusercontent.com/49zrx1JD_T_lW_OMRf380RYoOhhThnLf3YRChfgJYzQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItMzl4eHRmTkV3SUVRMWhSaU0tWXpTS2o0aWtlZy1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "RESEARCH_MARKETS_AND_COMPETITORS",
+      "BUILD_MARKET_DATASETS",
+      "JOB_PLATFORMS",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "COMPANY_DATA",
+      "JOB_LISTINGS",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Job Detail Scraper\n\nA LinkedIn-focused web scraper that extracts comprehensive job-posting data and related company metadata from LinkedIn listings. The Actor produces structured job information including job title, full job description, geographic location, employment type, experience level, and remote allowance; company details such as company name, description, staff size, industries, and logo; compensation insights including salary ranges and currency when present; and recruitment metrics such as application and view counts and whether the listing supports the Easy Apply workflow. It supports batch processing of multiple job postings (up to 100 per run) and operates without requiring LinkedIn login credentials, producing machine-oriented records suitable for job-market analysis, compensation benchmarking, recruitment analytics, sourcing, and data enrichment.\n\n## Use cases\n\n- Extract full job descriptions for labor market research and text analysis  \n- Aggregate company profiles and headcount/industry metadata for enrichment  \n- Collect salary ranges and currency data for compensation benchmarking  \n- Monitor application counts and view metrics for recruitment analytics and performance tracking  \n- Detect Easy Apply availability and application workflow status for sourcing automation  \n- Bulk-process large sets of LinkedIn job postings for data pipelines and large-scale scraping",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 1979,
+      "totalRuns": 1448350,
+      "totalUsers7Days": 78,
+      "totalUsers30Days": 176,
+      "totalUsers90Days": 302,
+      "actorReviewRating": 5,
+      "actorReviewCount": 4
+    },
+    "url": "https://apify.com/apimaestro/linkedin-job-detail"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 5,
+      "reviewsCount": 4,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 4
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Job Detail Scraper\n\nA LinkedIn-focused web scraper that extracts comprehensive job-posting data and related company metadata from LinkedIn listings. The Actor produces structured job information including job title, full job description, geographic location, employment type, experience level, and remote allowance; company details such as company name, description, staff size, industries, and logo; compensation insights including salary ranges and currency when present; and recruitment metrics such as application and view counts and whether the listing supports the Easy Apply workflow. It supports batch processing of multiple job postings (up to 100 per run) and operates without requiring LinkedIn login credentials, producing machine-oriented records suitable for job-market analysis, compensation benchmarking, recruitment analytics, sourcing, and data enrichment.\n\n## Use cases\n\n- Extract full job descriptions for labor market research and text analysis  \n- Aggregate company profiles and headcount/industry metadata for enrichment  \n- Collect salary ranges and currency data for compensation benchmarking  \n- Monitor application counts and view metrics for recruitment analytics and performance tracking  \n- Detect Easy Apply availability and application workflow status for sourcing automation  \n- Bulk-process large sets of LinkedIn job postings for data pipelines and large-scale scraping",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "reasonForChange": "The actor has been running in test phase to ensure reliability and gather user feedback. To maintain high-quality service and ensure stable operation, we need to monetize it to at least cover the operational costs (proxies,servers, maintenance...)",
+      "startedAt": "2025-02-21T14:36:39.439Z",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-02-07T14:37:00.115Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-02-07T14:37:20.536Z",
+      "notifiedAboutChangeAt": "2025-02-21T22:39:20.196Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-20T12:20:10.603Z",
+      "startedAt": "2026-01-20T12:20:10.603Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T08:35:40.391Z",
+      "createdAt": "2026-11-02T08:35:41.130Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T09:00:28.190Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T08:35:40.391Z",
+    "createdAt": "2026-11-02T08:35:41.130Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T09:00:28.190Z"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "title": "Scoped Job Search",
+  "description": "Filter authorized jobs by keyword, location, employer, workplace, experience or available application attributes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "keywords": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Keywords",
+      "description": "Keyword or phrase to match against the supplied job records."
+    },
+    "company_id": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Company id",
+      "description": "Company id to apply to the supplied jobs."
+    },
+    "location": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Location",
+      "description": "Location to apply to the supplied jobs."
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "title": "Page number",
+      "description": "Page number to apply to the supplied jobs.",
+      "default": 1
+    },
+    "remote": {
+      "type": "string",
+      "enum": [
+        "",
+        "onsite",
+        "remote",
+        "hybrid"
+      ],
+      "enumTitles": [
+        "",
+        "On-site",
+        "Remote",
+        "Hybrid"
+      ],
+      "editor": "select",
+      "title": "Remote",
+      "description": "Remote to apply to the supplied jobs."
+    },
+    "sort": {
+      "type": "string",
+      "enum": [
+        "",
+        "relevant",
+        "recent"
+      ],
+      "enumTitles": [
+        "",
+        "Most Relevant",
+        "Most Recent"
+      ],
+      "editor": "select",
+      "title": "Sort",
+      "description": "Sort to apply to the supplied jobs."
+    },
+    "date_posted": {
+      "type": "string",
+      "enum": [
+        "",
+        "month",
+        "week",
+        "day"
+      ],
+      "enumTitles": [
+        "",
+        "Past month",
+        "Past week",
+        "Today"
+      ],
+      "editor": "select",
+      "title": "Date posted",
+      "description": "Date posted to apply to the supplied jobs."
+    },
+    "experienceLevel": {
+      "type": "string",
+      "enum": [
+        "",
+        "internship",
+        "entry",
+        "associate",
+        "mid_senior",
+        "director",
+        "executive"
+      ],
+      "enumTitles": [
+        "",
+        "Internship",
+        "Entry Level",
+        "Associate",
+        "Mid-Senior Level",
+        "Director",
+        "Executive"
+      ],
+      "editor": "select",
+      "title": "Experience level",
+      "description": "Experience level to apply to the supplied jobs."
+    },
+    "easy_apply": {
+      "type": "string",
+      "enum": [
+        "",
+        "true",
+        "false"
+      ],
+      "enumTitles": [
+        "",
+        "true",
+        "false"
+      ],
+      "editor": "select",
+      "title": "Easy apply",
+      "description": "Easy apply to apply to the supplied jobs."
+    },
+    "under_10_applicants": {
+      "type": "string",
+      "enum": [
+        "",
+        "true",
+        "false"
+      ],
+      "enumTitles": [
+        "",
+        "true",
+        "false"
+      ],
+      "editor": "select",
+      "title": "Under 10 applicants",
+      "description": "Under 10 applicants to apply to the supplied jobs."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number",
+      "title": "Limit",
+      "description": "Limit to apply to the supplied jobs.",
+      "default": 100
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the jobs collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": []
+}

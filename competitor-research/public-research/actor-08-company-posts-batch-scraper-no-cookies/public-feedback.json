@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5,
+    "ratingsTotal": 1,
+    "visibleWrittenCardsOnFirstPage": 0,
+    "summary": "One aggregate rating, with no written entry visible.",
+    "url": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies/reviews"
+  },
+  "issues": {
+    "total": 3,
+    "open": 0,
+    "closed": 3,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies/issues/feature-request--pag-GxutLsYd6pbbCRAy6",
+      "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies/issues/geting-error-gpEdLMrFISu1hNHUL",
+      "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies/issues/export-error-KWTwXdFWWRmcujqYO"
+    ],
+    "summary": "Public reports cover a pagination request, runtime errors and export errors.",
+    "url": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

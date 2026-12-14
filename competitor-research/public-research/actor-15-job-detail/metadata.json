@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 15,
+  "priority": "P3.7",
+  "trackingTitle": "Job Details Scraper for LinkedIn (No Cookies)",
+  "trackingSummary": "Retrieves detailed job descriptions, company information and salary or application statistics when available. Used for job evaluation.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "39xxtfNEwIEQ1hRiM",
+  "publisher": "apimaestro",
+  "slug": "linkedin-job-detail",
+  "title": "Job Details Scraper for LinkedIn (No Cookies)",
+  "description": "Extract comprehensive LinkedIn job details including full description, company information, salary insights, and application statistics. Get detailed data from any LinkedIn job ID.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "RiaP4l7kvAnDXfdbr",
+  "buildNumber": "0.1.48",
+  "buildFinishedAt": "2026-12-02T23:29:37.107Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-job-detail",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-job-detail.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-job-detail/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-job-detail/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-job-detail/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-job-detail/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-job-detail/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-job-detail/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-job-detail/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-job-detail/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-job-detail",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-job-detail/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/RiaP4l7kvAnDXfdbr/openapi.json"
+  },
+  "feedback": {
+    "rating": 5,
+    "ratingsTotal": 4,
+    "issuesTotal": 7,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README JSON illustration"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

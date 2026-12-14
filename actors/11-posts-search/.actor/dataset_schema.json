@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Post Search result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "author": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "posted_at": {
+        "type": [
+          "object",
+          "string",
+          "number",
+          "null"
+        ]
+      },
+      "stats": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "urn": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "media": {
+        "type": [
+          "array",
+          "object",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

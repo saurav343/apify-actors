@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 3,
+  "priority": "P1.3",
+  "trackingTitle": "Profile Search Scraper for LinkedIn + EMAIL (No Cookies)",
+  "trackingSummary": "Searches professional profiles by name, location or job title, with optional email discovery. Used for professional profile discovery.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "pIyH7237rHZBxoO7q",
+  "publisher": "apimaestro",
+  "slug": "linkedin-profile-search-scraper",
+  "title": "Profile Search Scraper for LinkedIn + EMAIL (No Cookies)",
+  "description": "Find and extract detailed LinkedIn profile data by name, location, and job title. Get professional information, contact details, current positions, and more. Perfect for recruitment, sales prospecting, and lead generation. Clean, structured data ready for your business needs.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "EwkaUpROHUSKRG1TC",
+  "buildNumber": "0.0.38",
+  "buildFinishedAt": "2026-12-02T23:43:11.047Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-profile-search-scraper",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-profile-search-scraper.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-profile-search-scraper/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-profile-search-scraper/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-profile-search-scraper/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-profile-search-scraper/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-profile-search-scraper/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-search-scraper",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-search-scraper/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/EwkaUpROHUSKRG1TC/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.936990062949786,
+    "ratingsTotal": 4,
+    "issuesTotal": 10,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "No published result schema or row example identified"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

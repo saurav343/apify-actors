@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-posts-search",
+  "title": "Scoped Post Search",
+  "description": "Search authorized posts by keywords and supplied author or company filters. Sort by date or local relevance.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

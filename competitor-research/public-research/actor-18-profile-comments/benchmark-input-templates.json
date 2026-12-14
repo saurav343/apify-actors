@@ -1,0 +1,53 @@
+{
+  "buildNumber": "0.1.39",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "18-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 2
+      },
+      "goal": "Small positive smoke test against the authorized reference. Verify comment ownership, approved post linkage and timestamps. Compare an invalid limit with an empty real result.",
+      "scopeNote": "Use a consenting member with controlled comment activity on approved posts.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 1
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "18-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 0
+      },
+      "goal": "Send the schema-invalid limit after approval. Keep any unexpected output isolated and record accept/reject behavior.",
+      "scopeNote": "Use a consenting member with controlled comment activity on approved posts.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "limit": 0
+  }
+}

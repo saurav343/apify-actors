@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 2.920506649617973,
+    "ratingsTotal": 18,
+    "visibleWrittenCardsOnFirstPage": 10,
+    "summary": "Reviewers report mixed results, including undercounting and charges on empty responses.",
+    "url": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/reviews"
+  },
+  "issues": {
+    "total": 34,
+    "open": 1,
+    "closed": 33,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues/multiword-jobtitle-o-B3uMTKxAOpHRQu7mD",
+      "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues/there-are-2500-emplo-2JywdXtAVWQGojF92",
+      "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues/says-0-employees-at-rneJed0uIfdxdfWMe"
+    ],
+    "summary": "Open report concerns a multiword OR title filter yielding no matches. Other reports cite short results.",
+    "url": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

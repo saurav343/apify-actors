@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Scoped Company Post Batch results",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Result records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

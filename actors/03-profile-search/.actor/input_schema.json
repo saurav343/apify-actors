@@ -1,0 +1,66 @@
+{
+  "title": "Scoped Profile Search",
+  "description": "Filter an authorized profile collection by first name, last name, location or current title.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "firstname": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Firstname",
+      "description": "Firstname to apply to the supplied profiles."
+    },
+    "lastname": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Lastname",
+      "description": "Lastname to apply to the supplied profiles."
+    },
+    "max_profiles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000,
+      "editor": "number",
+      "title": "Max profiles",
+      "description": "Maximum matching profiles to return.",
+      "default": 100
+    },
+    "location": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Location",
+      "description": "Location to apply to the supplied profiles."
+    },
+    "current_job_title": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Current job title",
+      "description": "Current job title to apply to the supplied profiles."
+    },
+    "include_email": {
+      "type": "boolean",
+      "editor": "checkbox",
+      "title": "Include email",
+      "description": "Include only email values supplied with explicit authorization.",
+      "default": false
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the profiles collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README preview contains basic_info and additional company metadata.",
+  "documentationEvidence": "README output preview",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-company-detail/builds/default",
+    "https://api.apify.com/v2/actor-builds/aOOSKKf3g2NZF8xKz/openapi.json",
+    "https://apify.com/apimaestro/linkedin-company-detail"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5,
+    "ratingsTotal": 6,
+    "visibleWrittenCardsOnFirstPage": 2,
+    "summary": "The visible written reviews give brief positive feedback.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-comments/reviews"
+  },
+  "issues": {
+    "total": 17,
+    "open": 0,
+    "closed": 17,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-comments/issues/does-not-collect-all-VWbqZxS8FlQ3fox7q",
+      "https://apify.com/apimaestro/linkedin-profile-comments/issues/limit-was-not-reache-8X8C1zaxBup8w9YHA",
+      "https://apify.com/apimaestro/linkedin-profile-comments/issues/actor-returning-erro-iUSS8uGJB4BAWSt2n"
+    ],
+    "summary": "Reports include under-collection and repeated runtime errors.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-comments/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5,
+    "ratingsTotal": 4,
+    "visibleWrittenCardsOnFirstPage": 2,
+    "summary": "Sampled written reviews report expected details and positive support experiences.",
+    "url": "https://apify.com/apimaestro/linkedin-job-detail/reviews"
+  },
+  "issues": {
+    "total": 7,
+    "open": 0,
+    "closed": 7,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-job-detail/issues/actor-ends-with-succ-Cs49lMStHyNoBhkUF",
+      "https://apify.com/apimaestro/linkedin-job-detail/issues/actor-not-pulling-da-x3Ap8U2OXo11RHbf4",
+      "https://apify.com/apimaestro/linkedin-job-detail/issues/job-description-as-r-3e1O5kUSsQPSY3ZRZ"
+    ],
+    "summary": "Reports mention success without output, intermittent gaps and rich-text description requests.",
+    "url": "https://apify.com/apimaestro/linkedin-job-detail/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

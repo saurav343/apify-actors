@@ -1,0 +1,56 @@
+{
+  "title": "Scoped Company Employee Lookup",
+  "description": "Search an authorized roster by company and job title and limit the matching employee results.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "identifier": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Identifier",
+      "description": "LinkedIn company URL, company name or supported company identifier.",
+      "minLength": 1
+    },
+    "max_employees": {
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "title": "Max employees",
+      "description": "Maximum matching employees to return.",
+      "default": 100
+    },
+    "job_title": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Job title",
+      "description": "Job title to apply to the supplied employees."
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the employees collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "employees": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        },
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": [
+    "identifier"
+  ]
+}

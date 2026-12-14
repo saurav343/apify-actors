@@ -1,0 +1,282 @@
+{
+  "serialNumber": 6,
+  "priority": "P2.2",
+  "deadline": "2026-12-11",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+  "sheetDescription": "Retrieves detailed profile sections such as experience, skills, education and certifications. Used for comprehensive professional research.",
+  "slug": "linkedin-profile-full-sections-scraper",
+  "apifyIdentifier": "apimaestro/linkedin-profile-full-sections-scraper",
+  "actorId": "5fajYOBUfeb6fgKlB",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper",
+  "title": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+  "seoTitle": "LinkedIn profile Full Sections data scraper",
+  "description": "Scrape complete LinkedIn profile data  including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+  "seoDescription": "Scrape and extract any LinkedIn profile\u2019s full details \u2013 work experience, education, skills, and more \u2013 without needing an account. Perfect for lead generation, recruiting, or research.",
+  "categories": [
+    "AUTOMATION",
+    "LEAD_GENERATION"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-04-26T11:12:15.999Z",
+  "modifiedAt": "2026-12-02T23:38:55.936Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "0z889VP0iYRX5Hk2g",
+      "finishedAt": "2026-12-02T23:38:46.717Z",
+      "buildNumberInt": 100127,
+      "buildNumber": "0.1.127"
+    }
+  },
+  "defaultBuild": {
+    "id": "0z889VP0iYRX5Hk2g",
+    "buildNumber": "0.1.127",
+    "finishedAt": "2026-12-02T23:38:46.717Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": null,
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 7200,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 127,
+    "totalRuns": 3050887,
+    "totalUsers": 4096,
+    "totalUsers7Days": 174,
+    "totalUsers30Days": 331,
+    "totalUsers90Days": 672,
+    "lastRunStartedAt": "2026-12-10T11:26:38.128Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 30,
+      "FAILED": 4,
+      "SUCCEEDED": 125744,
+      "TIMED-OUT": 15,
+      "TOTAL": 125793
+    },
+    "actorReviewCount": 8,
+    "actorReviewRating": 5,
+    "bookmarkCount": 66
+  },
+  "storeSummary": {
+    "id": "5fajYOBUfeb6fgKlB",
+    "title": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+    "name": "linkedin-profile-full-sections-scraper",
+    "username": "apimaestro",
+    "description": "Scrape complete LinkedIn profile data  including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+    "pictureUrl": "https://images.apifyusercontent.com/Up0ltqreGhUiRGI0SIkgsLFHRBujBa4rw4wPtoIcgm4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItNWZhallPQlVmZWI2ZmdLbEItZGJuWmhBcUd2Sy1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "GENERATE_LEADS",
+      "LEAD_ENRICHMENT_AND_VALIDATION",
+      "BUILD_B2B_PROSPECT_LISTS",
+      "IDENTIFY_DECISION_MAKERS",
+      "B2B_AND_COMPANY_DATA",
+      "JOB_PLATFORMS",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "CONTACT_DETAILS",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Profile Full Sections Scraper\n\nA LinkedIn profile scraper/ extractor that retrieves complete, structured profile sections from public LinkedIn profiles: work experience (full job history and role details), education history, skills with endorsement counts, certifications, projects, recommendations, honors & awards, languages with proficiency levels, and publicly available email addresses. Designed to collect rich profile metadata for downstream indexing and analysis, the Actor returns detailed, sectioned profile data suitable for skills analysis, candidate profiling, lead enrichment, and research; it operates without requiring a LinkedIn account and focuses on extracting section-level content and quantitative metadata (e.g., endorsement counts, language proficiency indicators).\n\n## Use cases\n\n- Building detailed candidate profiles for recruiting and talent sourcing (full work experience, education, certifications, recommendations).\n- Enriching sales and marketing lead databases with skills, role history, and contact email when publicly available.\n- Skills analysis and workforce/market research using skills lists and endorsement counts.\n- Competitive or company research by aggregating employee profiles and project histories.\n- Academic or data research requiring structured LinkedIn profile sections (education, honors, languages, certifications).",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.01
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 4096,
+      "totalRuns": 3050676,
+      "totalUsers7Days": 174,
+      "totalUsers30Days": 331,
+      "totalUsers90Days": 672,
+      "actorReviewRating": 5,
+      "actorReviewCount": 8
+    },
+    "url": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 5,
+      "reviewsCount": 8,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 8
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Profile Full Sections Scraper\n\nA LinkedIn profile scraper/ extractor that retrieves complete, structured profile sections from public LinkedIn profiles: work experience (full job history and role details), education history, skills with endorsement counts, certifications, projects, recommendations, honors & awards, languages with proficiency levels, and publicly available email addresses. Designed to collect rich profile metadata for downstream indexing and analysis, the Actor returns detailed, sectioned profile data suitable for skills analysis, candidate profiling, lead enrichment, and research; it operates without requiring a LinkedIn account and focuses on extracting section-level content and quantitative metadata (e.g., endorsement counts, language proficiency indicators).\n\n## Use cases\n\n- Building detailed candidate profiles for recruiting and talent sourcing (full work experience, education, certifications, recommendations).\n- Enriching sales and marketing lead databases with skills, role history, and contact email when publicly available.\n- Skills analysis and workforce/market research using skills lists and endorsement counts.\n- Competitive or company research by aggregating employee profiles and project histories.\n- Academic or data research requiring structured LinkedIn profile sections (education, honors, languages, certifications).",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.01,
+      "unitName": "result",
+      "createdAt": "2025-04-26T11:20:31.587Z",
+      "startedAt": "2025-04-26T11:20:31.587Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-04-26T12:05:20.552Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-20T12:20:03.627Z",
+      "startedAt": "2026-01-20T12:20:03.627Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.01
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+            "isOneTimeEvent": false,
+            "eventPriceUsd": 0.01,
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-06-15T11:51:53.961Z",
+      "createdAt": "2026-06-15T11:51:55.719Z",
+      "apifyMarginPercentage": 0.2
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.01
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.01
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:13:12.663Z",
+      "createdAt": "2026-11-02T13:13:13.085Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T13:30:31.115Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "$5 per 1000 Profiles with full sections + email searches",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.01
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:13:12.663Z",
+    "createdAt": "2026-11-02T13:13:13.085Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T13:30:31.115Z"
+  }
+}

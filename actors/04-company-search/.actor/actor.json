@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-company-search",
+  "title": "Scoped Company Search",
+  "description": "Search authorized companies by keyword and filter by location, industry or employee count range.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

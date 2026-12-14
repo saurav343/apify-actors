@@ -1,0 +1,39 @@
+{
+  "buildNumber": "0.1.59",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "01-A",
+      "status": "OUT_OF_SCOPE_FOR_TIER_2",
+      "inputTemplate": {
+        "username": "{{profile_a_slug}}",
+        "includeEmail": false
+      },
+      "goal": "Small positive smoke test against the authorized reference. Verify a full authorized reference profile, section presence, nested field types, and disabling email.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null
+    },
+    {
+      "id": "01-B",
+      "status": "OUT_OF_SCOPE_FOR_TIER_2",
+      "inputTemplate": {
+        "username": "https://example.invalid/not-linkedin",
+        "includeEmail": false
+      },
+      "goal": "Optional after case 01-A. Invalid identifier on a reserved domain. Record the API response, run status, error dataset rows, and charges only if an accepted run exists.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "01-A"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "includeEmail": false
+  }
+}

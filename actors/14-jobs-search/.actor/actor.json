@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-jobs-search",
+  "title": "Scoped Job Search",
+  "description": "Filter authorized jobs by keyword, location, employer, workplace, experience or available application attributes.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

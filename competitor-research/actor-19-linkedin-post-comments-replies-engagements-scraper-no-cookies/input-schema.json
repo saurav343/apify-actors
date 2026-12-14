@@ -1,0 +1,56 @@
+{
+  "title": "LinkedIn Post Comments & Replies Scraper",
+  "description": "Extract comments, replies, and their stats from multiple LinkedIn posts (up to 500) in a single run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "postIds": {
+      "title": "Post URLs or IDs",
+      "type": "array",
+      "description": "List of LinkedIn post identifiers. You can use any of these formats:\n- Numeric post IDs (e.g., '7289521182721093633')\n- Activity URLs (e.g., 'https://www.linkedin.com/posts/satyanadella_mayo-clinic-accelerates-personalized-medicine-activity-7285003244957773826-TrmI')\n- Full post URLs (e.g., 'https://www.linkedin.com/posts/ajjames_why-hasnt-the-us-created-an-lvmh-style-luxury-activity-7302346926123798528-dMnz')\n- Comma-separated values will be split automatically",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "prefill": [
+        "7289521182721093633",
+        "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-im-really-activity-7320867199693246465-BAA0/"
+      ]
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination (starts from 1)",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "sortOrder": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "How comments should be sorted",
+      "default": "most recent",
+      "enum": [
+        "most recent",
+        "most relevant"
+      ],
+      "enumTitles": [
+        "Most recent (default)",
+        "Most relevant"
+      ]
+    },
+    "limit": {
+      "title": "Result limit per post",
+      "type": "integer",
+      "description": "Optional: Limit the number of comments returned per post (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Advanced options"
+    }
+  },
+  "required": [
+    "postIds"
+  ]
+}

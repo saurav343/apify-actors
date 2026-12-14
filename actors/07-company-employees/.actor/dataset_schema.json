@@ -1,0 +1,45 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Company Employee Lookup result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "job_title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "profile_url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "company": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "first_name": { "type": ["string", "null"] },
+      "last_name": { "type": ["string", "null"] },
+      "fullname": { "type": ["string", "null"] },
+      "headline": { "type": ["string", "null"] },
+      "urn": { "type": ["string", "null"] },
+      "public_identifier": { "type": ["string", "null"] },
+      "profile_picture_url": { "type": ["string", "null"] },
+      "company_id": { "type": ["string", "boolean", "number", "null"] },
+      "company_name": { "type": ["string", "null"] },
+      "company_url": { "type": ["string", "null"] },
+      "location": { "type": ["object", "null"] }
+    }
+  },
+  "views": {}
+}

@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Company Post Batch result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "company_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "posts": {
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    }
+  },
+  "views": {}
+}

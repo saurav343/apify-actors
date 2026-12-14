@@ -1,0 +1,49 @@
+{
+  "buildNumber": "0.1.53",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "02-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "identifier": [
+          "{{company_a_url}}",
+          "{{company_b_url}}"
+        ]
+      },
+      "goal": "Small positive smoke test against the authorized reference. Match each result to its requested company and compare basic fields to the authorized company record. Label missing and optional values.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "identifier": [
+          "{{company_a_url}}"
+        ]
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "02-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "identifier": []
+      },
+      "goal": "Check handling of an empty identifier array and distinguish API rejection from an accepted run.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "identifier": []
+  }
+}

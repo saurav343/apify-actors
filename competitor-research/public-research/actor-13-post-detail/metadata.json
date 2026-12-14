@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 13,
+  "priority": "P3.5",
+  "trackingTitle": "Post Data Scraper for LinkedIn | No Cookies",
+  "trackingSummary": "Retrieves detailed data for one or more posts, including content, author, media and engagement metrics. Used for post performance analysis.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "d0DhjXPjkkwm4W5xK",
+  "publisher": "apimaestro",
+  "slug": "linkedin-post-detail",
+  "title": "Post Data Scraper for LinkedIn | No Cookies",
+  "description": "Linkedin Posts Data Scraper: Extract detailed information from LinkedIn profiles including work experience, education history, and location details.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "Vnc8oyfkDI2bSveKQ",
+  "buildNumber": "0.1.19",
+  "buildFinishedAt": "2026-12-02T23:31:59.028Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-post-detail",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-post-detail.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-post-detail/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-post-detail/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-post-detail/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-post-detail/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-post-detail/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-post-detail/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-post-detail/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-post-detail/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-post-detail",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-post-detail/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/Vnc8oyfkDI2bSveKQ/openapi.json"
+  },
+  "feedback": {
+    "rating": 5,
+    "ratingsTotal": 3,
+    "issuesTotal": 5,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README JSON illustration"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

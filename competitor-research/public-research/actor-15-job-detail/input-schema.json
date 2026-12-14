@@ -1,0 +1,27 @@
+{
+  "title": "LinkedIn Job Detail Scraper",
+  "description": "Get comprehensive LinkedIn job details including full description, company info, salary insights, and application statistics.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "job_id": {
+      "title": "Job ID",
+      "type": "array",
+      "description": "LinkedIn job ID (e.g., '4011051212'). You can find this in job URL or using our LinkedIn Job Search actor",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "default": [
+        "4011051212"
+      ],
+      "prefill": [
+        "4011051212",
+        "4218816602"
+      ]
+    }
+  },
+  "required": [
+    "job_id"
+  ]
+}

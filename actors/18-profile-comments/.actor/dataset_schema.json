@@ -1,0 +1,88 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Profile Comments result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "comments": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "properties": {
+            "author": {
+              "properties": {
+                "first_name": {
+                  "description": "Optional field from the supplied record."
+                },
+                "headline": {
+                  "description": "Optional field from the supplied record."
+                },
+                "last_name": {
+                  "description": "Optional field from the supplied record."
+                },
+                "profile_picture": {
+                  "description": "Optional field from the supplied record."
+                }
+              }
+            },
+            "media": {
+              "description": "Optional field from the supplied record.",
+              "properties": {
+                "thumbnail": {
+                  "description": "Optional field from the supplied record."
+                },
+                "type": {
+                  "description": "Optional field from the supplied record."
+                },
+                "url": {
+                  "description": "Optional field from the supplied record."
+                }
+              }
+            },
+            "posted_at": {
+              "description": "Optional field from the supplied record."
+            },
+            "stats": {
+              "description": "Optional field from the supplied record.",
+              "properties": {
+                "appreciations": {
+                  "description": "Optional field from the supplied record."
+                },
+                "comments": {
+                  "description": "Optional field from the supplied record."
+                },
+                "empathy": {
+                  "description": "Optional field from the supplied record."
+                },
+                "interests": {
+                  "description": "Optional field from the supplied record."
+                },
+                "likes": {
+                  "description": "Optional field from the supplied record."
+                },
+                "praises": {
+                  "description": "Optional field from the supplied record."
+                },
+                "reposts": {
+                  "description": "Optional field from the supplied record."
+                },
+                "total_reactions": {
+                  "description": "Optional field from the supplied record."
+                }
+              }
+            },
+            "url": {
+              "description": "Optional field from the supplied record."
+            }
+          }
+        }
+      },
+      "profile_input": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {}
+}

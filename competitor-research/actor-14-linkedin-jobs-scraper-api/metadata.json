@@ -1,0 +1,309 @@
+{
+  "serialNumber": 14,
+  "priority": "P3.6",
+  "deadline": "2026-12-13",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Jobs Scraper for LinkedIn - No Cookies",
+  "sheetDescription": "Searches LinkedIn job listings by keyword, location, workplace type and experience level. Used for job discovery and labor market research.",
+  "slug": "linkedin-jobs-scraper-api",
+  "apifyIdentifier": "apimaestro/linkedin-jobs-scraper-api",
+  "actorId": "KE649tixwpoRnZtJJ",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-jobs-scraper-api",
+  "title": "Jobs Scraper for LinkedIn - No Cookies",
+  "seoTitle": "LinkedIn Jobs Scraper API \u2013 No Login, Advanced Search",
+  "description": "Extract LinkedIn jobs data including description, titles, company info, application details... Features advanced filtering by location, experience, job type, and Easy Apply status.",
+  "seoDescription": "Scrape LinkedIn job listings at scale \u2013 no login required. Use advanced filters (location, experience, job type, Easy Apply) to retrieve titles, descriptions, company info, and application details.",
+  "categories": [
+    "JOBS",
+    "AUTOMATION",
+    "SOCIAL_MEDIA"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2024-11-17T14:25:34.335Z",
+  "modifiedAt": "2026-12-02T23:30:14.098Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "0FAffIPAXt9nqvxO0",
+      "finishedAt": "2026-12-02T23:30:00.703Z",
+      "buildNumberInt": 100084,
+      "buildNumber": "0.1.84"
+    }
+  },
+  "defaultBuild": {
+    "id": "0FAffIPAXt9nqvxO0",
+    "buildNumber": "0.1.84",
+    "finishedAt": "2026-12-02T23:30:00.703Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 128,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 84,
+    "totalRuns": 1696056,
+    "totalUsers": 5602,
+    "totalUsers7Days": 75,
+    "totalUsers30Days": 221,
+    "totalUsers90Days": 483,
+    "lastRunStartedAt": "2026-12-10T11:10:33.193Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 1,
+      "FAILED": 0,
+      "SUCCEEDED": 9362,
+      "TIMED-OUT": 2,
+      "TOTAL": 9365
+    },
+    "actorReviewCount": 8,
+    "actorReviewRating": 3.731346157556934,
+    "bookmarkCount": 141
+  },
+  "storeSummary": {
+    "id": "KE649tixwpoRnZtJJ",
+    "title": "Jobs Scraper for LinkedIn - No Cookies",
+    "name": "linkedin-jobs-scraper-api",
+    "username": "apimaestro",
+    "description": "Extract LinkedIn jobs data including description, titles, company info, application details... Features advanced filtering by location, experience, job type, and Easy Apply status.",
+    "pictureUrl": "https://images.apifyusercontent.com/LALOn4xRUAfSsprvFOJvpeoY6MYI1BJqKqEHwYofAZA/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItS0U2NDl0aXh3cG9Sblp0SkotWml5Vk5FODF5WC1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "RESEARCH_MARKETS_AND_COMPETITORS",
+      "BUILD_MARKET_DATASETS",
+      "JOB_PLATFORMS",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "COMPANY_DATA",
+      "JOB_LISTINGS",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Jobs Scraper Actor\n\nA real-time LinkedIn job listings scraper that performs keyword-based searches and returns structured job-listing records. It supports filtering by geographic location (including LinkedIn geoId), workplace type (on-site / remote / hybrid), experience level, and sorting, and yields up to 50 relevant job listings per search. The Actor operates without requiring a LinkedIn account or user cookies and produces structured output describing each job: company information, job title and link, location and workplace type, posting date, job type, and application availability. Keywords for discovery: LinkedIn scraper, job listings, real-time scraping, job search, geoId location filter, remote/hybrid/on-site, experience-level filter, sorting, structured job data, company info, posting date, application option.\n\n## Use cases\n\n- Programmatic searches for engineering roles in a specified country or city (example: engineering jobs in the United States)\n- Finding remote product manager positions in a target market (example: remote product manager jobs in the UK)\n- Discovering entry-level marketing positions in a target region (example: entry-level marketing jobs in Australia)",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "job",
+            "eventDescription": "Single job in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 5601,
+      "totalRuns": 1696044,
+      "totalUsers7Days": 74,
+      "totalUsers30Days": 220,
+      "totalUsers90Days": 482,
+      "actorReviewRating": 3.731346157556934,
+      "actorReviewCount": 8
+    },
+    "url": "https://apify.com/apimaestro/linkedin-jobs-scraper-api"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 3.7313461575569336,
+      "reviewsCount": 8,
+      "ratingStats": {
+        "1": 1,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 6
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Jobs Scraper Actor\n\nA real-time LinkedIn job listings scraper that performs keyword-based searches and returns structured job-listing records. It supports filtering by geographic location (including LinkedIn geoId), workplace type (on-site / remote / hybrid), experience level, and sorting, and yields up to 50 relevant job listings per search. The Actor operates without requiring a LinkedIn account or user cookies and produces structured output describing each job: company information, job title and link, location and workplace type, posting date, job type, and application availability. Keywords for discovery: LinkedIn scraper, job listings, real-time scraping, job search, geoId location filter, remote/hybrid/on-site, experience-level filter, sorting, structured job data, company info, posting date, application option.\n\n## Use cases\n\n- Programmatic searches for engineering roles in a specified country or city (example: engineering jobs in the United States)\n- Finding remote product manager positions in a target market (example: remote product manager jobs in the UK)\n- Discovering entry-level marketing positions in a target region (example: entry-level marketing jobs in Australia)",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "FLAT_PRICE_PER_MONTH",
+      "reasonForChange": null,
+      "startedAt": "2024-12-04T10:22:57.173Z",
+      "pricePerUnitUsd": 10,
+      "trialMinutes": 1440,
+      "createdAt": "2024-11-20T10:26:23.788Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2024-11-20T10:26:44.029Z",
+      "notifiedAboutChangeAt": "2024-12-04T13:39:18.382Z"
+    },
+    {
+      "pricingModel": "FREE",
+      "createdAt": "2024-12-20T12:23:05.039Z",
+      "startedAt": "2025-01-03T12:23:04.483Z",
+      "apifyMarginPercentage": 0,
+      "notifiedAboutFutureChangeAt": "2024-12-20T12:23:25.335Z",
+      "notifiedAboutChangeAt": "2025-01-03T13:09:18.330Z"
+    },
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "reasonForChange": "The scraper has been running in test phase to ensure reliability and gather user feedback. To maintain high-quality service and ensure stable operation, we need to monetize it to at least cover the operational costs (proxies,servers, maintenance...)",
+      "startedAt": "2025-02-21T14:30:57.953Z",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "run",
+      "createdAt": "2025-02-07T14:35:12.722Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-02-07T14:35:33.371Z",
+      "notifiedAboutChangeAt": "2025-02-21T21:39:20.760Z"
+    },
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.001,
+      "unitName": "jobs",
+      "reasonForChange": "Price will be updated to : 1$ per 1000 jobs on  2025-03-23",
+      "startedAt": "2025-03-23T00:00:00.000Z",
+      "createdAt": "2025-03-09T16:21:26.318Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-03-09T16:21:50.133Z",
+      "notifiedAboutChangeAt": "2025-03-23T10:05:18.539Z"
+    },
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "jobs",
+      "reasonForChange": "The price is increasing to cover the actor's increasing operational costs",
+      "startedAt": "2025-05-27T00:00:00.000Z",
+      "createdAt": "2025-05-13T00:24:00.803Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-05-13T00:24:23.271Z",
+      "notifiedAboutChangeAt": "2025-05-27T01:35:18.079Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-20T12:08:32.687Z",
+      "startedAt": "2026-01-20T12:08:32.687Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "job",
+            "eventDescription": "Single job in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "job",
+            "eventDescription": "Single job in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T08:49:43.308Z",
+      "createdAt": "2026-11-02T08:49:44.043Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T09:00:28.302Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "job",
+          "eventDescription": "Single job in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T08:49:43.308Z",
+    "createdAt": "2026-11-02T08:49:44.043Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T09:00:28.302Z"
+  }
+}

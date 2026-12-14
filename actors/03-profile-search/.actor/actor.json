@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-profile-search",
+  "title": "Scoped Profile Search",
+  "description": "Filter an authorized profile collection by first name, last name, location or current title.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

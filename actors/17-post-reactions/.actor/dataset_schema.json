@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "title": "Scoped Post Reactions result item",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "reaction_type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reactor": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "headline": {
+            "description": "Optional field from the supplied record."
+          },
+          "profile_pictures": {
+            "description": "Optional field from the supplied record.",
+            "properties": {
+              "large": {
+                "description": "Optional field from the supplied record."
+              },
+              "medium": {
+                "description": "Optional field from the supplied record."
+              },
+              "original": {
+                "description": "Optional field from the supplied record."
+              },
+              "small": {
+                "description": "Optional field from the supplied record."
+              }
+            }
+          },
+          "urn": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      },
+      "_metadata": {
+        "type": "object",
+        "properties": {
+          "post_url": {
+            "description": "Optional field from the supplied record."
+          }
+        }
+      }
+    }
+  },
+  "views": {}
+}

@@ -1,0 +1,63 @@
+{
+  "title": "LinkedIn Post Reactions Scraper",
+  "description": "Extract reactions from LinkedIn posts with detailed information about each reactor. Supports both single post and batch processing (up to 1000 posts).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "post_urls": {
+      "title": "Post URLs or IDs",
+      "type": "array",
+      "description": "List of LinkedIn post identifiers. You can use either:\n- Full post URLs (e.g., 'https://www.linkedin.com/posts/satyanadella_activity-7302346926123798528')\n- Post IDs (e.g., '7302346926123798528')\n- Comma-separated values will be split automatically",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "prefill": [
+        "https://www.linkedin.com/posts/satyanadella_no-one-becomes-a-clinician-to-do-paperwork-activity-7302346926123798528-jitu",
+        "7302346926123798528"
+      ]
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination (starts from 1). Same page number applies to all posts in batch mode.",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "reaction_type": {
+      "title": "Reaction Type Filter",
+      "type": "string",
+      "description": "Filter reactions by type (ALL returns all reaction types)",
+      "editor": "select",
+      "default": "ALL",
+      "enum": [
+        "ALL",
+        "LIKE",
+        "PRAISE",
+        "EMPATHY",
+        "APPRECIATION",
+        "INTEREST"
+      ],
+      "enumTitles": [
+        "All Reactions",
+        "Likes",
+        "Praise",
+        "Empathy",
+        "Appreciation",
+        "Interest"
+      ],
+      "sectionCaption": "Advanced options"
+    },
+    "limit": {
+      "title": "Result Limit",
+      "type": "integer",
+      "description": "Limit the number of reactions per post (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "required": []
+}

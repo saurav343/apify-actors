@@ -1,0 +1,51 @@
+{
+  "title": "LinkedIn Company Posts Scraper",
+  "description": "Extract  posts and activity from any LinkedIn Company using their name or url.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "company_name": {
+      "title": "Company Name or Url",
+      "type": "string",
+      "description": "Company name or Company url (e.g., 'google' or  'linkedin.com/company/google')",
+      "editor": "textfield",
+      "default": "google"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "limit": {
+      "title": "Result Limit",
+      "type": "integer",
+      "description": "Optional: Limit the number of results (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Advanced options"
+    },
+    "sort": {
+      "title": "Sort Order (Recent is the default)",
+      "type": "string",
+      "description": "How to sort the company posts",
+      "editor": "select",
+      "enum": [
+        "recent",
+        "top"
+      ],
+      "enumTitles": [
+        "Recent (Chronological)",
+        "Top (Relevance)"
+      ],
+      "default": "recent"
+    }
+  },
+  "required": [
+    "company_name"
+  ]
+}

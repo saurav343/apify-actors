@@ -1,0 +1,268 @@
+{
+  "serialNumber": 20,
+  "priority": "P4.5",
+  "deadline": "2026-12-14",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+  "sheetDescription": "Retrieves reposts of a specific LinkedIn post, with shared content and engagement metrics. Used for content distribution analysis.",
+  "slug": "linkedin-post-reshares",
+  "apifyIdentifier": "apimaestro/linkedin-post-reshares",
+  "actorId": "WTiV7eppiChuBc8Xq",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-post-reshares",
+  "title": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+  "seoTitle": "LinkedIn Post Reshares Scraper \u2013 No Login Required",
+  "description": "LinkedIn Post Reposts Scraper:\nExtract reposts for a given LinkedIn post including author data, stats, media attachments and more.",
+  "seoDescription": "Scrape all reshares and reposts of a LinkedIn post without an account. Get details on each repost including who reshared it, any comment they added, plus engagement stats and media attachments.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "LEAD_GENERATION"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-04-09T17:38:44.350Z",
+  "modifiedAt": "2026-12-02T23:34:04.655Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "Dh6b1OQOtjqSBT8Mk",
+      "finishedAt": "2026-12-02T23:33:55.937Z",
+      "buildNumberInt": 100026,
+      "buildNumber": "0.1.26"
+    }
+  },
+  "defaultBuild": {
+    "id": "Dh6b1OQOtjqSBT8Mk",
+    "buildNumber": "0.1.26",
+    "finishedAt": "2026-12-02T23:33:55.937Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null,
+    "restartOnError": true
+  },
+  "stats": {
+    "totalBuilds": 26,
+    "totalRuns": 277311,
+    "totalUsers": 469,
+    "totalUsers7Days": 52,
+    "totalUsers30Days": 84,
+    "totalUsers90Days": 155,
+    "lastRunStartedAt": "2026-12-10T11:21:44.072Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 2,
+      "FAILED": 1,
+      "SUCCEEDED": 8508,
+      "TIMED-OUT": 0,
+      "TOTAL": 8511
+    },
+    "actorReviewCount": 1,
+    "actorReviewRating": 5,
+    "bookmarkCount": 11
+  },
+  "storeSummary": {
+    "id": "WTiV7eppiChuBc8Xq",
+    "title": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+    "name": "linkedin-post-reshares",
+    "username": "apimaestro",
+    "description": "LinkedIn Post Reposts Scraper:\nExtract reposts for a given LinkedIn post including author data, stats, media attachments and more.",
+    "pictureUrl": "https://images.apifyusercontent.com/j9j3l-S9Q87OXowEgaMm1gEY6IZFm_0SkFs1BwY61OQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItV1RpVjdlcHBpQ2h1QmM4WHEteFVWNDQ0QXVISS1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "GENERATE_LEADS",
+      "BRAND_MONITORING",
+      "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+      "DISCOVER_LEADS_FROM_ENGAGEMENTS",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "COMMENTS",
+      "SOCIAL_POSTS",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Post Reshares Scraper\n\nA LinkedIn reshare scraper that extracts reshare records for LinkedIn posts, capturing reposter profile information (names, headlines, profile links, profile images), reshared content and original post metadata (text, author, post type), embedded media assets (images, videos), engagement metrics (reaction counts, comment counts, share counts), and timestamp information (including relative time). The Actor performs paginated and batch extraction to handle high\u2011engagement posts and outputs structured JSON data for analysis, monitoring, research, and integration tasks without requiring a LinkedIn account.\n\n## Use cases\n\n- Extract all reshares for a LinkedIn post for analysis or reporting\n- Collect reposter profile details for influencer or network research\n- Capture original post content and author metadata alongside each reshare\n- Retrieve media (images, videos) contained in reshared posts\n- Aggregate engagement statistics per reshare (reactions, comments, shares)\n- Track when posts were reshared (timestamp and relative time)\n- Perform batch extraction across multiple posts\n- Paginate through large result sets to gather complete reshare lists",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 469,
+      "totalRuns": 277277,
+      "totalUsers7Days": 52,
+      "totalUsers30Days": 84,
+      "totalUsers90Days": 155,
+      "actorReviewRating": 5.000000000000001,
+      "actorReviewCount": 1
+    },
+    "url": "https://apify.com/apimaestro/linkedin-post-reshares"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 5.000000000000001,
+      "reviewsCount": 1,
+      "ratingStats": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Post Reshares Scraper\n\nA LinkedIn reshare scraper that extracts reshare records for LinkedIn posts, capturing reposter profile information (names, headlines, profile links, profile images), reshared content and original post metadata (text, author, post type), embedded media assets (images, videos), engagement metrics (reaction counts, comment counts, share counts), and timestamp information (including relative time). The Actor performs paginated and batch extraction to handle high\u2011engagement posts and outputs structured JSON data for analysis, monitoring, research, and integration tasks without requiring a LinkedIn account.\n\n## Use cases\n\n- Extract all reshares for a LinkedIn post for analysis or reporting\n- Collect reposter profile details for influencer or network research\n- Capture original post content and author metadata alongside each reshare\n- Retrieve media (images, videos) contained in reshared posts\n- Aggregate engagement statistics per reshare (reactions, comments, shares)\n- Track when posts were reshared (timestamp and relative time)\n- Perform batch extraction across multiple posts\n- Paginate through large result sets to gather complete reshare lists",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-04-09T17:58:10.474Z",
+      "startedAt": "2025-04-09T17:58:10.474Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-04-09T18:05:19.961Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-19T20:08:26.279Z",
+      "startedAt": "2026-01-19T20:08:26.279Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T08:33:15.717Z",
+      "createdAt": "2026-11-02T08:33:16.476Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T09:00:28.162Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T08:33:15.717Z",
+    "createdAt": "2026-11-02T08:33:16.476Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T09:00:28.162Z"
+  }
+}

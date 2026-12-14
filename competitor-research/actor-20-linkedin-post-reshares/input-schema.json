@@ -1,0 +1,40 @@
+{
+  "title": "LinkedIn Post Reshares Scraper",
+  "description": "Extract reshares from LinkedIn posts with detailed information about each reposter. Supports batch processing.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "post_urls": {
+      "title": "Post URLs or IDs",
+      "type": "array",
+      "description": "List of LinkedIn post identifiers. You can use either:\n- Full post URLs (e.g., 'https://www.linkedin.com/posts/satyanadella_activity-7314489215000408064')\n- Post IDs (e.g., '7314489215000408064')\n- Comma-separated values will be split automatically",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "prefill": [
+        "https://www.linkedin.com/posts/satyanadella_llama-activity-7314489215000408064-wx_u",
+        "7314489215000408064"
+      ]
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination (starts from 1). Same page number applies to all posts in batch mode.",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "limit": {
+      "title": "Result Limit",
+      "type": "integer",
+      "description": "Limit the number of reposts per post (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Advanced options"
+    }
+  },
+  "required": []
+}

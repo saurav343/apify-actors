@@ -1,0 +1,108 @@
+{
+  "benchmarkSource": "d:\\dataset_linkedin-profile-detail_2026-12-10_10-15-47-403.json (Run Y6hzd89MsikEKb7Ii)",
+  "ourImplementation": "actor01-profile/src/models/profile.py (ProfileRecord)",
+  "summary": {
+    "competitorTopLevelSections": 6,
+    "competitorBasicInfoKeys": 28,
+    "competitorLocationSubkeys": 5,
+    "competitorTopEducationSchoolSubkeys": 4,
+    "competitorExperienceItemKeys": 10,
+    "competitorEducationItemKeys": 9,
+    "competitorProjectItemKeys": 3,
+    "competitorCertificationItemKeys": 3,
+    "competitorLanguageItemKeys": 2,
+    "exactNameAndTypeMatchesInOurActor": 1,
+    "semanticMatchesWithSchemaOrKeyDifferences": 17,
+    "missingInOurActor": 31
+  },
+  "topLevelSections": {
+    "basic_info": { "competitorType": "object", "ourStatus": "PARTIAL", "ourEquivalent": "Flattened at root of ProfileRecord" },
+    "experience": { "competitorType": "array<object>", "ourStatus": "PARTIAL", "ourEquivalent": "experience (different item schema)" },
+    "education": { "competitorType": "array<object>", "ourStatus": "PARTIAL", "ourEquivalent": "education (different item schema)" },
+    "projects": { "competitorType": "array<object>", "ourStatus": "MISSING", "ourEquivalent": null },
+    "certifications": { "competitorType": "array<object>", "ourStatus": "PARTIAL", "ourEquivalent": "certifications (issuer->authority, issued_date->issuedDate)" },
+    "languages": { "competitorType": "array<object>", "ourStatus": "PARTIAL", "ourEquivalent": "languages (language->name)" }
+  },
+  "basicInfoComparison": [
+    { "key": "fullname", "competitorType": "string", "ourKey": "fullName", "ourType": "string | null", "status": "SCHEMA_READY" },
+    { "key": "first_name", "competitorType": "string", "ourKey": "firstName", "ourType": "string | null", "status": "SCHEMA_READY" },
+    { "key": "last_name", "competitorType": "string", "ourKey": "lastName", "ourType": "string | null", "status": "SCHEMA_READY" },
+    { "key": "headline", "competitorType": "string", "ourKey": "headline", "ourType": "string | null", "status": "SCHEMA_READY" },
+    { "key": "public_identifier", "competitorType": "string", "ourKey": "username", "ourType": "string", "status": "SCHEMA_READY" },
+    { "key": "profile_url", "competitorType": "string", "ourKey": "profileUrl", "ourType": "string | null", "status": "SCHEMA_READY" },
+    { "key": "profile_picture_url", "competitorType": "string", "ourKey": "profilePicture", "ourType": "string | null", "status": "SCHEMA_READY" },
+    { "key": "about", "competitorType": "string (\"\" when empty)", "ourKey": "about", "ourType": "string | null (null when empty)", "status": "SCHEMA_READY" },
+    { "key": "location", "competitorType": "object{country, city, full, postal_code, country_code}", "ourKey": "location", "ourType": "string | null", "status": "PARTIAL" },
+    { "key": "creator_hashtags", "competitorType": "array<string>", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "is_creator", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "is_influencer", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "is_premium", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "open_to_work", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "created_timestamp", "competitorType": "integer (unix ms)", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "show_follower_count", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "background_picture_url", "competitorType": "string", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "memorialized", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "is_top_voice", "competitorType": "boolean", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "primary_locale", "competitorType": "string", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "urn", "competitorType": "string", "ourKey": "urn", "ourType": "string | null", "status": "PARTIAL" },
+    { "key": "follower_count", "competitorType": "integer", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "connection_count", "competitorType": "integer", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "top_education_school", "competitorType": "object{name, urn, url, logo_url}", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "current_company", "competitorType": "string", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "current_company_urn", "competitorType": "string", "ourKey": null, "ourType": null, "status": "MISSING" },
+    { "key": "top_skills", "competitorType": "array<string>", "ourKey": "skills (root)", "ourType": "array<string>", "status": "PARTIAL" },
+    { "key": "email", "competitorType": "string | null", "ourKey": "email", "ourType": "string | null", "status": "PARTIAL" }
+  ],
+  "nestedComparisons": {
+    "basic_info.location": [
+      { "key": "country", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "city", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "full", "competitorType": "string", "ourKey": "location (flat string)", "status": "PARTIAL" },
+      { "key": "postal_code", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "country_code", "competitorType": "string", "ourKey": null, "status": "MISSING" }
+    ],
+    "basic_info.top_education_school": [
+      { "key": "name", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "urn", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "url", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "logo_url", "competitorType": "string", "ourKey": null, "status": "MISSING" }
+    ],
+    "experience[]": [
+      { "key": "title", "competitorType": "string", "ourKey": "title", "status": "SCHEMA_READY" },
+      { "key": "company", "competitorType": "string", "ourKey": "companyName", "status": "SCHEMA_READY" },
+      { "key": "description", "competitorType": "string", "ourKey": "description", "status": "SCHEMA_READY" },
+      { "key": "duration", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "start_date", "competitorType": "object{year:int, month:string}", "ourKey": "startDate (string)", "status": "PARTIAL" },
+      { "key": "end_date", "competitorType": "object{year:int, month:string}", "ourKey": "endDate (string)", "status": "PARTIAL" },
+      { "key": "is_current", "competitorType": "boolean", "ourKey": null, "status": "MISSING" },
+      { "key": "company_linkedin_url", "competitorType": "string", "ourKey": "companyUrl", "status": "SCHEMA_READY" },
+      { "key": "skills", "competitorType": "array<string>", "ourKey": null, "status": "MISSING" },
+      { "key": "skills_url", "competitorType": "string", "ourKey": null, "status": "MISSING" }
+    ],
+    "education[]": [
+      { "key": "school", "competitorType": "string", "ourKey": "schoolName", "status": "SCHEMA_READY" },
+      { "key": "degree", "competitorType": "string", "ourKey": "degree", "status": "SCHEMA_READY" },
+      { "key": "degree_name", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "duration", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "school_linkedin_url", "competitorType": "string", "ourKey": "schoolUrl", "status": "SCHEMA_READY" },
+      { "key": "school_logo_url", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "start_date", "competitorType": "object{year:int}", "ourKey": "startDate (string)", "status": "PARTIAL" },
+      { "key": "end_date", "competitorType": "object{year:int}", "ourKey": "endDate (string)", "status": "PARTIAL" },
+      { "key": "school_id", "competitorType": "string", "ourKey": null, "status": "MISSING" }
+    ],
+    "projects[]": [
+      { "key": "name", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "description", "competitorType": "string", "ourKey": null, "status": "MISSING" },
+      { "key": "is_current", "competitorType": "boolean", "ourKey": null, "status": "MISSING" }
+    ],
+    "certifications[]": [
+      { "key": "name", "competitorType": "string", "ourKey": "name", "status": "SCHEMA_READY" },
+      { "key": "issuer", "competitorType": "string", "ourKey": "authority", "status": "SCHEMA_READY" },
+      { "key": "issued_date", "competitorType": "string", "ourKey": "issuedDate", "status": "SCHEMA_READY" }
+    ],
+    "languages[]": [
+      { "key": "language", "competitorType": "string", "ourKey": "name", "status": "SCHEMA_READY" },
+      { "key": "proficiency", "competitorType": "string", "ourKey": "proficiency", "status": "SCHEMA_READY" }
+    ]
+  }
+}

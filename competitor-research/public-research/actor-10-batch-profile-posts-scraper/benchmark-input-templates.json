@@ -1,0 +1,55 @@
+{
+  "buildNumber": "0.1.59",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "10-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}",
+          "{{profile_b_url}}"
+        ],
+        "limit": 1
+      },
+      "goal": "Small positive smoke test against the authorized reference. Measure per-profile cap, identifier isolation, duplicate suppression, and linkage to each consenting profile.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 1
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "10-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 1,
+        "total_posts": 2
+      },
+      "goal": "Check automatic pagination and total_posts precedence using two approved posts from one consenting profile.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "10-A",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "usernames": [],
+    "limit": 1
+  }
+}

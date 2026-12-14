@@ -1,0 +1,62 @@
+{
+  "buildNumber": "0.1.28",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "17-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "post_urls": [
+          "{{post_a_url}}"
+        ],
+        "page_number": 1,
+        "limit": 2,
+        "reaction_type": "ALL"
+      },
+      "goal": "Small positive smoke test against the authorized reference. Verify known reaction type and permitted reactor representation using a controlled test post.",
+      "scopeNote": "Use an owned test post interacted with only by consenting participants.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "post_urls": [
+          "{{post_a_url}}"
+        ],
+        "page_number": 1,
+        "limit": 1,
+        "reaction_type": "ALL"
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "17-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "post_urls": [
+          "{{post_a_url}}"
+        ],
+        "page_number": 1,
+        "limit": 1,
+        "reaction_type": "LIKE"
+      },
+      "goal": "Compare ALL and LIKE on a controlled owned post with authorized reactors.",
+      "scopeNote": "Use an owned test post interacted with only by consenting participants.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "17-A",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "post_urls": [
+      "{{post_a_url}}"
+    ],
+    "reaction_type": "UNSUPPORTED",
+    "limit": 1
+  }
+}

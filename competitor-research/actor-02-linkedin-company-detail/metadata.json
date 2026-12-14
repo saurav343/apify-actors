@@ -1,0 +1,279 @@
+{
+  "serialNumber": 2,
+  "priority": "P1.2",
+  "deadline": "2026-12-10",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Company Detail Scraper for LinkedIn (No Cookies)",
+  "sheetDescription": "Retrieves company details such as industry, locations, employee count and overview. Used for company and market research.",
+  "slug": "linkedin-company-detail",
+  "apifyIdentifier": "apimaestro/linkedin-company-detail",
+  "actorId": "ipHw77V2NMJPy8sbS",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-company-detail",
+  "title": "Company Detail Scraper for LinkedIn (No Cookies)",
+  "seoTitle": "LinkedIn Company Details Scraper \u2013 No Login Required",
+  "description": "Extract detailed LinkedIn company data instantly. Get company overview, employee count, locations, funding info, and more. Perfect for market research, lead generation, and competitor analysis. Clean, structured data ready for your business needs.",
+  "seoDescription": "Extract rich LinkedIn company profile data instantly without login. Get overview, industry, employee count, locations, and more for market research, lead generation, and competitive analysis.",
+  "categories": [
+    "AUTOMATION",
+    "JOBS",
+    "SOCIAL_MEDIA"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2024-11-24T17:21:21.955Z",
+  "modifiedAt": "2026-12-02T23:26:20.953Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "aOOSKKf3g2NZF8xKz",
+      "finishedAt": "2026-12-02T23:26:15.419Z",
+      "buildNumberInt": 100053,
+      "buildNumber": "0.1.53"
+    }
+  },
+  "defaultBuild": {
+    "id": "aOOSKKf3g2NZF8xKz",
+    "buildNumber": "0.1.53",
+    "finishedAt": "2026-12-02T23:26:15.419Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 512,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 53,
+    "totalRuns": 5460936,
+    "totalUsers": 9217,
+    "totalUsers7Days": 452,
+    "totalUsers30Days": 737,
+    "totalUsers90Days": 1095,
+    "lastRunStartedAt": "2026-12-10T11:27:36.728Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 34,
+      "FAILED": 1,
+      "SUCCEEDED": 212337,
+      "TIMED-OUT": 38,
+      "TOTAL": 212410
+    },
+    "actorReviewCount": 23,
+    "actorReviewRating": 2.958792267756778,
+    "bookmarkCount": 171
+  },
+  "storeSummary": {
+    "id": "ipHw77V2NMJPy8sbS",
+    "title": "Company Detail Scraper for LinkedIn (No Cookies)",
+    "name": "linkedin-company-detail",
+    "username": "apimaestro",
+    "description": "Extract detailed LinkedIn company data instantly. Get company overview, employee count, locations, funding info, and more. Perfect for market research, lead generation, and competitor analysis. Clean, structured data ready for your business needs.",
+    "pictureUrl": "https://images.apifyusercontent.com/l9k1txGUONni8EGd_jYsg0neonLoVVNN9um1iRTMWLc/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItaXBIdzc3VjJOTUpQeThzYlMtaEFFYWhQaXhQai1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "RESEARCH_MARKETS_AND_COMPETITORS",
+      "PROFILE_COMPANIES_AND_DUE_DILIGENCE",
+      "ENRICH_COMPANY_PROFILES",
+      "SOCIAL_MEDIA",
+      "B2B_AND_COMPANY_DATA",
+      "LINKEDIN",
+      "COMPANY_DATA",
+      "PLACES",
+      "RUN"
+    ],
+    "readmeSummary": "## LinkedIn Company Detail Scraper\n\nA web-scraping Actor that extracts structured company profiles from LinkedIn company pages, producing keyword-rich company metadata such as company overview and description, website, industry classifications, specialties, employee and follower statistics, office locations (including headquarters), media assets (logo and cover images), funding details, and verification status. The Actor operates by scraping LinkedIn company pages without requiring a LinkedIn account, supports bulk/batch extraction of multiple company identifiers in a single run (up to 1000 companies), and outputs structured data suitable for company profiling, market intelligence, competitor analysis, lead enrichment, industry taxonomy, location mapping, and branding/funding research.\n\n## Use cases\n\n- Company profiling and enrichment for CRM or data warehouses  \n- Market research and competitor analysis by extracting industry, specialties, and statistics  \n- Recruiting and headcount analysis using employee count and follower metrics  \n- Geographic office mapping and location aggregation (headquarters and other locations)  \n- Industry classification and taxonomy building from reported industries and specialties  \n- Branding and media collection by scraping logos and cover images  \n- Funding and verification status checks for due diligence  \n- Bulk extraction and aggregation of company data across up to 1000 identifiers per run",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 9218,
+      "totalRuns": 5460342,
+      "totalUsers7Days": 453,
+      "totalUsers30Days": 738,
+      "totalUsers90Days": 1096,
+      "actorReviewRating": 2.9587922677567775,
+      "actorReviewCount": 23
+    },
+    "url": "https://apify.com/apimaestro/linkedin-company-detail"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 2.9587922677567775,
+      "reviewsCount": 23,
+      "ratingStats": {
+        "1": 3,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 20
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## LinkedIn Company Detail Scraper\n\nA web-scraping Actor that extracts structured company profiles from LinkedIn company pages, producing keyword-rich company metadata such as company overview and description, website, industry classifications, specialties, employee and follower statistics, office locations (including headquarters), media assets (logo and cover images), funding details, and verification status. The Actor operates by scraping LinkedIn company pages without requiring a LinkedIn account, supports bulk/batch extraction of multiple company identifiers in a single run (up to 1000 companies), and outputs structured data suitable for company profiling, market intelligence, competitor analysis, lead enrichment, industry taxonomy, location mapping, and branding/funding research.\n\n## Use cases\n\n- Company profiling and enrichment for CRM or data warehouses  \n- Market research and competitor analysis by extracting industry, specialties, and statistics  \n- Recruiting and headcount analysis using employee count and follower metrics  \n- Geographic office mapping and location aggregation (headquarters and other locations)  \n- Industry classification and taxonomy building from reported industries and specialties  \n- Branding and media collection by scraping logos and cover images  \n- Funding and verification status checks for due diligence  \n- Bulk extraction and aggregation of company data across up to 1000 identifiers per run",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "reasonForChange": "The actor has been running in test phase to ensure reliability and gather user feedback. To maintain high-quality service and ensure stable operation, we need to monetize it to at least cover the operational costs (proxies,servers, maintenance...)",
+      "startedAt": "2025-02-21T14:35:25.340Z",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "runs",
+      "createdAt": "2025-02-07T14:36:12.210Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutFutureChangeAt": "2025-02-07T14:36:32.670Z",
+      "notifiedAboutChangeAt": "2025-02-21T22:09:19.368Z"
+    },
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "reasonForChange": "Changing the unit name",
+      "unitName": "result",
+      "pricePerUnitUsd": 0.005,
+      "minimalMaxTotalChargeUsd": null,
+      "createdAt": "2025-03-21T12:50:58.879Z",
+      "startedAt": "2025-03-21T12:50:58.879Z",
+      "apifyMarginPercentage": 0.2
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-20T12:19:41.611Z",
+      "startedAt": "2026-01-20T12:19:41.611Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T08:16:30.057Z",
+      "createdAt": "2026-11-02T08:16:30.831Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T08:30:26.819Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T08:16:30.057Z",
+    "createdAt": "2026-11-02T08:16:30.831Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T08:30:26.819Z"
+  }
+}

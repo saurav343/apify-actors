@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 5,
+  "priority": "P2.1",
+  "trackingTitle": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+  "trackingSummary": "Retrieves details for multiple LinkedIn profiles in one run. Used for batch professional profile research and data enrichment.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "GOvL4O4RwFqsdIqXF",
+  "publisher": "apimaestro",
+  "slug": "linkedin-profile-batch-scraper-no-cookies-required",
+  "title": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+  "description": "(no cookies need) Extract In Bulk  comprehensive LinkedIn profile data including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "4bRBnxPvwTGPK1JTv",
+  "buildNumber": "0.1.138",
+  "buildFinishedAt": "2026-12-02T23:36:23.295Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-batch-scraper-no-cookies-required",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-batch-scraper-no-cookies-required/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/4bRBnxPvwTGPK1JTv/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.375372128102551,
+    "ratingsTotal": 15,
+    "issuesTotal": 21,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README output descriptions"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

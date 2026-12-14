@@ -1,0 +1,68 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 10,
+  "priority": "P3.2",
+  "trackingTitle": "Mass Profile Posts Scraper for LinkedIn | No Cookies",
+  "trackingSummary": "Collects posts from multiple LinkedIn profiles in one run. Used for bulk content research and comparative analysis.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "r4oNX7IHlW4RQAjKP",
+  "publisher": "apimaestro",
+  "slug": "linkedin-batch-profile-posts-scraper",
+  "title": "Mass Profile Posts Scraper for LinkedIn | No Cookies",
+  "description": "Scrape in Batch LinkedIn posts from LinkedIn profiles including post content, reactions, comments count, and media attachments",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "89SlTvj7XoTNunO3m",
+  "buildNumber": "0.1.59",
+  "buildFinishedAt": "2026-12-02T23:24:56.779Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-batch-profile-posts-scraper",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-batch-profile-posts-scraper/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/89SlTvj7XoTNunO3m/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.9787955503505525,
+    "ratingsTotal": 13,
+    "issuesTotal": 9,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "README JSON illustration"
+  },
+  "benchmarkStatus": "PENDING_AUTHORIZED_FIXTURE"
+}

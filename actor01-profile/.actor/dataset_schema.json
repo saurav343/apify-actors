@@ -1,0 +1,60 @@
+{
+    "actorSpecification": 1,
+    "title": "LinkedIn Profile Dataset Schema",
+    "fields": {
+        "type": "object",
+        "properties": {
+            "input": { "type": "string", "title": "Original Input" },
+            "identifierType": { "type": "string", "title": "Identifier Type" },
+            "username": { "type": "string", "title": "Normalized Username / ID" },
+            "urn": { "type": ["string", "null"], "title": "Member URN" },
+            "profileUrl": { "type": ["string", "null"], "title": "Canonical Profile URL" },
+            "firstName": { "type": ["string", "null"], "title": "First Name" },
+            "lastName": { "type": ["string", "null"], "title": "Last Name" },
+            "fullName": { "type": ["string", "null"], "title": "Full Name" },
+            "headline": { "type": ["string", "null"], "title": "Headline" },
+            "about": { "type": ["string", "null"], "title": "About / Summary" },
+            "location": { "type": ["string", "null"], "title": "Location" },
+            "profilePicture": { "type": ["string", "null"], "title": "Profile Picture URL" },
+            "email": { "type": ["string", "null"], "title": "Consented Email" },
+            "experience": { "type": "array", "title": "Experience" },
+            "education": { "type": "array", "title": "Education" },
+            "skills": { "type": "array", "title": "Skills" },
+            "certifications": { "type": "array", "title": "Certifications" },
+            "languages": { "type": "array", "title": "Languages" },
+            "source": { "type": "string", "title": "Data Source" },
+            "status": { "type": "string", "title": "Extraction Status" },
+            "extractedAt": { "type": "string", "title": "Extraction Timestamp (UTC)" }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Profile Overview",
+            "transformation": {
+                "fields": [
+                    "username",
+                    "fullName",
+                    "headline",
+                    "location",
+                    "email",
+                    "profileUrl",
+                    "source",
+                    "status"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "username": { "label": "Identifier", "format": "text" },
+                    "fullName": { "label": "Full Name", "format": "text" },
+                    "headline": { "label": "Headline", "format": "text" },
+                    "location": { "label": "Location", "format": "text" },
+                    "email": { "label": "Email", "format": "text" },
+                    "profileUrl": { "label": "Profile URL", "format": "link" },
+                    "source": { "label": "Source", "format": "text" },
+                    "status": { "label": "Status", "format": "text" }
+                }
+            }
+        }
+    }
+}

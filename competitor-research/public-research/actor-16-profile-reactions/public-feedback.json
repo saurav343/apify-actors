@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.999999999999999,
+    "ratingsTotal": 6,
+    "visibleWrittenCardsOnFirstPage": 2,
+    "summary": "Written feedback praises results while one review describes the output as expensive.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-reactions/reviews"
+  },
+  "issues": {
+    "total": 12,
+    "open": 0,
+    "closed": 12,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-reactions/issues/it-charges-for-100-r-FxHUSlkDIhBuk2vyo",
+      "https://apify.com/apimaestro/linkedin-profile-reactions/issues/every-request-return-dnCP72kro8LrX1aOe",
+      "https://apify.com/apimaestro/linkedin-profile-reactions/issues/filtering-by-date-z9uZX9odEpdTSAhW9"
+    ],
+    "summary": "Public reports flag billing at low limits, upstream failures and a request for date filters.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-reactions/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

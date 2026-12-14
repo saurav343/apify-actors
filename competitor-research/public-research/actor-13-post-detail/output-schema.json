@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "README JSON illustrates a post object with IDs, timestamps, media and engagement.",
+  "documentationEvidence": "README JSON illustration",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-post-detail/builds/default",
+    "https://api.apify.com/v2/actor-builds/Vnc8oyfkDI2bSveKQ/openapi.json",
+    "https://apify.com/apimaestro/linkedin-post-detail"
+  ]
+}

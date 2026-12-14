@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.936990062949786,
+    "ratingsTotal": 4,
+    "visibleWrittenCardsOnFirstPage": 3,
+    "summary": "Initial written reviews include both successful and unsuccessful experiences.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-search-scraper/reviews"
+  },
+  "issues": {
+    "total": 10,
+    "open": 0,
+    "closed": 10,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues/cant-take-big-number-xO44Imb4OwBoozf6k",
+      "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues/all-runs-giving-no-r-WEExo5jSwu8tjwxpw",
+      "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues/actor-stuck-after-se-3OmKdKHm0NR3RK30W"
+    ],
+    "summary": "Reports include no results, stalled runs, and a limit below the requested volume.",
+    "url": "https://apify.com/apimaestro/linkedin-profile-search-scraper/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

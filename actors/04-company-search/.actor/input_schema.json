@@ -1,0 +1,83 @@
+{
+  "title": "Scoped Company Search",
+  "description": "Search authorized companies by keyword and filter by location, industry or employee count range.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "keyword": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Keyword",
+      "description": "Keyword or phrase to match against the supplied records.",
+      "minLength": 1
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "title": "Page number",
+      "description": "Page number to apply to the supplied companies.",
+      "default": 1
+    },
+    "location_ids": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Location ids",
+      "description": "Location ids to apply to the supplied companies."
+    },
+    "industry_ids": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Industry ids",
+      "description": "Industry ids to apply to the supplied companies."
+    },
+    "company_sizes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1-10 employees",
+          "11-50 employees",
+          "51-200 employees",
+          "201-500 employees",
+          "501-1000 employees",
+          "1001-5000 employees",
+          "5001-10,000 employees",
+          "10,001+ employees"
+        ]
+      },
+      "editor": "select",
+      "title": "Company sizes",
+      "description": "Select employee count ranges to match."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "editor": "number",
+      "title": "Limit",
+      "description": "Limit to apply to the supplied companies.",
+      "default": 50
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the companies collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": [
+    "keyword"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Company Posts Batch Scraper",
+  "description": "Extract recent posts from multiple LinkedIn company pages (up to 1000) in a single run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "company_names": {
+      "title": "Company Names or Urls",
+      "type": "array",
+      "description": "List of LinkedIn company names. You can use either:\n- Company names (e.g., 'microsoft', 'google')\n- Company page URLs (e.g., 'https://www.linkedin.com/company/microsoft')\n- Comma-separated values will be split automatically",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "prefill": [
+        "microsoft",
+        "google",
+        "https://www.linkedin.com/company/meta/"
+      ]
+    },
+    "limit": {
+      "title": "Result limit per company",
+      "type": "integer",
+      "description": "Limit the number of posts returned per company (1-100)",
+      "default": 100,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "sectionCaption": "Advanced options"
+    }
+  },
+  "required": [
+    "company_names"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-post-reshares",
+  "title": "Scoped Post Reshares",
+  "description": "Return supplied reshares attributed to requested original posts with per-post pagination.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

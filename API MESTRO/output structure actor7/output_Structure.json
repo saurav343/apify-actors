@@ -1,0 +1,30 @@
+{},
+"reactions": [
+    {
+        "action": "...",
+        "text": "...",
+        "author": {
+            "firstName": "...",
+            "lastName": "..",
+            "headline": "...",
+            "profile_url": "...": ,
+            "profile_picture": "..."
+        },
+        "post_stats": {
+            "totalReactionCount": 1177,
+            "like": 884,
+            "appreciation": 3,
+            "empathy": 103,
+            "interest": 22,
+            "praise": 165,
+            "comments": 54,
+            "reposts": 61
+        },
+        "timestamps": {
+            "relative": "5d"
+        },
+    ],
+    "metadata": {
+        "pagination_token": "dXJuOmxpOmFj..."
+    }
+}

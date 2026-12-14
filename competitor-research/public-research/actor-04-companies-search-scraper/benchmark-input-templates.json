@@ -1,0 +1,54 @@
+{
+  "buildNumber": "0.1.14",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "04-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "keyword": "{{company_search_phrase}}",
+        "location_ids": "{{company_location_id}}",
+        "page_number": 1,
+        "limit": 2
+      },
+      "goal": "Small positive smoke test against the authorized reference. Compare result membership and filter values against the authorized company set. Check page progression and dedupe by organization ID.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "keyword": "{{company_search_phrase}}",
+        "location_ids": "{{company_location_id}}",
+        "page_number": 1,
+        "limit": 1
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "04-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "keyword": "{{company_search_phrase}}",
+        "location_ids": "{{company_location_id}}",
+        "page_number": 2,
+        "limit": 1
+      },
+      "goal": "Use only an approved narrow query. Compare page 2 identity, rank, and end-of-results behavior with page 1.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.005,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "04-A",
+      "paginationObservation": "Record both requested limits. Changes in page size can change offsets or overlap and cannot establish a pagination defect on their own.",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "keyword": "{{company_search_phrase}}",
+    "page_number": 0
+  }
+}

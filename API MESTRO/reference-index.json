@@ -1,0 +1,1083 @@
+{
+  "generated": "node scripts/verify-actor-references.ts",
+  "summary": {
+    "folders": 20,
+    "filesPresent": 40,
+    "nonemptyFiles": 32,
+    "emptyFiles": 8,
+    "missingFiles": 0,
+    "malformedJson": 8,
+    "parsedJson": 8,
+    "readablePairs": 8,
+    "matchedActors": 20,
+    "reorderedMappings": 18
+  },
+  "actors": [
+    {
+      "number": 1,
+      "id": "01-profile-detail",
+      "actorName": "scoped-profile-detail",
+      "title": "Scoped Profile Details",
+      "competitorId": "apimaestro/linkedin-profile-detail",
+      "competitorStoreId": "VhxlqQXRwhW8H5hNV",
+      "competitorTitle": "Profile Details Scraper for LinkedIn + EMAIL (No Cookies)",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-detail",
+      "referenceFolder": "API MESTRO/output structure actor2",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor2/readme.md",
+        "bytes": 1076,
+        "sha256": "6c6d983c4d8e3b1c8fe1489d191a4f46564ff6dc8b39c4a2ef1e4eafa43b850a",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor2/output_Structure.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor2/readme.md",
+        "matchedLines": 12,
+        "runnerUpLines": 3
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-01-profile-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-01-profile-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-01-profile-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-01-profile-detail/analysis.md",
+        "historicalComparison": "test-results/profile-audit/field-comparison.json"
+      },
+      "implementation": "actors/01-profile-detail/actor.ts",
+      "handler": "packages/domains/src/profiles.ts",
+      "inputSchema": "actors/01-profile-detail/.actor/input_schema.json",
+      "outputSchema": "actors/01-profile-detail/.actor/dataset_schema.json",
+      "storageOutput": "actors/01-profile-detail/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/profiles.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "The README uses a /company/ URL example for a member lookup. The local Actor accepts the documented member identifier.",
+        "Live field accuracy and unpublished fields require a permitted source. Email discovery remains disabled."
+      ]
+    },
+    {
+      "number": 2,
+      "id": "02-company-detail",
+      "actorName": "scoped-company-detail",
+      "title": "Scoped Company Details",
+      "competitorId": "apimaestro/linkedin-company-detail",
+      "competitorStoreId": "ipHw77V2NMJPy8sbS",
+      "competitorTitle": "Company Detail Scraper for LinkedIn (No Cookies)",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-company-detail",
+      "referenceFolder": "API MESTRO/output structure actor12",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor12/readme.md",
+        "bytes": 1585,
+        "sha256": "4e91a32ef2d0e308afa756c1a773669bf81447a9bb20155e897dd26042d155e8",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor12/output_Structure.json",
+        "bytes": 619,
+        "sha256": "1e323d05b94e93334d104ae35b7f18f173300e977d2a66ed99dedb5c70a4b4b2",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor12/readme.md",
+        "matchedLines": 13,
+        "runnerUpLines": 3
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-02-company-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-02-company-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-02-company-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-02-company-detail/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/02-company-detail/actor.ts",
+      "handler": "packages/domains/src/companies.ts",
+      "inputSchema": "actors/02-company-detail/.actor/input_schema.json",
+      "outputSchema": "actors/02-company-detail/.actor/dataset_schema.json",
+      "storageOutput": "actors/02-company-detail/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/companies.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "03-profile-search",
+      "actorName": "scoped-profile-search",
+      "title": "Scoped Profile Search",
+      "competitorId": "apimaestro/linkedin-profile-search-scraper",
+      "competitorStoreId": "pIyH7237rHZBxoO7q",
+      "competitorTitle": "Profile Search Scraper for LinkedIn + EMAIL (No Cookies)",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-search-scraper",
+      "referenceFolder": "API MESTRO/output structure actor17",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor17/readme.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor17/output_Structure.json",
+        "bytes": 1591,
+        "sha256": "5c08acd308d3a9c87665d38c57c6738f6e59664660e97509728f915ad880e869",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor17/output_Structure.json",
+        "matchedLines": 18,
+        "runnerUpLines": 3
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-03-profile-search-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-03-profile-search-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-03-profile-search-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-03-profile-search-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/03-profile-search/actor.ts",
+      "handler": "packages/domains/src/profiles.ts",
+      "inputSchema": "actors/03-profile-search/.actor/input_schema.json",
+      "outputSchema": "actors/03-profile-search/.actor/dataset_schema.json",
+      "storageOutput": "actors/03-profile-search/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/profiles.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "Competitor ranking and live query recall remain unmeasured. Email discovery remains disabled."
+      ]
+    },
+    {
+      "number": 4,
+      "id": "04-company-search",
+      "actorName": "scoped-company-search",
+      "title": "Scoped Company Search",
+      "competitorId": "apimaestro/linkedin-companies-search-scraper",
+      "competitorStoreId": "QwLfX9hYQXhA84LY3",
+      "competitorTitle": "Companies Search Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-companies-search-scraper",
+      "referenceFolder": "API MESTRO/output structure actor18",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor18/readme.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor18/output_Structure.json",
+        "bytes": 2817,
+        "sha256": "56d7df148dc3268af6076a7bf9480b17cfa9d0b1fe58e0ee0dcc4c8073b5f1a1",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor18/output_Structure.json",
+        "matchedLines": 20,
+        "runnerUpLines": 2
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-04-companies-search-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-04-companies-search-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-04-companies-search-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-04-companies-search-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/04-company-search/actor.ts",
+      "handler": "packages/domains/src/companies.ts",
+      "inputSchema": "actors/04-company-search/.actor/input_schema.json",
+      "outputSchema": "actors/04-company-search/.actor/dataset_schema.json",
+      "storageOutput": "actors/04-company-search/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/companies.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "05-profile-batch",
+      "actorName": "scoped-profile-batch",
+      "title": "Scoped Profile Batch",
+      "competitorId": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+      "competitorStoreId": "GOvL4O4RwFqsdIqXF",
+      "competitorTitle": "Profile Details Batch Scraper for LinkedIn + EMAIL (No Cookies)",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+      "referenceFolder": "API MESTRO/output structure actor6",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor6/readme.md",
+        "bytes": 2212,
+        "sha256": "85cc1a910c132437322fbf5aed75d590c3f50a22c6d0e19c8ab067b909b06aa0",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor6/output_Structure.json",
+        "bytes": 790,
+        "sha256": "7b41969e64240d0724be5a0273e38772c96c1e0fb3ef7b707a423e14c56df241",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor6/readme.md",
+        "matchedLines": 13,
+        "runnerUpLines": 3
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/README.md",
+        "inputSchema": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-05-profile-batch-scraper-no-cookies-required/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/05-profile-batch/actor.ts",
+      "handler": "packages/domains/src/profiles.ts",
+      "inputSchema": "actors/05-profile-batch/.actor/input_schema.json",
+      "outputSchema": "actors/05-profile-batch/.actor/dataset_schema.json",
+      "storageOutput": "actors/05-profile-batch/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/profiles.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence",
+        "The README uses a 100-profile example and states a 1,000-profile maximum. The captured input schema sets the maximum to 1,000.",
+        "Competitor failures and per-profile envelopes remain unmeasured. Email discovery remains disabled."
+      ]
+    },
+    {
+      "number": 6,
+      "id": "06-profile-full-sections",
+      "actorName": "scoped-profile-full-sections",
+      "title": "Scoped Profile Sections",
+      "competitorId": "apimaestro/linkedin-profile-full-sections-scraper",
+      "competitorStoreId": "5fajYOBUfeb6fgKlB",
+      "competitorTitle": "Profile Full Sections Scraper for LinkedIn + EMAIL | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper",
+      "referenceFolder": "API MESTRO/output structure actor9",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor9/readme.md",
+        "bytes": 1623,
+        "sha256": "c35ad5b773ace184d085d990048a1d0c439363e43344f40ed8134c0b42bac00b",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor9/output_Structure.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor9/readme.md",
+        "matchedLines": 18,
+        "runnerUpLines": 4
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-06-profile-full-sections-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-06-profile-full-sections-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-06-profile-full-sections-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-06-profile-full-sections-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/06-profile-full-sections/actor.ts",
+      "handler": "packages/domains/src/profiles.ts",
+      "inputSchema": "actors/06-profile-full-sections/.actor/input_schema.json",
+      "outputSchema": "actors/06-profile-full-sections/.actor/dataset_schema.json",
+      "storageOutput": "actors/06-profile-full-sections/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/profiles.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "Localization uses supplied translations. Live locales, field completeness and email discovery are unavailable."
+      ]
+    },
+    {
+      "number": 7,
+      "id": "07-company-employees",
+      "actorName": "scoped-company-employees",
+      "title": "Scoped Company Employee Lookup",
+      "competitorId": "apimaestro/linkedin-company-employees-scraper-no-cookies",
+      "competitorStoreId": "cIdqlEvw6afc1do1p",
+      "competitorTitle": "Company Employees Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-company-employees-scraper-no-cookies",
+      "referenceFolder": "API MESTRO/output structure actor14",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor14/readme.md",
+        "bytes": 1071,
+        "sha256": "c12a8922d7fe669142a0f7b6b5db8d83db533aa1a8bc51e80e45e2994326f093",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor14/output_Structure.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor14/readme.md",
+        "matchedLines": 11,
+        "runnerUpLines": 4
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-07-company-employees-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/07-company-employees/actor.ts",
+      "handler": "packages/domains/src/companies.ts",
+      "inputSchema": "actors/07-company-employees/.actor/input_schema.json",
+      "outputSchema": "actors/07-company-employees/.actor/dataset_schema.json",
+      "storageOutput": "actors/07-company-employees/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/companies.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "08-company-posts-batch",
+      "actorName": "scoped-company-posts-batch",
+      "title": "Scoped Company Post Batch",
+      "competitorId": "apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+      "competitorStoreId": "eUv8d0ndjClMLtT1B",
+      "competitorTitle": "Company Posts Batch Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-company-posts-batch-scraper-no-cookies",
+      "referenceFolder": "API MESTRO/output structure actor16",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor16/readme.md",
+        "bytes": 1852,
+        "sha256": "d6cea25a4c2046e948b1a095d96f5ec717dc573ee0da750d5a8e268a82f005e7",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor16/output_Structure.json",
+        "bytes": 1854,
+        "sha256": "8248f897d602a7121a0a79820ee6c16b8165f3332ab0aeec90db801ed4155680",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor16/readme.md",
+        "matchedLines": 23,
+        "runnerUpLines": 5
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-08-company-posts-batch-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/08-company-posts-batch/actor.ts",
+      "handler": "packages/domains/src/posts.ts",
+      "inputSchema": "actors/08-company-posts-batch/.actor/input_schema.json",
+      "outputSchema": "actors/08-company-posts-batch/.actor/dataset_schema.json",
+      "storageOutput": "actors/08-company-posts-batch/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/posts.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "09-profile-posts",
+      "actorName": "scoped-profile-posts",
+      "title": "Scoped Profile Posts",
+      "competitorId": "apimaestro/linkedin-profile-posts",
+      "competitorStoreId": "LQQIXN9Othf8f7R5n",
+      "competitorTitle": "Profile Posts Scraper for LinkedIn [No Cookies]",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-posts",
+      "referenceFolder": "API MESTRO/output structure actor1",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor1/readme.md",
+        "bytes": 9781,
+        "sha256": "e2b10f148ef6e54e85c95e7a1e5d54d1321d215783cb1885dc5eb30fb5fa984d",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor1/output_Structure.json",
+        "bytes": 10489,
+        "sha256": "8faf6fc0409d8c6d87b023c41e1e12b0d9afaa045737b0d06b67a93cf45f5011",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor1/readme.md",
+        "matchedLines": 18,
+        "runnerUpLines": 6
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-09-profile-posts/README.md",
+        "inputSchema": "competitor-research/public-research/actor-09-profile-posts/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-09-profile-posts/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-09-profile-posts/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/09-profile-posts/actor.ts",
+      "handler": "packages/domains/src/posts.ts",
+      "inputSchema": "actors/09-profile-posts/.actor/input_schema.json",
+      "outputSchema": "actors/09-profile-posts/.actor/dataset_schema.json",
+      "storageOutput": "actors/09-profile-posts/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/posts.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence",
+        "Continuation tokens are generated for the local corpus. Competitor cursor interoperability remains unverified."
+      ]
+    },
+    {
+      "number": 10,
+      "id": "10-mass-profile-posts",
+      "actorName": "scoped-mass-profile-posts",
+      "title": "Scoped Profile Post Batch",
+      "competitorId": "apimaestro/linkedin-batch-profile-posts-scraper",
+      "competitorStoreId": "r4oNX7IHlW4RQAjKP",
+      "competitorTitle": "Mass Profile Posts Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-batch-profile-posts-scraper",
+      "referenceFolder": "API MESTRO/output structure actor3",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor3/readme.md",
+        "bytes": 1949,
+        "sha256": "fe18358cb72dfcb579c5c4352201ea61ef9706c6b920fadbf4b4329c703bf105",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor3/output_Structure.json",
+        "bytes": 1054,
+        "sha256": "daea55c63f1ce00e2450ff462564e92309a99a2bc2019ac3fbdd69ff9f4884ba",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor3/readme.md",
+        "matchedLines": 14,
+        "runnerUpLines": 7
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/README.md",
+        "inputSchema": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-10-batch-profile-posts-scraper/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/10-mass-profile-posts/actor.ts",
+      "handler": "packages/domains/src/posts.ts",
+      "inputSchema": "actors/10-mass-profile-posts/.actor/input_schema.json",
+      "outputSchema": "actors/10-mass-profile-posts/.actor/dataset_schema.json",
+      "storageOutput": "actors/10-mass-profile-posts/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/posts.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence",
+        "The batch token represents a local continuation when more supplied records exist. Actor 09 can resume that profile with the same source and limit. The upstream cursor contract remains unknown."
+      ]
+    },
+    {
+      "number": 11,
+      "id": "11-posts-search",
+      "actorName": "scoped-posts-search",
+      "title": "Scoped Post Search",
+      "competitorId": "apimaestro/linkedin-posts-search-scraper-no-cookies",
+      "competitorStoreId": "5QnEH5N71IK2mFLrP",
+      "competitorTitle": "Posts Search Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies",
+      "referenceFolder": "API MESTRO/output structure actor4",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor4/readme.md",
+        "bytes": 3257,
+        "sha256": "7cc219afed513bcf986a9a7857dfe910de4038566e7c9f0a733a590846f63b0f",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor4/output_Structure.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor4/readme.md",
+        "matchedLines": 19,
+        "runnerUpLines": 4
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-11-posts-search-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/11-posts-search/actor.ts",
+      "handler": "packages/domains/src/posts.ts",
+      "inputSchema": "actors/11-posts-search/.actor/input_schema.json",
+      "outputSchema": "actors/11-posts-search/.actor/dataset_schema.json",
+      "storageOutput": "actors/11-posts-search/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/posts.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "12-company-posts",
+      "actorName": "scoped-company-posts",
+      "title": "Scoped Company Posts",
+      "competitorId": "apimaestro/linkedin-company-posts",
+      "competitorStoreId": "mrThmKLmkxJPehxCg",
+      "competitorTitle": "Company Posts Scraper for LinkedIn – No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-company-posts",
+      "referenceFolder": "API MESTRO/output structure actor5",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor5/readme.md",
+        "bytes": 1184,
+        "sha256": "d5cd2792b30b34715582083a8a1b7eb8cb8f56307adfca114d8e6be1a1f04f19",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor5/output_Structure.json",
+        "bytes": 1428,
+        "sha256": "ce7b2c0a6e7921e125d8e9ef2cb05eadc59b181c2b1238b770832d591bd2cef0",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor5/readme.md",
+        "matchedLines": 18,
+        "runnerUpLines": 8
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-12-company-posts/README.md",
+        "inputSchema": "competitor-research/public-research/actor-12-company-posts/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-12-company-posts/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-12-company-posts/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/12-company-posts/actor.ts",
+      "handler": "packages/domains/src/posts.ts",
+      "inputSchema": "actors/12-company-posts/.actor/input_schema.json",
+      "outputSchema": "actors/12-company-posts/.actor/dataset_schema.json",
+      "storageOutput": "actors/12-company-posts/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/posts.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "13-post-detail",
+      "actorName": "scoped-post-detail",
+      "title": "Scoped Post Details",
+      "competitorId": "apimaestro/linkedin-post-detail",
+      "competitorStoreId": "d0DhjXPjkkwm4W5xK",
+      "competitorTitle": "Post Data Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-post-detail",
+      "referenceFolder": "API MESTRO/output structure actor13",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor13/readme.md",
+        "bytes": 2111,
+        "sha256": "17ac3e566c6a7705a6fcd1a8faa5929b24fd16906777c2bfacc2808350c590ef",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor13/output_Structure.json",
+        "bytes": 1112,
+        "sha256": "f817646e7c515e23bddc0ec71c71239dceb021fe5b65f31393c0b926e88f1753",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor13/readme.md",
+        "matchedLines": 15,
+        "runnerUpLines": 2
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-13-post-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-13-post-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-13-post-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-13-post-detail/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/13-post-detail/actor.ts",
+      "handler": "packages/domains/src/posts.ts",
+      "inputSchema": "actors/13-post-detail/.actor/input_schema.json",
+      "outputSchema": "actors/13-post-detail/.actor/dataset_schema.json",
+      "storageOutput": "actors/13-post-detail/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/posts.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "14-jobs-search",
+      "actorName": "scoped-jobs-search",
+      "title": "Scoped Job Search",
+      "competitorId": "apimaestro/linkedin-jobs-scraper-api",
+      "competitorStoreId": "KE649tixwpoRnZtJJ",
+      "competitorTitle": "Jobs Scraper for LinkedIn - No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-jobs-scraper-api",
+      "referenceFolder": "API MESTRO/output structure actor15",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor15/readme.md",
+        "bytes": 2737,
+        "sha256": "d982758af7f519bdb6ac37f429a4d6339d6ddf10e6c0c78afe76d7737aaccdef",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor15/output_Structure.json",
+        "bytes": 2737,
+        "sha256": "e6443fd9e2112033ca9db7495652d2b0ead6efb6b63eb1ccf3a0bb231ddf0e15",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor15/readme.md",
+        "matchedLines": 15,
+        "runnerUpLines": 2
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-14-jobs-scraper-api/README.md",
+        "inputSchema": "competitor-research/public-research/actor-14-jobs-scraper-api/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-14-jobs-scraper-api/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-14-jobs-scraper-api/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/14-jobs-search/actor.ts",
+      "handler": "packages/domains/src/jobs.ts",
+      "inputSchema": "actors/14-jobs-search/.actor/input_schema.json",
+      "outputSchema": "actors/14-jobs-search/.actor/dataset_schema.json",
+      "storageOutput": "actors/14-jobs-search/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/jobs.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "The README illustrates location_id. The captured input calls the field location, and the Actor accepts a location ID in that field."
+      ]
+    },
+    {
+      "number": 15,
+      "id": "15-job-detail",
+      "actorName": "scoped-job-detail",
+      "title": "Scoped Job Details",
+      "competitorId": "apimaestro/linkedin-job-detail",
+      "competitorStoreId": "39xxtfNEwIEQ1hRiM",
+      "competitorTitle": "Job Details Scraper for LinkedIn (No Cookies)",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-job-detail",
+      "referenceFolder": "API MESTRO/output structure actor19",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor19/readme.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor19/output_Structure.json",
+        "bytes": 1923,
+        "sha256": "1c261dfa68c7a11dc52f15ad216e91528019652c27b7a607668b84568e89ccd0",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor19/output_Structure.json",
+        "matchedLines": 12,
+        "runnerUpLines": 2
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-15-job-detail/README.md",
+        "inputSchema": "competitor-research/public-research/actor-15-job-detail/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-15-job-detail/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-15-job-detail/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/15-job-detail/actor.ts",
+      "handler": "packages/domains/src/jobs.ts",
+      "inputSchema": "actors/15-job-detail/.actor/input_schema.json",
+      "outputSchema": "actors/15-job-detail/.actor/dataset_schema.json",
+      "storageOutput": "actors/15-job-detail/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/jobs.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "16-profile-reactions",
+      "actorName": "scoped-profile-reactions",
+      "title": "Scoped Profile Reactions",
+      "competitorId": "apimaestro/linkedin-profile-reactions",
+      "competitorStoreId": "FNhKFjeL8hWQtMeZI",
+      "competitorTitle": "Profile Reactions Scraper for LinkedIn [No Cookies]",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-reactions",
+      "referenceFolder": "API MESTRO/output structure actor7",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor7/readme.md",
+        "bytes": 1971,
+        "sha256": "0a7e94d43b4354f4f747b57b4556d63b70884791f99de4c58751beebf9972bfd",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor7/output_Structure.json",
+        "bytes": 709,
+        "sha256": "0fc16bc5325d5c3183b1e1d40ef9b62d1d542ec679804b5769c3cef24933f5c2",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor7/readme.md",
+        "matchedLines": 12,
+        "runnerUpLines": 5
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-16-profile-reactions/README.md",
+        "inputSchema": "competitor-research/public-research/actor-16-profile-reactions/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-16-profile-reactions/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-16-profile-reactions/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/16-profile-reactions/actor.ts",
+      "handler": "packages/domains/src/engagement.ts",
+      "inputSchema": "actors/16-profile-reactions/.actor/input_schema.json",
+      "outputSchema": "actors/16-profile-reactions/.actor/dataset_schema.json",
+      "storageOutput": "actors/16-profile-reactions/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/engagement.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "Invalid JSON syntax",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence",
+        "The README also mentions a 100-result maximum. The captured schema allows up to 3,000 per profile.",
+        "The README illustrates metadata.pagination_token. Local output has no upstream cursor to report."
+      ]
+    },
+    {
+      "number": 17,
+      "id": "17-post-reactions",
+      "actorName": "scoped-post-reactions",
+      "title": "Scoped Post Reactions",
+      "competitorId": "apimaestro/linkedin-post-reactions",
+      "competitorStoreId": "J9UfswnR3Kae4O6vm",
+      "competitorTitle": "Post Reactions Scraper for LinkedIn",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-post-reactions",
+      "referenceFolder": "API MESTRO/output structure actor8",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor8/readme.md",
+        "bytes": 2781,
+        "sha256": "ad855b10859042d9402fe60198c2f71c147f15d939e1fec3d49dec072b4474ae",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor8/output_Structure.json",
+        "bytes": 1157,
+        "sha256": "470b05bfa83feab2fb950fd261d2b10daf2fede467ea1c78ac3ac0a7b299d9ac",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor8/readme.md",
+        "matchedLines": 23,
+        "runnerUpLines": 9
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-17-post-reactions/README.md",
+        "inputSchema": "competitor-research/public-research/actor-17-post-reactions/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-17-post-reactions/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-17-post-reactions/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/17-post-reactions/actor.ts",
+      "handler": "packages/domains/src/engagement.ts",
+      "inputSchema": "actors/17-post-reactions/.actor/input_schema.json",
+      "outputSchema": "actors/17-post-reactions/.actor/dataset_schema.json",
+      "storageOutput": "actors/17-post-reactions/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/engagement.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence",
+        "The README gives a default limit of 50. The captured schema and our Actor use 100."
+      ]
+    },
+    {
+      "number": 18,
+      "id": "18-profile-comments",
+      "actorName": "scoped-profile-comments",
+      "title": "Scoped Profile Comments",
+      "competitorId": "apimaestro/linkedin-profile-comments",
+      "competitorStoreId": "7TNcROe1C2CQDO3wl",
+      "competitorTitle": "Profile Comments Scraper for LinkedIn [No Cookies]",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-profile-comments",
+      "referenceFolder": "API MESTRO/output structure actor10",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor10/readme.md",
+        "bytes": 1971,
+        "sha256": "888e20c4eb128b15f6daf77ca9984e8bcf61634c3b4e09ff739858aa13111211",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor10/output_Structure.json",
+        "bytes": 1060,
+        "sha256": "89f6ec84b044f7d28db58f9f7e89cacb81690a87ff46f32247c1f57cdeea8644",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor10/readme.md",
+        "matchedLines": 12,
+        "runnerUpLines": 7
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-18-profile-comments/README.md",
+        "inputSchema": "competitor-research/public-research/actor-18-profile-comments/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-18-profile-comments/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-18-profile-comments/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/18-profile-comments/actor.ts",
+      "handler": "packages/domains/src/engagement.ts",
+      "inputSchema": "actors/18-profile-comments/.actor/input_schema.json",
+      "outputSchema": "actors/18-profile-comments/.actor/dataset_schema.json",
+      "storageOutput": "actors/18-profile-comments/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/engagement.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence",
+        "The JSON sample includes metadata.pagination_token. Local output has no upstream cursor to report."
+      ]
+    },
+    {
+      "number": 19,
+      "id": "19-post-engagements",
+      "actorName": "scoped-post-engagements",
+      "title": "Scoped Post Comments and Replies",
+      "competitorId": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "competitorStoreId": "2XnpwxfhSW1fAWElp",
+      "competitorTitle": "Post Comments & Engagements Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+      "referenceFolder": "API MESTRO/output structure actor11",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor11/readme.md",
+        "bytes": 2831,
+        "sha256": "151e2e6e0979967a9fd606d54f01cc0a73346fe164a67de0adde016e3381d7d4",
+        "status": "PRESENT"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor11/output_Structure.json",
+        "bytes": 952,
+        "sha256": "60d63e8a0ef328aaa89f86ca98c2b4f341b8499cb689de0ef2d4afa546f54012",
+        "status": "PARSED"
+      },
+      "referenceOutputKind": "EXAMPLE",
+      "referenceStatus": "READABLE_PAIR",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor11/readme.md",
+        "matchedLines": 23,
+        "runnerUpLines": 3
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/README.md",
+        "inputSchema": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-19-post-comments-replies-engagements-scraper-no-cookies/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/19-post-engagements/actor.ts",
+      "handler": "packages/domains/src/engagement.ts",
+      "inputSchema": "actors/19-post-engagements/.actor/input_schema.json",
+      "outputSchema": "actors/19-post-engagements/.actor/dataset_schema.json",
+      "storageOutput": "actors/19-post-engagements/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/engagement.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts",
+        "packages/core/test/deep-contract.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "No formal output schema in the reference or saved evidence",
+        "Reply nesting uses parent IDs in dataset rows. Live tie-breaking, paging and billable units remain unmeasured."
+      ]
+    },
+    {
+      "number": 20,
+      "id": "20-post-reshares",
+      "actorName": "scoped-post-reshares",
+      "title": "Scoped Post Reshares",
+      "competitorId": "apimaestro/linkedin-post-reshares",
+      "competitorStoreId": "WTiV7eppiChuBc8Xq",
+      "competitorTitle": "Post Reshares/Reposts Scraper for LinkedIn | No Cookies",
+      "competitorUrl": "https://apify.com/apimaestro/linkedin-post-reshares",
+      "referenceFolder": "API MESTRO/output structure actor20",
+      "referenceReadme": {
+        "path": "API MESTRO/output structure actor20/readme.md",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "EMPTY"
+      },
+      "referenceOutputJson": {
+        "path": "API MESTRO/output structure actor20/output_Structure.json",
+        "bytes": 2020,
+        "sha256": "83f027e630e42d022b603ff0561a67eb1dae6330add990b24320641d4c916c4b",
+        "status": "MALFORMED_JSON"
+      },
+      "referenceOutputKind": null,
+      "referenceStatus": "INCOMPLETE",
+      "mappingEvidence": {
+        "path": "API MESTRO/output structure actor20/output_Structure.json",
+        "matchedLines": 23,
+        "runnerUpLines": 7
+      },
+      "savedEvidence": {
+        "readme": "competitor-research/public-research/actor-20-post-reshares/README.md",
+        "inputSchema": "competitor-research/public-research/actor-20-post-reshares/input-schema.json",
+        "outputNote": "competitor-research/public-research/actor-20-post-reshares/output-schema.json",
+        "analysis": "competitor-research/public-research/actor-20-post-reshares/analysis.md",
+        "historicalComparison": null
+      },
+      "implementation": "actors/20-post-reshares/actor.ts",
+      "handler": "packages/domains/src/engagement.ts",
+      "inputSchema": "actors/20-post-reshares/.actor/input_schema.json",
+      "outputSchema": "actors/20-post-reshares/.actor/dataset_schema.json",
+      "storageOutput": "actors/20-post-reshares/.actor/output_schema.json",
+      "tests": [
+        "packages/domains/test/engagement.test.ts",
+        "packages/core/test/portfolio.test.ts",
+        "packages/backend/test/server.test.ts",
+        "Frontend/test/studio.test.ts"
+      ],
+      "knownSpecificationGaps": [
+        "README prose stored as JSON",
+        "Primary README content unavailable",
+        "Primary JSON output example unavailable",
+        "No formal output schema in the reference or saved evidence"
+      ]
+    }
+  ]
+}

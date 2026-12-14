@@ -1,0 +1,19 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": null,
+  "publicContractClues": "Section availability depends on the reference profile and its locale data. No published row shape.",
+  "documentationEvidence": "README section list",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-full-sections-scraper/builds/default",
+    "https://api.apify.com/v2/actor-builds/0z889VP0iYRX5Hk2g/openapi.json",
+    "https://apify.com/apimaestro/linkedin-profile-full-sections-scraper"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 4.9758944512015315,
+    "ratingsTotal": 7,
+    "visibleWrittenCardsOnFirstPage": 3,
+    "summary": "Comments are positive overall with a request for more comments per call.",
+    "url": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies/reviews"
+  },
+  "issues": {
+    "total": 21,
+    "open": 0,
+    "closed": 21,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies/issues/comment-replies-are-uoTvJ2o0BVTHyH7Mw",
+      "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies/issues/question-about-rate-VcQ8kRXig9NSx9yJB",
+      "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies/issues/failed-posts-fc0LIPIRcFZ7f3CSp"
+    ],
+    "summary": "Reports raise missing replies, rate limits and failed posts.",
+    "url": "https://apify.com/apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

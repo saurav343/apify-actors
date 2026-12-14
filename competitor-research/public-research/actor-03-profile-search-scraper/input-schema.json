@@ -1,0 +1,54 @@
+{
+  "title": "LinkedIn Profile Search Scraper",
+  "description": "Search for LinkedIn profiles by name, location, and job title.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "firstname": {
+      "title": "First Name",
+      "type": "string",
+      "description": "First name of the person to search for (e.g., 'John')",
+      "editor": "textfield",
+      "default": ""
+    },
+    "lastname": {
+      "title": "Last Name",
+      "type": "string",
+      "description": "Last name of the person to search for (e.g., 'Smith')",
+      "editor": "textfield",
+      "default": ""
+    },
+    "max_profiles": {
+      "title": "Maximum Profiles",
+      "type": "integer",
+      "description": "Maximum number of profiles to return (default: 100). Set to a larger number (e.g., 5000) to get more results.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Location to filter by - city, state, country, etc. (e.g., 'New York', 'San Francisco', 'London')",
+      "editor": "textfield",
+      "default": "",
+      "sectionCaption": "Search filters"
+    },
+    "current_job_title": {
+      "title": "Current Job Title",
+      "type": "string",
+      "description": "Current job title or role to filter by (e.g., 'Software Engineer', 'Product Manager', 'CEO')",
+      "editor": "textfield",
+      "default": ""
+    },
+    "include_email": {
+      "title": "Include Email Addresses",
+      "type": "boolean",
+      "description": "Whether to search email addresses for found profiles (may take longer)",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": []
+}

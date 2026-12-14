@@ -1,0 +1,67 @@
+{
+  "title": "Scoped Profile Posts",
+  "description": "Read posts associated with an authorized profile, using a page token or requested total.",
+  "type": "object",
+  "schemaVersion": 1,
+  "additionalProperties": false,
+  "properties": {
+    "username": {
+      "type": "string",
+      "editor": "textfield",
+      "title": "Username",
+      "description": "LinkedIn profile URL, username or supported profile identifier.",
+      "minLength": 1
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1,
+      "editor": "number",
+      "title": "Page number",
+      "description": "Page number to apply to the supplied posts.",
+      "default": 1
+    },
+    "pagination_token": {
+      "type": "string",
+      "nullable": true,
+      "editor": "textfield",
+      "title": "Pagination token",
+      "description": "Use null or omit for the first page. For later pages, use the token returned for the same authorized profile and source."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number",
+      "title": "Limit",
+      "description": "Limit to apply to the supplied posts.",
+      "default": 100
+    },
+    "total_posts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "editor": "number",
+      "title": "Total posts",
+      "description": "Maximum total posts requested across local pages for each requested subject."
+    },
+    "sourceData": {
+      "title": "Authorized source records",
+      "type": "object",
+      "editor": "json",
+      "description": "Paste a JSON object containing the posts collection. Include records you are authorized to process.",
+      "additionalProperties": false,
+      "properties": {
+        "posts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 100000
+        }
+      }
+    }
+  },
+  "required": [
+    "username"
+  ]
+}

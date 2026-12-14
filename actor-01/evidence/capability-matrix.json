@@ -1,0 +1,240 @@
+{
+  "actor": "actor-01-linkedin-profile-details",
+  "ourActorId": "T6jTrwGtGhl3b4AxC",
+  "typescriptFollowUp": "audit/capability-matrix.json",
+  "competitorActor": "apimaestro/linkedin-profile-detail",
+  "competitorActorId": "VhxlqQXRwhW8H5hNV",
+  "auditDateUtc": "2026-12-10T11:20:00Z",
+  "policy": "ENGINEERING_STANDARDS.md — Zero False Claims Policy; only VERIFIED receives green.",
+  "summaryCounts": {
+    "VERIFIED": 0,
+    "LIVE_TEST_PASSED": 0,
+    "SYNTHETIC_TEST_PASSED": 14,
+    "PARTIAL": 7,
+    "MISSING": 16,
+    "BLOCKED": 2,
+    "FAILED": 0
+  },
+  "capabilities": [
+    {
+      "id": "CAP-01",
+      "name": "Permitted live arbitrary profile acquisition (no cookies, no paid APIs, no auth bypass)",
+      "status": "BLOCKED",
+      "implementationFile": "actor01-profile/src/sources/registry.py",
+      "function": "resolve_profile_source",
+      "testCaseId": "LIVE-01",
+      "evidencePath": "actor-01/evidence/our-actor/run-log.txt",
+      "apifyRunId": "eMZGHqy8VCf7IbBsp",
+      "knownLimitations": "Under Section 5 constraints (no Bright Data, no paid third-party APIs, no customer cookies/passwords, no bypassing auth/CAPTCHAs, no wrapping API Maestro), LinkedIn self-serve OAuth only returns the authenticated user's own basic profile."
+    },
+    {
+      "id": "CAP-02",
+      "name": "Live authorized email discovery (no cookies, no paid APIs)",
+      "status": "BLOCKED",
+      "implementationFile": "actor01-profile/src/normalizers/profile_normalizer.py",
+      "function": "normalize_profile",
+      "testCaseId": "LIVE-EMAIL-01",
+      "evidencePath": "actor-01/evidence/data-source-feasibility.md",
+      "apifyRunId": null,
+      "knownLimitations": "Authorized email works only for caller-supplied consentedEmail or authenticated OAuth member's email_verified scope. Arbitrary third-party email discovery is blocked without paid B2B enrichment."
+    },
+    {
+      "id": "CAP-03",
+      "name": "Input validation & identifier normalization (username, URL, URN)",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "implementationFile": "actor01-profile/src/validators/profile_identifier.py",
+      "function": "normalize_profile_identifier",
+      "testCaseId": "UNIT-VAL-01..26",
+      "evidencePath": "actor01-profile/tests/test_validators.py",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "Verified in unit tests and synthetic cloud run; live URN resolution is blocked without live data source."
+    },
+    {
+      "id": "CAP-04",
+      "name": "Customer-facing 2-field input compatibility (username, includeEmail)",
+      "status": "PARTIAL",
+      "implementationFile": "actor01-profile/.actor/input_schema.json",
+      "function": "input_schema.properties",
+      "testCaseId": "SCHEMA-01",
+      "evidencePath": "actor-01/evidence/feature-gap-analysis.md",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "Exposes 5 extra internal/MVP fields (dataSource, sourceHtml, consentedEmail, allowFixtureFallback, linkedinAccessToken) beyond the competitor's 2 customer-facing fields."
+    },
+    {
+      "id": "CAP-05",
+      "name": "Output parity — 6 top-level competitor sections (basic_info, experience, education, projects, certifications, languages)",
+      "status": "PARTIAL",
+      "implementationFile": "actor01-profile/src/models/profile.py",
+      "function": "ProfileRecord",
+      "testCaseId": "COMP-DIFF-01",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Uses flat root fields instead of basic_info object; projects section is missing; 16 of 28 basic_info fields missing; nested object schemas differ."
+    },
+    {
+      "id": "CAP-06",
+      "name": "Basic identity fields (fullname, first_name, last_name, headline, profile_picture_url, about, public_identifier, profile_url)",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "implementationFile": "actor01-profile/src/normalizers/profile_normalizer.py",
+      "function": "normalize_profile",
+      "testCaseId": "UNIT-PARSE-01",
+      "evidencePath": "actor-01/evidence/our-actor/output.json",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "Tested only with synthetic HTML/OAuth mocks; camelCase root keys differ from competitor basic_info snake_case."
+    },
+    {
+      "id": "CAP-07",
+      "name": "Structured location object (country, city, full, postal_code, country_code)",
+      "status": "PARTIAL",
+      "implementationFile": "actor01-profile/src/models/profile.py",
+      "function": "ProfileRecord.location",
+      "testCaseId": "COMP-DIFF-LOC",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "Our Actor outputs a single string location; missing structured location object, country_code, and postal_code."
+    },
+    {
+      "id": "CAP-08",
+      "name": "LinkedIn member URN extraction",
+      "status": "PARTIAL",
+      "implementationFile": "actor01-profile/src/validators/profile_identifier.py",
+      "function": "normalize_profile_identifier",
+      "testCaseId": "UNIT-VAL-URN",
+      "evidencePath": "actor-01/evidence/our-actor/output.json",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "Returned null when username slug was supplied because no live lookup resolves slug -> URN."
+    },
+    {
+      "id": "CAP-09",
+      "name": "Background picture URL (background_picture_url)",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-BG",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present in ProfileRecord or parsers."
+    },
+    {
+      "id": "CAP-10",
+      "name": "Profile creation timestamp (created_timestamp)",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-TS",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present in ProfileRecord or parsers."
+    },
+    {
+      "id": "CAP-11",
+      "name": "Follower count, connection count & show_follower_count",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-COUNTS",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present in ProfileRecord or parsers."
+    },
+    {
+      "id": "CAP-12",
+      "name": "Profile badges & flags (open_to_work, is_premium, is_influencer, is_creator, is_top_voice, memorialized, creator_hashtags)",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-FLAGS",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present in ProfileRecord or parsers."
+    },
+    {
+      "id": "CAP-13",
+      "name": "Primary locale (primary_locale)",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-LOCALE",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present in ProfileRecord (OAuth parser maps locale into location/languages only)."
+    },
+    {
+      "id": "CAP-14",
+      "name": "Top education school object (name, urn, url, logo_url)",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-TOPSCHOOL",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present in ProfileRecord or parsers."
+    },
+    {
+      "id": "CAP-15",
+      "name": "Current company & current_company_urn",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-CURRCO",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Not present at basic_info level."
+    },
+    {
+      "id": "CAP-16",
+      "name": "Work experience section (duration, structured start_date/end_date, is_current, skills, skills_url)",
+      "status": "PARTIAL",
+      "implementationFile": "actor01-profile/src/models/profile.py",
+      "function": "ExperienceItem",
+      "testCaseId": "COMP-DIFF-EXP",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "ExperienceItem uses string dates and lacks duration, is_current, skills, and skills_url; synthetic HTML tested only."
+    },
+    {
+      "id": "CAP-17",
+      "name": "Education section (degree_name, duration, school_logo_url, school_id, structured start_date/end_date)",
+      "status": "PARTIAL",
+      "implementationFile": "actor01-profile/src/models/profile.py",
+      "function": "EducationItem",
+      "testCaseId": "COMP-DIFF-EDU",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "EducationItem lacks school_id, school_logo_url, duration, degree_name, and structured {year} date objects; synthetic HTML tested only."
+    },
+    {
+      "id": "CAP-18",
+      "name": "Projects section (name, description, is_current)",
+      "status": "MISSING",
+      "implementationFile": null,
+      "function": null,
+      "testCaseId": "COMP-DIFF-PROJ",
+      "evidencePath": "actor-01/evidence/field-comparison.json",
+      "apifyRunId": null,
+      "knownLimitations": "Completely absent from ProfileRecord and parsers."
+    },
+    {
+      "id": "CAP-19",
+      "name": "Certifications & languages sections",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "implementationFile": "actor01-profile/src/models/profile.py",
+      "function": "CertificationItem, LanguageItem",
+      "testCaseId": "UNIT-PARSE-01",
+      "evidencePath": "actor-01/evidence/our-actor/output.json",
+      "apifyRunId": "rdBZDfU5B1PHuGX9c",
+      "knownLimitations": "Synthetic HTML tested; field names differ from competitor (authority/issuedDate/name vs issuer/issued_date/language)."
+    },
+    {
+      "id": "CAP-20",
+      "name": "Fail-closed error handling (never returns fixture data for real profile URLs)",
+      "status": "SYNTHETIC_TEST_PASSED",
+      "implementationFile": "actor01-profile/src/sources/fixture_source.py",
+      "function": "FixtureProfileSource.fetch",
+      "testCaseId": "CLOUD-NEG-01..04",
+      "evidencePath": "actor-01/evidence/live-test-results.json",
+      "apifyRunId": "eMZGHqy8VCf7IbBsp",
+      "knownLimitations": "Cloud negative runs verified clean [SOURCE_UNAVAILABLE] and [SOURCE_NOT_FOUND] failure exits; live error recovery untested until live provider exists."
+    }
+  ]
+}

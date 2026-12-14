@@ -1,0 +1,68 @@
+{
+  "title": "LinkedIn Company Search Scraper",
+  "description": "Search for LinkedIn companies using keywords and get structured data including company profiles, industry, location, and follower counts.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Keyword or phrase to search for LinkedIn companies (e.g., 'tech', 'software')",
+      "editor": "textfield",
+      "default": "tech"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "location_ids": {
+      "title": "Location IDs . e.g: '106693272,103644278'",
+      "type": "string",
+      "description": "Filter companies by location IDs (comma-separated, e.g., '106693272,103644278'). See Information page for how to find location IDs.",
+      "editor": "textfield",
+      "sectionCaption": "Advanced options"
+    },
+    "industry_ids": {
+      "title": "Industry IDs .  e.g: '6,4'",
+      "type": "string",
+      "description": "Filter companies by industry IDs (comma-separated, e.g., '6,4'). See Information page for how to find industry IDs.",
+      "editor": "textfield"
+    },
+    "company_sizes": {
+      "title": "Company Sizes",
+      "type": "array",
+      "description": "Filter companies by employee count ranges (select one or multiple)",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1-10 employees",
+          "11-50 employees",
+          "51-200 employees",
+          "201-500 employees",
+          "501-1000 employees",
+          "1001-5000 employees",
+          "5001-10,000 employees",
+          "10,001+ employees"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "limit": {
+      "title": "Result limit",
+      "type": "integer",
+      "description": "Optional: Limit the number of results (1-50)",
+      "default": 50,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 50
+    }
+  },
+  "required": [
+    "keyword"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "researchedOn": "2026-12-10",
+  "number": 1,
+  "priority": "P1.1",
+  "trackingTitle": "Profile Details Scraper for LinkedIn + EMAIL (No Cookies)",
+  "trackingSummary": "Retrieves profile information, experience, education and publicly available email if present. Used for professional profile research.",
+  "trackingSource": "https://docs.google.com/spreadsheets/d/179NxEa2KUcsi0ZDlnUK9qgbPOtp_55LIruI22zrJ55s/edit#gid=702972999",
+  "id": "VhxlqQXRwhW8H5hNV",
+  "publisher": "apimaestro",
+  "slug": "linkedin-profile-detail",
+  "title": "Profile Details Scraper for LinkedIn + EMAIL (No Cookies)",
+  "description": "Scrape comprehensive LinkedIn profile data including work experience, education history, certifications, and location details. Get structured information from any public LinkedIn profile using their username.",
+  "public": true,
+  "isDeprecated": false,
+  "permissionLevel": "LIMITED_PERMISSIONS",
+  "buildId": "AFDbWF76qGqLbfHaf",
+  "buildNumber": "0.1.59",
+  "buildFinishedAt": "2026-12-02T23:38:01.554Z",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 128,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "sourceCode": {
+    "apifySourceHidden": true,
+    "sourceAccess": "HIDDEN_BY_PUBLISHER",
+    "sourceTypes": [
+      "SOURCE_FILES"
+    ],
+    "linkedRepository": null,
+    "verifiedOfficialRepository": null,
+    "verifiedLicense": null,
+    "commercialReusePermission": "NOT_ESTABLISHED",
+    "githubHandleMatch": "https://github.com/apimaestro",
+    "githubHandleOwnership": "UNVERIFIED",
+    "githubHandlePublicRepositories": 0,
+    "githubReposApi": "https://api.github.com/users/apimaestro/repos?per_page=100",
+    "apifySourceVisibilityDocs": "https://docs.apify.com/actors/publishing/publish"
+  },
+  "links": {
+    "store": "https://apify.com/apimaestro/linkedin-profile-detail",
+    "readmeMarkdown": "https://apify.com/apimaestro/linkedin-profile-detail.md",
+    "inputUi": "https://apify.com/apimaestro/linkedin-profile-detail/input-schema",
+    "apiDocumentation": "https://apify.com/apimaestro/linkedin-profile-detail/api",
+    "openApiUi": "https://apify.com/apimaestro/linkedin-profile-detail/api/openapi",
+    "pricingUi": "https://apify.com/apimaestro/linkedin-profile-detail/pricing",
+    "reviews": "https://apify.com/apimaestro/linkedin-profile-detail/reviews",
+    "issues": "https://apify.com/apimaestro/linkedin-profile-detail/issues",
+    "openIssues": "https://apify.com/apimaestro/linkedin-profile-detail/issues/open",
+    "closedIssues": "https://apify.com/apimaestro/linkedin-profile-detail/issues/closed",
+    "actorApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-detail",
+    "defaultBuildApi": "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-detail/builds/default",
+    "buildOpenApi": "https://api.apify.com/v2/actor-builds/AFDbWF76qGqLbfHaf/openapi.json"
+  },
+  "feedback": {
+    "rating": 4.1019441083015575,
+    "ratingsTotal": 62,
+    "issuesTotal": 62,
+    "issuesOpen": 0
+  },
+  "output": {
+    "publishedResultSchema": false,
+    "evidence": "No published result schema. The older workspace evidence note needs its original run provenance before inclusion."
+  },
+  "benchmarkStatus": "HISTORICAL_RUN_CONFIRMED",
+  "historicalRunEvidence": "historical-run.json"
+}

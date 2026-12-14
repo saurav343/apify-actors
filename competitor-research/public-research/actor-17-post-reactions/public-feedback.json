@@ -1,0 +1,23 @@
+{
+  "researchedOn": "2026-12-10",
+  "reviews": {
+    "rating": 5.000000000000001,
+    "ratingsTotal": 4,
+    "visibleWrittenCardsOnFirstPage": 1,
+    "summary": "Visible review praises names/headlines and notes encoded profile URLs.",
+    "url": "https://apify.com/apimaestro/linkedin-post-reactions/reviews"
+  },
+  "issues": {
+    "total": 7,
+    "open": 0,
+    "closed": 7,
+    "selectedPublicIssueLinks": [
+      "https://apify.com/apimaestro/linkedin-post-reactions/issues/limit-on-pagination-NSMMlUgpMUxWVJBsY",
+      "https://apify.com/apimaestro/linkedin-post-reactions/issues/profile-url-data-isn-7z4dimxdAiBlGNfEb",
+      "https://apify.com/apimaestro/linkedin-post-reactions/issues/internal-server-erro-X0eMpOGKJP2PWgtpz"
+    ],
+    "summary": "Reports concern page limits, inconsistent profile URL format and server errors.",
+    "url": "https://apify.com/apimaestro/linkedin-post-reactions/issues"
+  },
+  "evidenceLevel": "Public user reports, not benchmark results"
+}

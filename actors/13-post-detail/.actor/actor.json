@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-post-detail",
+  "title": "Scoped Post Details",
+  "description": "Match supplied activity links or IDs to authorized post records and emit post, author, media and engagement fields.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

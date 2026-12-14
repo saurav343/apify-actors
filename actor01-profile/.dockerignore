@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+storage/
+apify_storage/
+.git/
+.env
+.env.*
+!.env.example
+tests/
+requirements-dev.txt

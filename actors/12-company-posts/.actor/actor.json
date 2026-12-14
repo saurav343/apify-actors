@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-company-posts",
+  "title": "Scoped Company Posts",
+  "description": "List an authorized company's posts with recent or engagement ordering and page limits.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

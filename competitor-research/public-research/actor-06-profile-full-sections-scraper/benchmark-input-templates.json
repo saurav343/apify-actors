@@ -1,0 +1,55 @@
+{
+  "buildNumber": "0.1.127",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "06-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}",
+          "{{profile_b_url}}"
+        ],
+        "includeEmail": false
+      },
+      "goal": "Small positive smoke test against the authorized reference. Choose profiles with independently known skills, roles and localized content. Compare nested fields and distinguish empty sections from extraction failure.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.02,
+      "proposedRunCapUsd": 0.03,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "includeEmail": false
+      },
+      "fallbackCondition": "If only fixture A is authorized, run its single-target payload within the same cap.",
+      "stage": "A"
+    },
+    {
+      "id": "06-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "includeEmail": false,
+        "locale": "{{profile_locale}}"
+      },
+      "goal": "Check the selected locale on a consenting member who provided it. Observe fallback and section coverage.",
+      "scopeNote": "Use only authorized targets and capture the minimum evidence.",
+      "expectedChargeableEvents": 1,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": "06-A",
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "usernames": [],
+    "includeEmail": false
+  }
+}

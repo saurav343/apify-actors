@@ -1,0 +1,22 @@
+{
+  "status": "NO_PUBLISHED_RESULT_SCHEMA_FOUND",
+  "publishedResultSchema": null,
+  "checked": [
+    "default build actorDefinition.output",
+    "default build actorDefinition.storages.dataset.fields",
+    "build OpenAPI result responses and component schemas",
+    "public build README"
+  ],
+  "publishedDatasetStorageDefinition": {
+    "actorSpecification": 1,
+    "views": {}
+  },
+  "publicContractClues": "Search result field types and ranking remain to be measured.",
+  "documentationEvidence": "No published result schema or row example identified",
+  "benchmarkEvidence": "PENDING_APPROVAL",
+  "sourceUrls": [
+    "https://api.apify.com/v2/acts/apimaestro~linkedin-profile-search-scraper/builds/default",
+    "https://api.apify.com/v2/actor-builds/EwkaUpROHUSKRG1TC/openapi.json",
+    "https://apify.com/apimaestro/linkedin-profile-search-scraper"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "LinkedIn Profile Details Output",
+    "description": "Structured LinkedIn profile records pushed to the default Apify dataset.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Profile Dataset",
+            "description": "Extracted profile records in JSON format.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

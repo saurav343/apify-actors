@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "scoped-company-posts-batch",
+  "title": "Scoped Company Post Batch",
+  "description": "Group recent supplied posts by requested company and apply the result limit to each company.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

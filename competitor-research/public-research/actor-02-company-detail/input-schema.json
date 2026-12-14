@@ -1,0 +1,27 @@
+{
+  "title": "LinkedIn Company Detail Scraper",
+  "description": "Extract detailed LinkedIn company information including overview, employee count, locations, and industry details using company identifier.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "identifier": {
+      "title": "Company Identifier",
+      "type": "array",
+      "description": "LinkedIn company identifier (name or URL) (e.g., 'google' or 'https://www.linkedin.com/company/google/')",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "default": [
+        "youtube"
+      ],
+      "prefill": [
+        "youtube",
+        "google"
+      ]
+    }
+  },
+  "required": [
+    "identifier"
+  ]
+}

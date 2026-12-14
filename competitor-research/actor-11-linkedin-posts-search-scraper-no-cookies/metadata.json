@@ -1,0 +1,267 @@
+{
+  "serialNumber": 11,
+  "priority": "P3.3",
+  "deadline": "2026-12-13",
+  "sheetCompleted": "FALSE",
+  "sheetName": "Posts Search Scraper for LinkedIn | No Cookies",
+  "sheetDescription": "Finds LinkedIn posts by keyword or phrase, with content and engagement metrics. Used for topic research and trend monitoring.",
+  "slug": "linkedin-posts-search-scraper-no-cookies",
+  "apifyIdentifier": "apimaestro/linkedin-posts-search-scraper-no-cookies",
+  "actorId": "5QnEH5N71IK2mFLrP",
+  "storeUrl": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies",
+  "title": "Posts Search Scraper for LinkedIn | No Cookies",
+  "seoTitle": "LinkedIn Posts Search Scraper \u2013 No Login Required",
+  "description": "Scrape LinkedIn posts by keyword without login. Get post content, reactions, author details, and media. Sort by relevance or date. Perfect for research, analysis, and monitoring trends.",
+  "seoDescription": "Scrape and extract LinkedIn posts by keyword with no login required. Get content, author, date, and engagement metrics from posts matching your search. Perfect for trend analysis and monitoring.",
+  "categories": [
+    "AUTOMATION",
+    "LEAD_GENERATION",
+    "AI"
+  ],
+  "isPublic": true,
+  "isDeprecated": false,
+  "isSourceCodeHidden": true,
+  "createdAt": "2025-04-17T22:06:13.959Z",
+  "modifiedAt": "2026-12-02T23:34:52.731Z",
+  "versions": [
+    {
+      "versionNumber": "0.1",
+      "sourceType": "SOURCE_FILES",
+      "buildTag": "latest"
+    }
+  ],
+  "taggedBuilds": {
+    "latest": {
+      "buildId": "STv2NZkzPyg4WS2Yy",
+      "finishedAt": "2026-12-02T23:34:45.910Z",
+      "buildNumberInt": 100047,
+      "buildNumber": "0.1.47"
+    }
+  },
+  "defaultBuild": {
+    "id": "STv2NZkzPyg4WS2Yy",
+    "buildNumber": "0.1.47",
+    "finishedAt": "2026-12-02T23:34:45.910Z",
+    "status": "SUCCEEDED",
+    "actorDefinitionMeta": {
+      "templateId": "python-start"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "options": {
+      "memoryMbytes": 128,
+      "timeoutSecs": 120
+    },
+    "storages": {
+      "dataset": {
+        "actorSpecification": 1,
+        "views": {}
+      }
+    },
+    "outputSchemaPresent": false,
+    "outputSchema": null
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 256,
+    "maxItems": null,
+    "maxTotalChargeUsd": null
+  },
+  "stats": {
+    "totalBuilds": 47,
+    "totalRuns": 4220775,
+    "totalUsers": 24174,
+    "totalUsers7Days": 641,
+    "totalUsers30Days": 1176,
+    "totalUsers90Days": 2174,
+    "lastRunStartedAt": "2026-12-10T11:24:05.210Z",
+    "publicActorRunStats30Days": {
+      "ABORTED": 4,
+      "FAILED": 1,
+      "SUCCEEDED": 117249,
+      "TIMED-OUT": 10,
+      "TOTAL": 117264
+    },
+    "actorReviewCount": 36,
+    "actorReviewRating": 4.70925057689115,
+    "bookmarkCount": 260
+  },
+  "storeSummary": {
+    "id": "5QnEH5N71IK2mFLrP",
+    "title": "Posts Search Scraper for LinkedIn | No Cookies",
+    "name": "linkedin-posts-search-scraper-no-cookies",
+    "username": "apimaestro",
+    "description": "Scrape LinkedIn posts by keyword without login. Get post content, reactions, author details, and media. Sort by relevance or date. Perfect for research, analysis, and monitoring trends.",
+    "pictureUrl": "https://images.apifyusercontent.com/1tRdZes-biCFuZfF2KBzTFclXjaDCpNaU6clCdDARuI/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtYWN0b3ItNVFuRUg1TjcxSUsybUZMclAtYks5Njl0SlVTTC1hbS1sb2dvLnBuZw.webp",
+    "userPictureUrl": "https://images.apifyusercontent.com/Fk4b-nGK-lgnBWDI9T6jS1bjWQCuEHVDGA8NE6NeA80/rs:fill:32:32/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vdFhKaEQ5SFNvdTY4N2NEUTQtcHJvZmlsZS04aEhrczJjZDFKLUNoYXRHUFRfSW1hZ2VfQXByXzIwX18yMDI1X18xMl8xMl8wMF9BTS5wbmc.png",
+    "userFullName": "API Maestro",
+    "notice": "NONE",
+    "categories": [
+      "RESEARCH_MARKETS_AND_COMPETITORS",
+      "BRAND_MONITORING",
+      "TRACK_ONLINE_CONVERSATIONS_AND_ENGAGEMENT",
+      "TRACK_TRENDS",
+      "SOCIAL_MEDIA",
+      "LINKEDIN",
+      "SOCIAL_POSTS",
+      "PROFILES",
+      "RUN"
+    ],
+    "readmeSummary": "## Search LinkedIn Posts Data in Seconds\n\nA keyword-based LinkedIn post search scraper that locates posts containing specified keywords or phrases and extracts structured post-level data for analysis. Core capabilities include keyword search, sorting by relevance or posting date, pagination, company-level filtering, author employer and industry filtering, and author job-title filtering. The Actor scrapes post content, engagement metrics (reaction counts by type and comment counts), author details, post URLs, and media attachments such as images and linked articles. Designed for large-scale retrieval of LinkedIn post metadata and content without requiring user account credentials.\n\n## Use cases\n\n- Find LinkedIn posts that contain specific keywords or phrases for research or monitoring  \n- Aggregate post content, reaction breakdowns, and comment counts for engagement analysis  \n- Collect media attachments and article links referenced in posts for content curation  \n- Filter searches to posts from specific companies or authored by people who work at specified companies  \n- Filter searches to posts authored by people in particular industries  \n- Filter searches to posts authored by people with particular job titles  \n- Retrieve most relevant posts or most recently posted content via sorting and pagination",
+    "isVerified": true,
+    "currentPricingInfo": {
+      "pricingModel": "PAY_PER_EVENT",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      }
+    },
+    "stats": {
+      "totalUsers": 24173,
+      "totalRuns": 4220577,
+      "totalUsers7Days": 640,
+      "totalUsers30Days": 1175,
+      "totalUsers90Days": 2173,
+      "actorReviewRating": 4.709250576891149,
+      "actorReviewCount": 36
+    },
+    "url": "https://apify.com/apimaestro/linkedin-posts-search-scraper-no-cookies"
+  },
+  "webExtras": {
+    "reviewsFullRating": {
+      "rating": 4.70925057689115,
+      "reviewsCount": 36,
+      "ratingStats": {
+        "1": 1,
+        "2": 0,
+        "3": 3,
+        "4": 2,
+        "5": 30
+      }
+    },
+    "isDeveloperIdentityVerified": true,
+    "isWhiteListedForAgenticPayments": true,
+    "apifyPartnerSince": "2026-10-09T00:00:00.000Z",
+    "actorDefinitionOutputRaw": "\"$undefined\""
+  },
+  "readmeSummary": "## Search LinkedIn Posts Data in Seconds\n\nA keyword-based LinkedIn post search scraper that locates posts containing specified keywords or phrases and extracts structured post-level data for analysis. Core capabilities include keyword search, sorting by relevance or posting date, pagination, company-level filtering, author employer and industry filtering, and author job-title filtering. The Actor scrapes post content, engagement metrics (reaction counts by type and comment counts), author details, post URLs, and media attachments such as images and linked articles. Designed for large-scale retrieval of LinkedIn post metadata and content without requiring user account credentials.\n\n## Use cases\n\n- Find LinkedIn posts that contain specific keywords or phrases for research or monitoring  \n- Aggregate post content, reaction breakdowns, and comment counts for engagement analysis  \n- Collect media attachments and article links referenced in posts for content curation  \n- Filter searches to posts from specific companies or authored by people who work at specified companies  \n- Filter searches to posts authored by people in particular industries  \n- Filter searches to posts authored by people with particular job titles  \n- Retrieve most relevant posts or most recently posted content via sorting and pagination",
+  "readmeRetrieved": true,
+  "inputSchemaRetrieved": true,
+  "pricingInfos": [
+    {
+      "pricingModel": "PRICE_PER_DATASET_ITEM",
+      "pricePerUnitUsd": 0.005,
+      "unitName": "result",
+      "createdAt": "2025-04-17T22:49:16.007Z",
+      "startedAt": "2025-04-17T22:49:16.007Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2025-04-17T23:05:19.838Z"
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "createdAt": "2026-01-25T11:37:41.112Z",
+      "startedAt": "2026-01-25T11:37:41.112Z",
+      "apifyMarginPercentage": 0.2,
+      "isPriceChangeNotificationSuppressed": true,
+      "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isPrimaryEvent": true,
+            "eventPriceUsd": 0.005
+          }
+        }
+      },
+      "forceContainsSignificantPriceChange": false
+    },
+    {
+      "minimalMaxTotalChargeUsd": null,
+      "pricingModel": "PAY_PER_EVENT",
+      "isPriceChangeNotificationSuppressed": false,
+      "pricingPerEvent": {
+        "actorChargeEvents": {
+          "apify-default-dataset-item": {
+            "eventTitle": "result",
+            "eventDescription": "Single result in the default dataset.",
+            "isOneTimeEvent": false,
+            "eventTieredPricingUsd": {
+              "FREE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "BRONZE": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "SILVER": {
+                "tieredEventPriceUsd": 0.005
+              },
+              "GOLD": {
+                "tieredEventPriceUsd": 0.005
+              }
+            },
+            "isPrimaryEvent": true
+          }
+        }
+      },
+      "startedAt": "2026-11-02T13:37:05.382Z",
+      "createdAt": "2026-11-02T13:37:06.569Z",
+      "apifyMarginPercentage": 0.2,
+      "notifiedAboutChangeAt": "2026-11-02T14:00:16.648Z"
+    }
+  ],
+  "currentPricing": {
+    "minimalMaxTotalChargeUsd": null,
+    "pricingModel": "PAY_PER_EVENT",
+    "isPriceChangeNotificationSuppressed": false,
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Single result in the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.005
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.005
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    "startedAt": "2026-11-02T13:37:05.382Z",
+    "createdAt": "2026-11-02T13:37:06.569Z",
+    "apifyMarginPercentage": 0.2,
+    "notifiedAboutChangeAt": "2026-11-02T14:00:16.648Z"
+  }
+}

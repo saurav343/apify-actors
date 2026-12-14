@@ -1,0 +1,56 @@
+{
+  "buildNumber": "0.1.36",
+  "templateOnly": true,
+  "cases": [
+    {
+      "id": "16-A",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 2
+      },
+      "goal": "Small positive smoke test against the authorized reference. Confirm reacting profile and allowed destination post, and compare event charges to both dataset rows and nested reactions.",
+      "scopeNote": "Use profiles whose tested reaction activity is limited to approved posts. Exclude unrelated posts and authors from stored evidence.",
+      "expectedChargeableEvents": 2,
+      "estimatedActorEventUsd": 0.01,
+      "proposedRunCapUsd": 0.02,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "fallbackInputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 1
+      },
+      "fallbackCondition": "When the approved scope can cover only one result, use limit one and the same narrow selector.",
+      "stage": "A"
+    },
+    {
+      "id": "16-B",
+      "status": "AWAITING_AUTHORIZED_FIXTURE_OR_STAGE_REVIEW",
+      "inputTemplate": {
+        "usernames": [
+          "{{profile_a_url}}"
+        ],
+        "limit": 0
+      },
+      "goal": "Check schema validation of a zero limit on a consenting profile.",
+      "scopeNote": "Use profiles whose tested reaction activity is limited to approved posts. Exclude unrelated posts and authors from stored evidence.",
+      "expectedChargeableEvents": 0,
+      "estimatedActorEventUsd": 0.0,
+      "proposedRunCapUsd": 0.01,
+      "successEvidence": "Capture accepted or rejected API response, terminal status when a run exists, output contract, scope and actual events. Compare valid output with an independent reference.",
+      "dependsOn": null,
+      "validationOnlyIfRejected": true,
+      "stage": "B"
+    }
+  ],
+  "additionalInvalidInputProbe": {
+    "usernames": [
+      "{{profile_a_url}}"
+    ],
+    "limit": 0
+  }
+}

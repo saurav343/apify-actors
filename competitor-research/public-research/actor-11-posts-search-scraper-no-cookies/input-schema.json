@@ -1,0 +1,109 @@
+{
+  "title": "LinkedIn Posts Search Scraper",
+  "description": "Search for LinkedIn posts using keywords and get structured data including post content, reactions, comments count, and media attachments.\n\n💡 LinkedIn uses fuzzy/semantic search by default. For exact keyword matching: Put your keywords in double quotes.\nExample:\n• Fuzzy: Hiring OR Growth → Returns posts in all languages with similar meanings\n• Exact: \"Hiring\" OR \"Growth\" → Returns only posts containing these exact words\n\n📅 Sort: Use relevance (default) for best coverage. Sorting by date_posted returns newest posts first, but niche or very specific searches may return few or no results.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Keyword or phrase to search for in LinkedIn posts. Use double quotes for exact match (e.g., \"hiring\" OR \"growth\")",
+      "editor": "textfield",
+      "default": ""
+    },
+    "sort_type": {
+      "title": "Sort Type",
+      "type": "string",
+      "description": "Sort results by relevance or date posted",
+      "editor": "select",
+      "enum": [
+        "relevance",
+        "date_posted"
+      ],
+      "enumTitles": [
+        "Relevance",
+        "Date Posted"
+      ],
+      "default": "relevance"
+    },
+    "page_number": {
+      "title": "Page Number",
+      "type": "integer",
+      "description": "Page number for pagination",
+      "editor": "number",
+      "minimum": 1,
+      "default": 1
+    },
+    "date_filter": {
+      "title": "Date Filter",
+      "type": "string",
+      "description": "Filter posts by date range",
+      "editor": "select",
+      "enum": [
+        "",
+        "past-1h",
+        "past-24h",
+        "past-week",
+        "past-month"
+      ],
+      "enumTitles": [
+        "No filter",
+        "Past 1 hour",
+        "Past 24 hours",
+        "Past Week",
+        "Past Month"
+      ],
+      "default": ""
+    },
+    "limit": {
+      "title": "Result limit",
+      "type": "integer",
+      "description": "Optional: Limit the number of results per page (1-50)",
+      "default": 50,
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "company_urns": {
+      "title": "Company URNs (e.g: 1441,1035)",
+      "type": "string",
+      "description": "Filter posts by company URNs (comma-separated, e.g., '1441,1035'). If you don't know the company's urn, you can get from our company_details actor or from post search url",
+      "editor": "textfield",
+      "sectionCaption": "Advanced options"
+    },
+    "author_company_urns": {
+      "title": "Author Company URNs (e.g: 1035,1441)",
+      "type": "string",
+      "description": "Filter posts by authors from specific companies (comma-separated, e.g., '1035,1441'). If you don't know the company's urn, you can get from our company_details actor",
+      "editor": "textfield"
+    },
+    "author_industry_urns": {
+      "title": "Author Industry URNs (e.g: 43,4)",
+      "type": "string",
+      "description": "Filter posts by authors from specific industries (comma-separated, e.g., '43,4'). Industry URNs can be found in url search page after authorIndustry=",
+      "editor": "textfield"
+    },
+    "author_job_title": {
+      "title": "Author Job Title (e.g: software engineer)",
+      "type": "string",
+      "description": "Filter posts by authors with specific job titles (e.g., 'software engineer', 'data scientist', 'CEO')",
+      "editor": "textfield"
+    },
+    "member_urns": {
+      "title": "Member URNs (e.g: ACoAAAEkwwAB9KEc2TrQgOLEQ-vzRyZeCDyc6DQ,ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc)",
+      "type": "string",
+      "description": "Filter posts by specific LinkedIn members (comma-separated member URNs, e.g., 'ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc,ACoAAAN_ns4B726S_9VIi12uNOrXqJcNVgcnd_Q'). Member URNs can be found in url search page after fromMember=",
+      "editor": "textfield"
+    },
+    "total_posts": {
+      "title": "Total Posts to Scrape (if set, it will override manual pagination settings)",
+      "type": "integer",
+      "description": "Enable automatic pagination: Set the total number of posts to scrape. This will override manual pagination settings.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "sectionCaption": "Automatic Pagination"
+    }
+  },
+  "required": []
+}
