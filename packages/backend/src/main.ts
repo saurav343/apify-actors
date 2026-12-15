@@ -15,7 +15,8 @@ const page = process.env['ACTOR_LINKEDIN_CM_PAGE'];
 const accessToken = process.env['ACTOR_LINKEDIN_CM_ACCESS_TOKEN'];
 const publisherConfigPath = process.env['ACTOR_PUBLISHER_FEEDS_FILE'];
 const wikidataContact = process.env['ACTOR_WIKIDATA_CONTACT'];
-const portfolioProfileUrls = process.env['ACTOR_PORTFOLIO_PROFILE_URLS'];
+const portfolioProfileUrls = process.env['ACTOR_PORTFOLIO_PROFILE_URLS']
+  ?.split(',').map(value => value.trim()).filter(Boolean);
 let publisherConfig: unknown;
 if (publisherConfigPath) {
   try {
@@ -27,9 +28,9 @@ if (publisherConfigPath) {
 const server = createServer({ host, experimentalNycJobs: process.env['ACTOR_EXPERIMENTAL_NYC_JOBS'] === '1',
   ...(publisherConfig === undefined ? {} : { publisherFeeds: publisherConfig }),
   ...(wikidataContact ? { wikidataContact } : {}),
-  ...(portfolioProfileUrls ? { portfolioProfileUrls: portfolioProfileUrls.split(',') } : {}),
+  ...(portfolioProfileUrls?.length ? { portfolioProfileUrls } : {}),
   ...(page || accessToken ? { linkedinCommunity: { ...(page ? { page } : {}), ...(accessToken ? { accessToken } : {}) } } : {}),
 });
 server.listen(port, host, () => {
-  console.log(`Actor backend listening on http://${host.includes(':') ? `[${host}]` : host}:${port}`);
+  process.stdout.write(`Actor backend listening on http://${host.includes(':') ? `[${host}]` : host}:${port}\n`);
 });

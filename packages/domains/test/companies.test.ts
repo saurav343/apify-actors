@@ -35,6 +35,19 @@ describe('company detail', () => {
         expect(() => companyDetail({ identifier: ['https://www.linkedin.com/in/sample-person/'] }, { companies: [] }))
             .toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
     });
+
+    it('accepts company tab subpaths like /home/ and /about/ in detail and employee lookups', () => {
+        expect(companyDetail({
+            identifier: ['https://www.linkedin.com/company/alpha-research/home/', 'https://www.linkedin.com/company/beta-research/about/'],
+        }, { companies: [alpha, beta] })).toMatchObject([
+            { basic_info: { public_identifier: 'alpha-research' } },
+            { basic_info: { public_identifier: 'beta-research' } },
+        ]);
+        expect(companyEmployees({ identifier: 'https://www.linkedin.com/company/alpha-research/home/' }, {
+            companies: [alpha],
+            employees: [{ company_id: '701', public_identifier: 'sample-ceo', title: 'CEO' }],
+        })).toEqual([{ company_id: '701', public_identifier: 'sample-ceo', job_title: 'CEO' }]);
+    });
 });
 
 describe('company search', () => {

@@ -126,6 +126,16 @@
       "evidence": "test-results/owner-profile-batch/verification-summary.json",
       "initialPilotEvidence": "test-results/portfolio-profile-pilot/verification-summary.json"
     },
+    "edgeActor01Acceptance": {
+      "status": "BLOCKED",
+      "browser": "Microsoft Edge, installed Browser Agent v0.2.0",
+      "pairingVerified": true,
+      "directLinkedInRecords": 0,
+      "sourceRejection": "403 SOURCE_NOT_AUTHORIZED before job dispatch",
+      "resultPanelFailureState": "Fixed and verified on single and bulk rejection",
+      "preservedTests": 244,
+      "evidence": "test-results/edge-live-acceptance/acceptance-report.md"
+    },
     "registeredFixturesOn8787": "test-results/api-independent/studio-8787/studio-runs.json",
     "registeredJobAndPostSourceEligibility": {
       "status": "BLOCKED",
@@ -452,5 +462,64 @@
     "postUrlResolution": "test-results/actor-input-acceptance/post-resolution.json",
     "evidence": "test-results/actor-input-acceptance/actor-results.json",
     "report": "audit/actor-input-acceptance.md"
+  },
+  "goalBrowserInvestigation": {
+    "recordedAtUtc": "2026-12-14T11:52:00.000Z",
+    "base": "http://127.0.0.1:8787",
+    "bundleMatchesWorkspace": true,
+    "activeServerSources": [
+      "wikidata_company",
+      "owner_portfolio_profile"
+    ],
+    "workspaceEnvLocal": ".env.local (ACTOR_WIKIDATA_CONTACT + ACTOR_PORTFOLIO_PROFILE_URLS persisted for normal restarts)",
+    "chromeUiRuns": 61,
+    "chromeExportChecksVerified": 31,
+    "directLinkedInVerified": 0,
+    "independentlyLiveActorsExportable": [
+      "02-company-detail",
+      "04-company-search"
+    ],
+    "independentlyLiveActorsDisplayOnlyOnActiveServer": [
+      "01-profile-detail",
+      "05-profile-batch",
+      "06-profile-full-sections"
+    ],
+    "evidence": [
+      "test-results/goal-investigation/pass2/audit-report.json",
+      "test-results/goal-investigation/pass2/edge-findings.json",
+      "test-results/goal-investigation/extra/extra-summary.json"
+    ]
+  },
+  "p0ReopenResolution": {
+    "recordedAtUtc": "2026-12-14T20:37:45.000Z",
+    "base": "http://127.0.0.1:8787",
+    "restartPersistencePassed": true,
+    "shortLinkActorsResolved": [
+      "13-post-detail",
+      "17-post-reactions",
+      "19-post-engagements",
+      "20-post-reshares"
+    ],
+    "companyDetailBatchCap": 1000,
+    "companyDetailInternalChunkSize": 50,
+    "companyTabSubpathsSupported": [
+      "home",
+      "about",
+      "posts",
+      "jobs",
+      "people",
+      "life",
+      "events",
+      "videos",
+      "mycompany"
+    ],
+    "liveChromeRuns": 34,
+    "liveChromeExportsVerified": 18,
+    "directLinkedInVerified": 0,
+    "fullReferenceCompatibleActors": 0,
+    "evidence": [
+      "test-results/p0-reopen/before.json",
+      "test-results/p0-reopen/after.json"
+    ]
   }
 }

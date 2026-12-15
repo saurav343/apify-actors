@@ -1,4 +1,4 @@
-import { api, executeRuns } from './api.ts';
+import { api, cancelBrowserJob, executeBrowserRun, executeRuns, pauseBrowserJob, resumeBrowserJob } from './api.ts';
 import type { ActorDetails, ActorSummary, Run } from './api.ts';
 import { clearRuns, listRuns, readRun, saveRun } from './history.ts';
 import { renderResults } from './results.ts';
@@ -174,6 +174,106 @@ async function startRun(): Promise<void> {
   catch (error) { setStatus(error instanceof Error ? error.message : 'Check your input.', true); return; }
   const { requests, selectorOrder } = plan;
   activeRun = state.actor.id;
+  delete state.run;
+  if (state.draft.acquisitionMode === 'browser_extension') {
+    setStatus(requests.length > 1
+      ? `Running ${requests.length} requests via Browser Extension...`
+      : 'Sending job to Browser Acquisition Service (Mode B)...');
+    syncWorkspace();
+    const timer = performance.now();
+    const start = new Date();
+    const allRows: Record<string, unknown>[] = [];
+    const allLogs: string[] = [];
+    let totalEffectiveCount = 0;
+    let succeededRuns = 0;
+    let partialRuns = 0;
+    let failedRuns = 0;
+    let firstFatalError: Error | undefined;
+    let resolvedSourceLabel: string | undefined;
+    let isDisplayOnly = false;
+
+    try {
+      for (const [index, singleInput] of requests.entries()) {
+        const prefix = requests.length > 1 ? `[Request ${index + 1}/${requests.length}] ` : '';
+        try {
+          const singleRes = await executeBrowserRun(state.actor, singleInput, {
+            executionMode: state.draft.browserExecutionMode,
+            maxConcurrency: state.draft.browserMaxConcurrency,
+            ...(state.draft.browserTargetUrl.trim() ? { targetUrl: state.draft.browserTargetUrl.trim() } : {}),
+            ...(state.draft.browserRequiredOrigin.trim() ? { requiredOrigin: state.draft.browserRequiredOrigin.trim() } : {}),
+            timeoutMs: 180_000,
+            onProgress: job => {
+              if (selected === state.actor.id && !workspace.hidden) {
+                const pct = job.progress ? ` (${job.progress.percent}%)` : '';
+                inputStatus.classList.toggle('input-error', false);
+                const controls: HTMLElement[] = [];
+                if (job.state === 'RUNNING' || job.state === 'DISPATCHED') {
+                  controls.push(button('Pause', () => { void pauseBrowserJob(job.id); }, 'compact secondary'));
+                } else if (job.state === 'PAUSED') {
+                  controls.push(button('Resume', () => { void resumeBrowserJob(job.id); }, 'compact primary'));
+                }
+                if (['QUEUED', 'DISPATCHED', 'AWAITING_SITE_PERMISSION', 'RUNNING', 'PAUSED'].includes(job.state)) {
+                  controls.push(button('Cancel', () => { void cancelBrowserJob(job.id); }, 'compact ghost'));
+                }
+                inputStatus.replaceChildren(
+                  element('span', '', `${prefix}${job.state}${pct} · ${job.statusMessage} `),
+                  ...controls,
+                );
+              }
+            },
+          });
+          if (singleRes.sourceLabel) resolvedSourceLabel = singleRes.sourceLabel;
+          if (singleRes.displayOnly) isDisplayOnly = true;
+          for (const line of singleRes.logs) allLogs.push(`${prefix}${line}`);
+          for (const row of singleRes.rows) allRows.push(row);
+          totalEffectiveCount += singleRes.count;
+          if (singleRes.status === 'Succeeded') succeededRuns++;
+          else if (singleRes.status === 'Partial') partialRuns++;
+          else failedRuns++;
+        } catch (err) {
+          failedRuns++;
+          const msg = err instanceof Error ? err.message : 'Browser execution failed.';
+          allLogs.push(`${prefix}failed · ${msg}`);
+          if (!firstFatalError) firstFatalError = err instanceof Error ? err : new Error(msg);
+        }
+      }
+
+      const rejectedWithoutResults = allRows.length === 0 ? firstFatalError : undefined;
+      const combinedStatus: Run['status'] = failedRuns === requests.length
+        ? 'Failed'
+        : partialRuns > 0 || (failedRuns > 0 && (succeededRuns > 0 || partialRuns > 0))
+          ? 'Partial'
+          : 'Succeeded';
+      state.run = {
+        id: `${start.getTime()}-${crypto.getRandomValues(new Uint32Array(2)).join('-')}`,
+        date: start.toISOString(),
+        actor: state.actor.id,
+        title: title(state.actor),
+        count: totalEffectiveCount,
+        durationMs: Math.round(performance.now() - timer),
+        status: combinedStatus,
+        rows: allRows,
+        logs: allLogs,
+        ...(resolvedSourceLabel ? { sourceLabel: resolvedSourceLabel } : {}),
+        ...(isDisplayOnly ? { displayOnly: true } : {}),
+      };
+      if (!state.run.displayOnly && !rejectedWithoutResults) {
+        try { await saveRun(state.run); }
+        catch { notify('The run finished. Browser storage could not save its history.'); }
+      }
+      if (selected === state.actor.id && !workspace.hidden) {
+        setStatus(rejectedWithoutResults?.message ?? '', rejectedWithoutResults !== undefined);
+      }
+      if (!historyView.hidden) await drawHistory();
+    } catch (error) {
+      if (selected === state.actor.id && !workspace.hidden) setStatus(error instanceof Error ? error.message : 'Browser execution failed.', true);
+    } finally {
+      activeRun = '';
+      if (!workspace.hidden) syncWorkspace();
+      window.dispatchEvent(new CustomEvent('browser-status-refresh'));
+    }
+    return;
+  }
   setStatus(requests.length > 1 ? `Running ${requests.length} local requests sequentially…` : 'Sending input to the local backend…');
   syncWorkspace();
   try {
@@ -246,6 +346,10 @@ resetControl.addEventListener('click', () => {
 });
 formMode.addEventListener('click', () => setMode('form'));
 jsonMode.addEventListener('click', () => setMode('json'));
+inputBody.addEventListener('acquisition-mode-change', () => {
+  drawDraft();
+  setStatus('');
+});
 
 async function initialize(): Promise<void> {
   connection.replaceChildren(element('i'), ' Connecting');

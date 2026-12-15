@@ -3,12 +3,17 @@ import { describe, expect, it } from 'vitest';
 import {
     companyPosts,
     companyPostsBatch,
+    isPublicIpAddress,
     massProfilePosts,
     postDetail,
     postIdentifier,
     postsSearch,
     profilePosts,
+    resolveLinkedInShortPostUrl,
+    resolvePostInputShortLinks,
+    shortPostUrl,
 } from '../src/posts.js';
+import { vi } from 'vitest';
 
 const firstId = '9000000000000000001';
 const secondId = '9000000000000000002';
@@ -113,7 +118,45 @@ describe('authorized-source post Actors', () => {
         expect(() => companyPosts({ company_name: 'studio' }, {})).toThrow();
         expect(companyPosts({ company_name: 'studio' }, { posts: [] })).toEqual([]);
         expect(() => companyPosts({ company_name: 'https://example.test/company/studio/' }, { posts: [] })).toThrow(/company_name/);
+        expect(companyPosts({ company_name: 'https://www.linkedin.com/company/example-studio/home/' }, source()).length).toBe(3);
         expect(() => postDetail({ post_urls: [firstId] }, { posts: [{}] })).toThrow(/source post/);
         expect(() => postsSearch({ keyword: 'growth OR' }, { posts: [] })).toThrow(/search terms/);
+    });
+
+    it('resolves lnkd.in short URLs safely with SSRF, destination and hop guards while keeping postIdentifier canonical', async () => {
+        const short = 'https://lnkd.in/p/dRcQR7DF';
+        const resolved = `https://www.linkedin.com/posts/author_topic-share-${firstId}-abcd/`;
+        expect(postIdentifier(short)).toBeUndefined();
+        expect(shortPostUrl(short)).toBe(short);
+        expect(shortPostUrl('http://lnkd.in/p/dRcQR7DF')).toBeUndefined();
+        expect(shortPostUrl('https://lnkd.in.example.test/p/dRcQR7DF')).toBeUndefined();
+
+        expect(isPublicIpAddress('130.211.32.14')).toBe(true);
+        expect(isPublicIpAddress('2600:1901:0:d5ad::')).toBe(true);
+        for (const blocked of ['127.0.0.1', '10.0.0.5', '172.16.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '::1', 'fe80::1', '::ffff:127.0.0.1', 'fc00::1']) {
+            expect(isPublicIpAddress(blocked)).toBe(false);
+        }
+
+        const lookupPublic = vi.fn(async () => ['130.211.32.14']);
+        const fetchRedirect = vi.fn<typeof fetch>()
+            .mockResolvedValueOnce(new Response(null, { status: 301, headers: { location: 'https://lnkd.in/p/hop2' } }))
+            .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: `${resolved}?utm_source=test` } }));
+        const out = await resolveLinkedInShortPostUrl(short, fetchRedirect, lookupPublic);
+        expect(out).toEqual({ submitted: short, resolvedUrl: resolved, postId: firstId });
+        expect(fetchRedirect).toHaveBeenCalledTimes(2);
+        expect(fetchRedirect).toHaveBeenNthCalledWith(1, short, expect.objectContaining({ method: 'HEAD', redirect: 'manual' }));
+
+        await expect(resolveLinkedInShortPostUrl(short, fetchRedirect, async () => ['127.0.0.1'])).rejects.toMatchObject({ code: 'INVALID_INPUT' });
+        await expect(resolveLinkedInShortPostUrl(short, async () => new Response(null, { status: 301, headers: { location: 'https://evil.example/posts/x-activity-123/' } }), lookupPublic))
+            .rejects.toMatchObject({ code: 'INVALID_INPUT' });
+        await expect(resolveLinkedInShortPostUrl(short, async () => new Response(null, { status: 301, headers: { location: 'https://www.linkedin.com/in/member/' } }), lookupPublic))
+            .rejects.toMatchObject({ code: 'INVALID_INPUT' });
+        await expect(resolveLinkedInShortPostUrl(short, async () => new Response(null, { status: 301, headers: { location: short } }), lookupPublic))
+            .rejects.toMatchObject({ code: 'INVALID_INPUT' });
+
+        const prepared = await resolvePostInputShortLinks('19-post-engagements', { postIds: [`${short}, ${secondId}`] },
+            async () => new Response(null, { status: 301, headers: { location: resolved } }), lookupPublic);
+        expect(prepared.input['postIds']).toEqual([`${resolved}, ${secondId}`]);
+        expect(prepared.resolvedShortLinks).toEqual([{ submitted: short, resolvedUrl: resolved, postId: firstId }]);
     });
 });

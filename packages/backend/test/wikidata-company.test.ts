@@ -14,9 +14,61 @@ test('Wikidata rejects unsupported LinkedIn taxonomy and oversized requests befo
     .rejects.toMatchObject({ code: 'WIKIDATA_UNSUPPORTED_FILTER' });
   await expect(acquire('04-company-search', { keyword: 'example', page_number: 2, limit: 50 }))
     .rejects.toMatchObject({ code: 'WIKIDATA_SEARCH_WINDOW' });
-  await expect(acquire('02-company-detail', { identifier: Array(51).fill(selector.identifier[0]) }))
+  await expect(acquire('02-company-detail', { identifier: Array(1001).fill(selector.identifier[0]) }))
     .rejects.toMatchObject({ code: 'INVALID_INPUT' });
   expect(upstream).not.toHaveBeenCalled();
+});
+
+test('Wikidata batches >50 distinct identifiers, deduplicates aliases, hydrates all labels and preserves partial failures', async () => {
+  const identifiers = Array.from({ length: 55 }, (_, index) => `controlled-org-${index + 1}`);
+  const withDuplicates = [...identifiers, 'https://www.linkedin.com/company/controlled-org-1/home/'];
+  const entityIdOf = (index: number) => `Q${1000 + index}`;
+  const sparqlCalls: string[] = [];
+  const wbCalls: string[][] = [];
+  const upstream = vi.fn<typeof fetch>().mockImplementation(async resource => {
+    const url = new URL(String(resource));
+    if (url.hostname === 'query.wikidata.org') {
+      const query = url.searchParams.get('query') ?? '';
+      sparqlCalls.push(query);
+      if (sparqlCalls.length === 2) return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
+      const bindings = identifiers.slice(0, 50).map((slug, index) => ({
+        slug: { value: slug },
+        item: { value: `http://www.wikidata.org/entity/${entityIdOf(index + 1)}` },
+      }));
+      return Response.json({ results: { bindings } });
+    }
+    const ids = (url.searchParams.get('ids') ?? '').split('|').filter(Boolean);
+    wbCalls.push(ids);
+    const props = url.searchParams.get('props') ?? '';
+    if (props === 'labels') {
+      return Response.json({ entities: Object.fromEntries(ids.map(id => [id, { id, labels: { en: { value: `Industry ${id}` } } }])) });
+    }
+    const entities = Object.fromEntries(ids.map(id => {
+      const index = Number(id.slice(1)) - 1000;
+      const slug = `controlled-org-${index}`;
+      return [id, {
+        id,
+        labels: { en: { value: `Company ${index}` } },
+        claims: {
+          P4264: [{ rank: 'normal', mainsnak: { snaktype: 'value', datavalue: { value: slug } } }],
+          P452: [
+            { rank: 'normal', mainsnak: { snaktype: 'value', datavalue: { value: { id: `Q9${String(index).padStart(3, '0')}` } } } },
+            { rank: 'normal', mainsnak: { snaktype: 'value', datavalue: { value: { id: `Q8${String(index).padStart(3, '0')}` } } } },
+          ],
+        },
+      }];
+    }));
+    return Response.json({ entities });
+  });
+  const acquire = createWikidataCompany(contact, upstream);
+  const result = await acquire('02-company-detail', { identifier: withDuplicates });
+  const { rows } = execute(companyDetail, result.actorInput);
+  expect(sparqlCalls).toHaveLength(2);
+  expect(wbCalls).toHaveLength(3);
+  expect(rows).toHaveLength(50);
+  expect(rows[49]).toMatchObject({ basic_info: { name: 'Company 50', industries: ['Industry Q9050', 'Industry Q8050'] } });
+  expect(result.missingIds).toEqual(identifiers.slice(50));
+  expect(result.provenance).toMatchObject({ partial_batch_error: { code: 'WIKIDATA_RATE_LIMITED' } });
 });
 
 test('Wikidata distinguishes upstream rate limiting from a missing result and pauses subsequent requests', async () => {

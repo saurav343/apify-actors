@@ -54,7 +54,7 @@ function pageSlug(value: string): string | undefined {
     const address = new URL(value);
     if (address.origin !== 'https://www.linkedin.com' && address.origin !== 'https://linkedin.com') return undefined;
     if (address.username || address.password) return undefined;
-    return /^\/company\/([\da-z][\da-z-]*)\/?$/i.exec(address.pathname)?.[1]?.toLowerCase();
+    return /^\/company\/([\da-z][\da-z-]*)(?:\/(?:home|about|posts|jobs|people|life|events|videos|mycompany))?\/?$/i.exec(address.pathname)?.[1]?.toLowerCase();
   } catch {
     return undefined;
   }

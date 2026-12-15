@@ -28,8 +28,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "556f8ed43c4b77b78994caa617df76e4920ff9e03fa8eab244c82d52bef77bce",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-detail",
+      "artifactFingerprint": "c24ccbedb15170f7e25cdeb5133a08ac037bafe452a52db50e115ededa3ded8c",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-detail",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -112,8 +112,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "b62d4de87a5a23cf216be04fe520c6740b1126d996fd83a0acd80ce0bf60830b",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-company-detail",
+      "artifactFingerprint": "872c22bc21d046004c0345035ca3a314756b18b8c870ef58bb3de0c378c89142",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-company-detail",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -213,8 +213,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "d13ea09d7af914d92f205226e1ff3ae3f1aed5a757aaa620b0c357e6c1076517",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-search",
+      "artifactFingerprint": "56a4ffc4feb39ff38e88b5656d7f68b73d8d56874c3b3e4ace38fe38ebf78c71",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-search",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -297,8 +297,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "ef5587621e8df9620dbf2b45ea0c67fe97148318132133705e73ad994c3d30d2",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-company-search",
+      "artifactFingerprint": "b2cf24647a93f227c7f9e336d550d94ad05e597ca699a0c638a58f5b0b482ba7",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-company-search",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -381,8 +381,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "08a04d3b7c1c87bafcea8fb6ce8f5b5289e2a2040a36a86b674d8e917496a5a2",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-batch",
+      "artifactFingerprint": "0a07863fc068a201622078b453f3fc909bca64d9573d96d49fcb317c602c77a6",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-batch",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -471,8 +471,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "db8b80ce5e630dba544b0155ba0749e56719865ede749e49b2d7d2bd58a7ce6a",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-full-sections",
+      "artifactFingerprint": "8ac380d0cc8f2d98616dc2a096811e8b23b4bf5972b6f75292f09b2df14c42ad",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-full-sections",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -555,8 +555,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "aeffce9812212d578c3ca2d4e44c6e94bad4c4d3256783ff45bb515eb1fc6caa",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-company-employees",
+      "artifactFingerprint": "f6c670d03e227f68bf37c5ba424d1d24b8ef92adb7075847e1545077225b3554",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-company-employees",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -639,8 +639,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "9bee84b71e49dc7751431c959f333bc3ab2dfbd174791e720b6d75eb24309438",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-company-posts-batch",
+      "artifactFingerprint": "0d70fd6090d641d307be7176fd452dadfb964b680934c141ea9227c58eb4d8fc",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-company-posts-batch",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -743,8 +743,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "37c85110a79b9a5cd35577ecd96c4225cde1d6661f36a571b79bcbc32ba3fcc9",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-posts",
+      "artifactFingerprint": "1d9b11dfac965d9f335c971cc30e9e73a8dfd82f95c635f2301c8b0b31a7792f",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-posts",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -833,8 +833,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "324bd3079c63ab7b174858d1082f13fef4e40ce396b72cda9f0969ee4c397eed",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-mass-profile-posts",
+      "artifactFingerprint": "906560a58e8520168b05041c1245c93cb4f4d0b3620af66585814fead7c92a29",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-mass-profile-posts",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -933,8 +933,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "a1ac840f391430f0443529f4899bd8673e5201b93f52c52691e804d77833c1e8",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-posts-search",
+      "artifactFingerprint": "fc2570d57e16c80d6ffce951d6ac8820c5ce8cd9e39a0d26e4a98f4f1f85a2c0",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-posts-search",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -1017,8 +1017,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "6b14bbd350e7ec224eac916183082489a3f3cb5a4219086732cb3516f020dd8f",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-company-posts",
+      "artifactFingerprint": "1a3e812c1b6e7e23a5863812904e1d0a396a150d2e17460a94e8e718590a8ab0",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-company-posts",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -1112,8 +1112,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "3c0abbdc769b1bb9aa07ec47bd6e71c47e457486c9b1a7287d6c3b78eb879cc1",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-post-detail",
+      "artifactFingerprint": "db81314a994dd10633b371e252c0fb6d4956d9bbb631fbed1931b6628f694483",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-post-detail",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -1213,7 +1213,7 @@
         "Independent authorized live acquisition has not been demonstrated."
       ],
       "artifactFingerprint": "f52d2be04b8a31f8a3670ecee5294b5791ad76ad5f58b7e1f1e91cd3d5d9db61",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-jobs-search",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-jobs-search",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -1297,7 +1297,7 @@
         "Permitted live acquisition of LinkedIn job listings remains unavailable."
       ],
       "artifactFingerprint": "858d17aa536c50917a47e2142833cb4c00bc9e09ca6ccf0ac392efd05bcfa03b",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-job-detail",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-job-detail",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "alternativeSource": {
@@ -1395,8 +1395,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "8de8e76c72949d40272c126c577e486f2a9ec3947aa252c6072e80e911b52d36",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-reactions",
+      "artifactFingerprint": "640907782b840e07af987e03a6b210610ad77897b3f0d4d91db1fe8b0d6e0166",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-reactions",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -1489,8 +1489,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "68a137662c08eb322509f59f67ad6d7f098d708386345d250bd2794b272515a2",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-post-reactions",
+      "artifactFingerprint": "0ca970b711fdc8363621d88ec198488223477233c47336a21b7e86325dac531f",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-post-reactions",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -1589,8 +1589,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "1123673d0d6f98164c643651e043bd7daa6de25ec47f19e672e663adb0856d34",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-profile-comments",
+      "artifactFingerprint": "7c78bad655cfdc1403ea05db77f449d51cd5c7c7b43d39c75262633fe3ccc7f5",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-profile-comments",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -1692,8 +1692,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "a74e55b30645a7d770cae5c808c0d9b7211706d3334dd46367ae8ce86db735c9",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-post-engagements",
+      "artifactFingerprint": "7f2f710e656c7568d99265e31afe138ec0752fad0054e0eb819e1e1e25eab8ce",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-post-engagements",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "localContractAudit": {
@@ -1792,8 +1792,8 @@
       "knownBlockers": [
         "Independent authorized live acquisition has not been demonstrated."
       ],
-      "artifactFingerprint": "669feceaf5fd72e36c416e6df027580798eed74ed665ef0d16680e82d2d7b861",
-      "artifactPath": "dist-actors/build-avIBWr/scoped-post-reshares",
+      "artifactFingerprint": "f73a5d4f9c3041fa877dfa67c38b1ae925666643b1239937b754c8e6907d364d",
+      "artifactPath": "dist-actors/build-A9gp5x/scoped-post-reshares",
       "localApiStatus": "SYNTHETIC_TEST_PASSED",
       "studioFormStatus": "SYNTHETIC_TEST_PASSED",
       "linkedinProduct": {
@@ -1865,11 +1865,15 @@
     "entry": "Frontend/index.html",
     "start": "npm run start:app",
     "browserStatus": "SYNTHETIC_TEST_PASSED",
-    "evidence": "test-results/owner-profile-batch/browser-regressions/browser-report.json"
+    "evidence": "test-results/actor-studio/browser-report.json"
   },
   "independentProfilePilot": {
     "status": "PARTIAL",
-    "actors": ["01-profile-detail", "05-profile-batch", "06-profile-full-sections"],
+    "actors": [
+      "01-profile-detail",
+      "05-profile-batch",
+      "06-profile-full-sections"
+    ],
     "source": "owner_portfolio_profile",
     "distinctConsentedProfiles": 2,
     "displayOnly": true,

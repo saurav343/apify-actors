@@ -175,3 +175,43 @@ test('preserves per-profile attribution on bulk lookup with missing and duplicat
   expect(payload.rows[0]).toMatchObject({ totalProcessed: 250, totalFailed: 1 });
   expect(Object.keys(payload.rows[0]?.results ?? {})).toHaveLength(250);
 });
+
+test('Actors 13, 17, 19 and 20 resolve verified short links and distinguish URL resolution from post acquisition', async () => {
+  const short = 'https://lnkd.in/p/dRcQR7DF';
+  const postId = '7536694111009943553';
+  const resolvedUrl = `https://www.linkedin.com/posts/author_topic-share-${postId}-x1/`;
+  const shortServer = createServer({
+    shortLinkLookup: async () => ['130.211.32.14'],
+    shortLinkFetch: async () => new Response(null, { status: 301, headers: { location: `${resolvedUrl}?utm_source=app` } }),
+  }).listen(0, '127.0.0.1');
+  await new Promise<void>(resolve => shortServer.once('listening', resolve));
+  const shortBase = `http://127.0.0.1:${(shortServer.address() as AddressInfo).port}`;
+  try {
+    for (const [id, fieldName, data] of [
+      ['13-post-detail', 'post_urls', { posts: [{ id: postId, text: 'Resolved post' }] }],
+      ['17-post-reactions', 'post_urls', { reactions: [{ post_id: postId, reaction_type: 'LIKE' }] }],
+      ['19-post-engagements', 'postIds', { comments: [{ post_id: postId, comment_id: '11', text: 'Hi' }] }],
+      ['20-post-reshares', 'post_urls', { reshares: [{ original_post_id: postId, id: '22' }] }],
+    ] as const) {
+      const blocked = await fetch(`${shortBase}/api/actors/${id}/run`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [fieldName]: [short] }),
+      });
+      expect(blocked.status).toBe(422);
+      expect(await blocked.json()).toMatchObject({
+        error: { code: 'LIVE_SOURCE_BLOCKED', resolvedShortLinks: [{ submitted: short, resolvedUrl, postId }] },
+      });
+
+      const ok = await fetch(`${shortBase}/api/actors/${id}/run`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [fieldName]: [short], sourceData: data }),
+      });
+      expect(ok.status).toBe(200);
+      expect(await ok.json()).toMatchObject({
+        actor: id, rowCount: 1, resolvedShortLinks: [{ submitted: short, resolvedUrl, postId }],
+      });
+    }
+  } finally {
+    await new Promise<void>((resolve, reject) => shortServer.close(error => error ? reject(error) : resolve()));
+  }
+});

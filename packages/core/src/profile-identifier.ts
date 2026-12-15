@@ -20,11 +20,14 @@ export function profileKey(value: unknown): string | undefined {
   const urn = /^urn:li:(?:member|person|fsd_profile|fs_miniProfile):([a-z0-9_-]+)$/iu.exec(candidate)?.[1];
   if (urn !== undefined) return `urn:${urn}`;
   if (/^AC[ow][A-Za-z0-9_-]{8,}$/u.test(candidate)) return `urn:${candidate}`;
+  const wd = /^wikidata:(q\d+)$/iu.exec(candidate)?.[1];
+  if (wd !== undefined) return `wikidata:${wd.toLowerCase()}`;
   const identifier = slug.test(candidate) ? candidate : memberUrl(candidate)?.slug;
   return identifier === undefined ? undefined : `slug:${identifier.normalize('NFKC').toLowerCase()}`;
 }
 
 export function profileLabel(key: string): string {
+  if (key.startsWith('wikidata:')) return `wikidata:${key.slice(9).toUpperCase()}`;
   return key.startsWith('urn:') ? `urn:li:member:${key.slice(4)}` : key.slice(5);
 }
 

@@ -49,7 +49,7 @@ test('Community probe can start with the company Page URL and bind its official 
     .mockResolvedValueOnce(page([acl]))
     .mockResolvedValueOnce(Response.json({ id: 123456, vanityName: 'test-page', localizedName: 'Test Page' }))
     .mockResolvedValueOnce(page([post]));
-  const result = await probeLinkedInCommunity({ accessToken: options.accessToken, page: 'https://www.linkedin.com/company/test-page/' }, upstream);
+  const result = await probeLinkedInCommunity({ accessToken: options.accessToken, page: 'https://www.linkedin.com/company/test-page/home/' }, upstream);
   const urls = upstream.mock.calls.map(([url]) => new URL(String(url)));
   expect(urls[0]?.pathname).toBe('/rest/organizations');
   expect(urls[0]?.searchParams.get('q')).toBe('vanityName');

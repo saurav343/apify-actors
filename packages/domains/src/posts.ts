@@ -53,6 +53,8 @@ function linkedinPath(raw: string): string | undefined {
     }
 }
 
+export { isPublicIpAddress, resolveLinkedInShortPostUrl, resolvePostInputShortLinks, shortPostUrl, type HostLookup, type ShortLinkResolution } from './short-link.ts';
+
 /** Parse an exact post identity without converting long LinkedIn IDs to a number. */
 export function postIdentifier(value: unknown): string | undefined {
     const direct = numericId(value);
@@ -79,7 +81,7 @@ function ownerIdentifier(value: unknown, kind: 'profile' | 'company'): string | 
     if (raw === undefined) return numericId(value);
     const path = linkedinPath(raw);
     if (path !== undefined) {
-        const pattern = /^\/company\/([\p{L}\p{N}_.-]+)$/iu;
+        const pattern = /^\/company\/([\p{L}\p{N}][\p{L}\p{N}_.-]*)(?:\/(?:home|about|posts|jobs|people|life|events|videos|mycompany))?$/iu;
         const match = path.match(pattern)?.[1];
         return match === undefined ? undefined : folded(match);
     }

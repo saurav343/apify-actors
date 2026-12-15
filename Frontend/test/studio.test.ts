@@ -7,6 +7,7 @@ import { createServer } from '../../packages/backend/src/server.ts';
 import { definitions } from '../../packages/backend/src/catalog.ts';
 import { richProfileBatchFixture, smokeFixtures } from '../../packages/core/test/fixtures.ts';
 import { defaults, formFields, parseObject, planRuns, readValues, uniqueValues, valueErrors } from '../src/input.ts';
+import type { Schema } from '../src/input.ts';
 import { exportData, fieldsOf, filterRows, projectRows } from '../src/export.ts';
 import { strFromU8, unzipSync } from 'fflate';
 
@@ -255,4 +256,28 @@ test('Profile Batch has no output row when every split request fails', async () 
     expect(run).toMatchObject({ status: 'Failed', count: 0, rows: [] });
     expect(run.logs.filter(log => log.includes('Connection interrupted'))).toHaveLength(2);
   } finally { spy.mockRestore(); }
+});
+
+test('Studio accepts lnkd.in short links for post Actors (13, 17, 19, 20) in Form and JSON modes and /home/ company URLs', () => {
+  const short = 'https://lnkd.in/p/dRcQR7DF';
+  for (const [id, fieldName] of [['13-post-detail', 'post_urls'], ['17-post-reactions', 'post_urls'],
+    ['19-post-engagements', 'postIds'], ['20-post-reshares', 'post_urls']] as const) {
+    const def = definitions.get(id)!;
+    const actor: ActorDetails = { id, title: id, description: '', sourceModes: ['authorized_json'],
+      liveAcquisition: 'BLOCKED', inputSchema: def.inputSchema as Schema, outputSchema: def.outputSchema as Schema };
+    const field = formFields(actor.inputSchema).find(item => item.name === fieldName)!;
+    expect(valueErrors(field, [short])).toEqual([]);
+    const draft = createDraft(actor);
+    draft.values[fieldName] = [short];
+    expect(requestsFor(actor, draft).requests).toMatchObject([{ [fieldName]: [short] }]);
+    changeInputMode(draft, 'json', actor.inputSchema);
+    expect(requestsFor(actor, draft).requests).toMatchObject([{ [fieldName]: [short] }]);
+    changeInputMode(draft, 'form', actor.inputSchema);
+    expect(draft.values[fieldName]).toEqual([short]);
+    expect(valueErrors(field, ['http://lnkd.in/p/dRcQR7DF', 'https://lnkd.in/']).map(e => e.index)).toEqual([0, 1]);
+  }
+  const companyField = formFields(definitions.get('02-company-detail')!.inputSchema as Schema).find(item => item.name === 'identifier')!;
+  expect(valueErrors(companyField, ['https://www.linkedin.com/company/codealpha/home/'])).toEqual([]);
+  const profileField = formFields(definitions.get('01-profile-detail')!.inputSchema as Schema).find(item => item.name === 'username')!;
+  expect(valueErrors(profileField, [short]).length).toBe(1);
 });

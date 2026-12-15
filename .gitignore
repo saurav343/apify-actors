@@ -28,6 +28,7 @@ apify_storage/
 node_modules/
 dist-actors/
 dist-studio/
+dist-extension/
 test-results/
 
 
@@ -40,5 +41,6 @@ __pycache__/
 dist/
 dist-actors/
 dist-studio/
+dist-extension/
 test-results/
 *.log

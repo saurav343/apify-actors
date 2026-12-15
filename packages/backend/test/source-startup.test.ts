@@ -9,15 +9,18 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { expect, test } from 'vitest';
 import { createServer } from '../src/server.ts';
 
-test('the normal backend entry loads the optional contact from the persistent startup file', async () => {
+test('the normal backend entry loads the optional contact and portfolio URLs from the persistent startup file', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'actor-studio-source-'));
   const probe = createPortProbe().listen(0, '127.0.0.1');
   await once(probe, 'listening');
   const port = (probe.address() as AddressInfo).port;
   await new Promise<void>((done, fail) => probe.close(error => error ? fail(error) : done()));
-  await writeFile(join(directory, '.env.local'), 'ACTOR_WIKIDATA_CONTACT=https://example.test/contact\n');
+  await writeFile(join(directory, '.env.local'),
+    'ACTOR_WIKIDATA_CONTACT=https://example.test/contact\n'
+    + 'ACTOR_PORTFOLIO_PROFILE_URLS=https://www.linkedin.com/in/controlled-example-1/, https://www.linkedin.com/in/controlled-example-2/\n');
   const env = { ...process.env, ACTOR_PORT: String(port), ACTOR_HOST: '127.0.0.1' } as NodeJS.ProcessEnv;
   delete env['ACTOR_WIKIDATA_CONTACT'];
+  delete env['ACTOR_PORTFOLIO_PROFILE_URLS'];
   const child = spawn(process.execPath, ['--env-file-if-exists=.env.local', resolve('packages/backend/src/main.ts')],
     { cwd: directory, env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
   const exit = once(child, 'exit');
@@ -27,6 +30,8 @@ test('the normal backend entry loads the optional contact from the persistent st
     const { actors } = await (await fetch(`http://127.0.0.1:${port}/api/actors`)).json();
     expect(actors.filter((actor: { sourceModes: string[] }) => actor.sourceModes.includes('wikidata_company')).map((actor: { id: string }) => actor.id))
       .toEqual(['02-company-detail', '04-company-search']);
+    expect(actors.filter((actor: { sourceModes: string[] }) => actor.sourceModes.includes('owner_portfolio_profile')).map((actor: { id: string }) => actor.id))
+      .toEqual(['01-profile-detail', '05-profile-batch', '06-profile-full-sections']);
   } finally {
     if (child.exitCode === null && child.signalCode === null) child.kill();
     await exit;

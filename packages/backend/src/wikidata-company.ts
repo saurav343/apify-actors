@@ -10,8 +10,18 @@ const entityId = /^Q[1-9]\d*$/;
 const slugPattern = /^[\p{L}\p{N}][\p{L}\p{N}_.&'，-]{0,127}$/u;
 const numericCompanyId = /^[1-9]\d{0,31}$/;
 const scope = 50;
+const detailMaxIdentifiers = 1000;
 const cacheTime = 5 * 60_000;
 const byteLimit = 8 * 1024 * 1024;
+const maxSparqlEncodedLength = 3200;
+
+function chunks<T>(items: readonly T[], size = scope): T[][] {
+  const groups: T[][] = [];
+  for (let index = 0; index < items.length; index += size) {
+    groups.push(items.slice(index, index + size));
+  }
+  return groups;
+}
 
 export function supportsWikidataCompany(actor: string): boolean {
   return actor === wikidataCompanyDetailsActor || actor === searchActor;
@@ -60,16 +70,23 @@ function contactAgent(contact: string): string {
 function transport(contact: string, fetchWikidata: typeof fetch) {
   const agent = contactAgent(contact);
   const cache = new Map<string, { data: Row; retrievedAt: number }>();
+  const minIntervalMs = fetchWikidata === fetch ? 120 : 0;
   let next = Promise.resolve();
+  let lastNetworkAt = 0;
   let backoffUntil = 0;
   async function get(endpoint: string, params: Record<string, string>) {
     const url = `${endpoint}?${new URLSearchParams(params)}`;
     const cached = cache.get(url);
     if (cached && Date.now() - cached.retrievedAt < cacheTime) return cached;
     if (Date.now() < backoffUntil) throw new ActorError('WIKIDATA_RATE_LIMITED', 'Wikidata requested a pause before further requests.');
+    if (minIntervalMs > 0 && lastNetworkAt > 0) {
+      const waitMs = minIntervalMs - (Date.now() - lastNetworkAt);
+      if (waitMs > 0) await new Promise<void>(resolve => setTimeout(resolve, waitMs));
+    }
+    lastNetworkAt = Date.now();
     let response: Response;
     try {
-      response = await fetchWikidata(url, { signal: AbortSignal.timeout(8000), redirect: 'error', headers: {
+      response = await fetchWikidata(url, { signal: AbortSignal.timeout(12_000), redirect: 'error', headers: {
         'User-Agent': agent, Accept: endpoint === queryService ? 'application/sparql-results+json' : 'application/json',
       } });
     } catch { throw unavailable(); }
@@ -195,7 +212,9 @@ function company(entity: Row, labels: Map<string, string>, slug: string, company
 
 export function createWikidataCompany(contact: string, fetchWikidata: typeof fetch = fetch) {
   const get = transport(contact, fetchWikidata);
-  const action = (params: Record<string, string>) => get(actionApi, { format: 'json', formatversion: '2', ...params });
+  const action = (params: Record<string, string>) => get(actionApi, {
+    format: 'json', formatversion: '2', ...(fetchWikidata === fetch ? { maxlag: '5' } : {}), ...params,
+  });
   async function search(keyword: string) {
     if (!/^[\p{L}\p{N}][\p{L}\p{N}\p{M} .,&'’+_-]{0,119}$/u.test(keyword)) {
       throw new ActorError('INVALID_INPUT', 'Use a company keyword or phrase of up to 120 characters for Wikidata.');
@@ -207,37 +226,65 @@ export function createWikidataCompany(contact: string, fetchWikidata: typeof fet
     return rows(hits).flatMap(hit => typeof hit['title'] === 'string' && entityId.test(hit['title']) ? [hit['title']] : []);
   }
 
-  async function resolve(ids: string[], kind: 'slug' | 'numeric' | 'name' = 'slug') {
+  async function resolve(ids: string[], kind: 'slug' | 'numeric' | 'name' = 'slug'): Promise<Map<string, Set<string>>> {
+    const matches = new Map<string, Set<string>>();
+    if (!ids.length) return matches;
     const bindingName = kind === 'numeric' ? 'id' : kind;
     const relation = kind === 'numeric'
       ? '?statement pq:P14756 ?id; ps:P4264 ?slug; wikibase:rank ?rank . ?item p:P4264 ?statement . '
         + 'FILTER(?rank != wikibase:DeprecatedRank) FILTER NOT EXISTS { ?statement pq:P582 ?end . }'
       : kind === 'name' ? '?item rdfs:label ?name; wdt:P4264 ?slug .' : '?item wdt:P4264 ?slug .';
-    const literals = ids.flatMap(id => {
+    const maxPerBatch = kind === 'name' ? 15 : scope;
+    const literalGroups = (group: readonly string[]) => group.flatMap(id => {
       const encoded = JSON.stringify(id);
       return kind === 'name' ? [`${encoded}@en`, `${encoded}@mul`] : [encoded];
     });
-    const query = `SELECT DISTINCT ?${bindingName} ?item WHERE { VALUES ?${bindingName} { ${literals.join(' ')} } ${relation} } LIMIT ${scope * 3}`;
-    const { data } = await get(queryService, { query, format: 'json' });
-    const result = row(data['results'])['bindings'];
-    if (!Array.isArray(result) || result.length >= scope * 3) throw badResponse();
-    const matches = new Map<string, Set<string>>();
-    for (const binding of rows(result)) {
-      const identifier = text(row(binding[bindingName])['value']);
-      const id = text(row(binding['item'])['value'])?.match(/^https?:\/\/www\.wikidata\.org\/entity\/(Q[1-9]\d*)$/)?.[1];
-      if (!identifier || !id || !ids.includes(identifier)) throw badResponse();
-      const found = matches.get(identifier) ?? new Set<string>();
-      found.add(id);
-      matches.set(identifier, found);
+    const buildQuery = (group: readonly string[], limit: number) =>
+      `SELECT DISTINCT ?${bindingName} ?item WHERE { VALUES ?${bindingName} { ${literalGroups(group).join(' ')} } ${relation} } LIMIT ${limit}`;
+
+    const batches: string[][] = [];
+    let current: string[] = [];
+    for (const id of ids) {
+      const candidate = [...current, id];
+      const limit = Math.max(scope * 3, candidate.length * 4);
+      if (current.length > 0 && (candidate.length > maxPerBatch ||
+          encodeURIComponent(buildQuery(candidate, limit)).length > maxSparqlEncodedLength)) {
+        batches.push(current);
+        current = [id];
+      } else {
+        current = candidate;
+      }
+    }
+    if (current.length) batches.push(current);
+
+    for (const batch of batches) {
+      const chunkLimit = Math.max(scope * 3, batch.length * 4);
+      const { data } = await get(queryService, { query: buildQuery(batch, chunkLimit), format: 'json' });
+      const result = row(data['results'])['bindings'];
+      if (!Array.isArray(result) || result.length >= chunkLimit) throw badResponse();
+      for (const binding of rows(result)) {
+        const identifier = text(row(binding[bindingName])['value']);
+        const id = text(row(binding['item'])['value'])?.match(/^https?:\/\/www\.wikidata\.org\/entity\/(Q[1-9]\d*)$/)?.[1];
+        if (!identifier || !id || !batch.includes(identifier)) throw badResponse();
+        const found = matches.get(identifier) ?? new Set<string>();
+        found.add(id);
+        matches.set(identifier, found);
+      }
     }
     return matches;
   }
 
-  async function entities(ids: string[], props: string) {
+  async function entities(ids: string[], props: string): Promise<{ entities: Row; retrievedAt: number }> {
     if (!ids.length) return { entities: {} as Row, retrievedAt: Date.now() };
-    const { data, retrievedAt } = await action({ action: 'wbgetentities', ids: ids.join('|'), props, languages: 'en|mul' });
-    if (!isRow(data['entities'])) throw badResponse();
-    return { entities: data['entities'], retrievedAt };
+    const combined: Row = {};
+    let retrievedAt = Date.now();
+    for (const group of chunks(ids, scope)) {
+      const { data, retrievedAt: stamp } = await action({ action: 'wbgetentities', ids: group.join('|'), props, languages: 'en|mul' });
+      if (!isRow(data['entities'])) throw badResponse();
+      Object.assign(combined, data['entities']);
+      retrievedAt = stamp;
+    }
+    return { entities: combined, retrievedAt };
   }
 
   return async (actorId: string, input: Row) => {
@@ -247,15 +294,51 @@ export function createWikidataCompany(contact: string, fetchWikidata: typeof fet
     const numericBySelector = new Map<string, string>();
     const namesBySelector = new Map<string, string>();
     const matches = new Map<string, Set<string>>();
-    let numericMatches = new Map<string, Set<string>>();
-    let nameMatches = new Map<string, Set<string>>();
-    let ids: string[];
+    const numericMatches = new Map<string, Set<string>>();
+    const nameMatches = new Map<string, Set<string>>();
+    const validEntities = new Map<string, Row>();
+    const labels = new Map<string, string>();
+    let latestRetrievedAt = Date.now();
+    let partialFailure: { code: string; message: string } | undefined;
+
+    async function hydrateBatch(ids: string[]): Promise<void> {
+      if (!ids.length) return;
+      const data = await entities(ids, 'labels|descriptions|claims|info');
+      latestRetrievedAt = data.retrievedAt;
+      const batchValid = ids.map(id => row(data.entities[id])).filter(entry => typeof entry['id'] === 'string' && ids.includes(entry['id']) && linkedSlugs(entry).length);
+      for (const entity of batchValid) validEntities.set(String(entity['id']), entity);
+      if (!detail) {
+        for (const entity of batchValid) {
+          const itemId = String(entity['id']);
+          for (const id of qualifiedCompanyIds(entity).values()) {
+            const found = numericMatches.get(id) ?? new Set<string>();
+            found.add(itemId);
+            numericMatches.set(id, found);
+          }
+        }
+      }
+      const missingLabels = [...new Set(batchValid.flatMap(entry => [...references(entry, 'P452'), ...references(entry, 'P159')]))]
+        .filter(id => !labels.has(id));
+      if (!missingLabels.length) return;
+      const related = await entities(missingLabels, 'labels');
+      for (const id of missingLabels) {
+        const label = displayLabel(row(related.entities[id]));
+        if (label) labels.set(id, label);
+      }
+    }
+
     if (detail) {
-      if (selectors.length > scope) throw new ActorError('INVALID_INPUT', 'Use at most 50 company identifiers per Wikidata run.');
+      if (selectors.length > detailMaxIdentifiers) {
+        throw new ActorError('INVALID_INPUT', `Use at most ${detailMaxIdentifiers} company identifiers per Wikidata run.`);
+      }
+      const keyGroups = new Map<string, string[]>();
       const candidates = new Map<string, string[]>();
       for (const selector of selectors) {
         const key = companyKey(selector);
         if (!key) throw new ActorError('INVALID_INPUT', 'Use a valid LinkedIn company URL or identifier.');
+        const group = keyGroups.get(key) ?? [];
+        group.push(selector);
+        keyGroups.set(key, group);
         if (key.startsWith('id:')) {
           const numeric = key.slice('id:'.length);
           if (numericCompanyId.test(numeric)) numericBySelector.set(selector, numeric);
@@ -272,18 +355,64 @@ export function createWikidataCompany(contact: string, fetchWikidata: typeof fet
       if (!candidates.size && !numericBySelector.size && !namesBySelector.size) {
         throw new ActorError('WIKIDATA_UNSUPPORTED_IDENTIFIER', 'Use a LinkedIn company URL, vanity slug, numeric organization ID, or a company name up to 120 characters.');
       }
-      const resolved = candidates.size ? await resolve([...new Set([...candidates.values()].flat())].sort()) : new Map<string, Set<string>>();
-      for (const [selector, slugs] of candidates) {
-        const slug = slugs.find(candidate => resolved.has(candidate));
-        if (!slug) continue;
-        slugsBySelector.set(selector, slug);
-        matches.set(slug, resolved.get(slug)!);
-        namesBySelector.delete(selector);
+
+      // Stream batches of 50 unique company keys so partial progress survives late transient Wikimedia limits.
+      const uniqueBatches = chunks([...keyGroups.values()], scope);
+      let resolvedCount = 0;
+      for (const [batchIndex, group] of uniqueBatches.entries()) {
+        const batchSelectors = group.flat();
+        const batchCandidates = batchSelectors.filter(selector => candidates.has(selector));
+        const batchNumeric = [...new Set(batchSelectors.flatMap(selector => numericBySelector.get(selector) ?? []))].sort();
+        const batchNames = [...new Set(batchSelectors.flatMap(selector => namesBySelector.get(selector) ?? []))].sort();
+        const batchEntityIds = new Set<string>();
+        try {
+          const resolved = batchCandidates.length
+            ? await resolve([...new Set(batchCandidates.flatMap(selector => candidates.get(selector)!))].sort())
+            : new Map<string, Set<string>>();
+          const unresolvedNames: string[] = [];
+          for (const selector of batchCandidates) {
+            const slug = candidates.get(selector)!.find(candidate => resolved.has(candidate));
+            if (slug) {
+              slugsBySelector.set(selector, slug);
+              const foundIds = resolved.get(slug)!;
+              matches.set(slug, foundIds);
+              if (foundIds.size === 1) batchEntityIds.add([...foundIds][0]!);
+            } else {
+              const name = namesBySelector.get(selector);
+              if (name) unresolvedNames.push(name);
+            }
+          }
+          if (batchNumeric.length) {
+            const foundNumeric = await resolve(batchNumeric, 'numeric');
+            for (const [id, foundIds] of foundNumeric) {
+              numericMatches.set(id, foundIds);
+              if (foundIds.size === 1) batchEntityIds.add([...foundIds][0]!);
+            }
+          }
+          const namesToQuery = batchCandidates.length ? [...new Set(unresolvedNames)].sort() : batchNames;
+          if (namesToQuery.length) {
+            const foundNames = await resolve(namesToQuery, 'name');
+            for (const [name, foundIds] of foundNames) {
+              nameMatches.set(name, foundIds);
+              if (foundIds.size === 1) batchEntityIds.add([...foundIds][0]!);
+            }
+          }
+          await hydrateBatch([...batchEntityIds]);
+          resolvedCount += batchEntityIds.size;
+        } catch (error) {
+          const transient = error instanceof ActorError && ['WIKIDATA_RATE_LIMITED', 'WIKIDATA_UNAVAILABLE'].includes(error.code);
+          if (!transient) throw error;
+          if (batchEntityIds.size > 0 && validEntities.size === 0) {
+            try {
+              await hydrateBatch([...batchEntityIds]);
+              resolvedCount += validEntities.size;
+            } catch { /* Fall back to rethrowing if nothing could be hydrated. */ }
+          }
+          if (batchIndex === 0 && resolvedCount === 0 && validEntities.size === 0) throw error;
+          partialFailure = { code: error.code, message: error.message };
+          break;
+        }
       }
-      if (numericBySelector.size) numericMatches = await resolve([...new Set(numericBySelector.values())].sort(), 'numeric');
-      if (namesBySelector.size) nameMatches = await resolve([...new Set(namesBySelector.values())].sort(), 'name');
-      ids = [...new Set([...matches.values(), ...numericMatches.values(), ...nameMatches.values()]
-        .flatMap(found => found.size === 1 ? [...found] : []))];
     } else {
       if (text(input['location_ids'])?.trim() || text(input['industry_ids'])?.trim()) {
         throw new ActorError('WIKIDATA_UNSUPPORTED_FILTER', 'Wikidata does not support LinkedIn location or industry IDs.');
@@ -291,29 +420,16 @@ export function createWikidataCompany(contact: string, fetchWikidata: typeof fet
       if (Number(input['page_number'] ?? 1) * Number(input['limit'] ?? scope) > scope) {
         throw new ActorError('WIKIDATA_SEARCH_WINDOW', 'Wikidata search is limited to the first 50 candidate records. Reduce the page number or page size.');
       }
-      ids = [...new Set(await search(String(input['keyword']).trim()))];
+      await hydrateBatch([...new Set(await search(String(input['keyword']).trim()))]);
     }
 
-    const data = await entities(ids, 'labels|descriptions|claims|info');
-    const valid = ids.map(id => row(data.entities[id])).filter(entry => typeof entry['id'] === 'string' && ids.includes(entry['id']) && linkedSlugs(entry).length);
+    const valid = [...validEntities.values()];
     const qualifiedIdsByItem = new Map(valid.map(entity => [String(entity['id']), qualifiedCompanyIds(entity)]));
-    if (!detail) {
-      for (const [itemId, identifiers] of qualifiedIdsByItem) {
-        for (const id of identifiers.values()) {
-          const found = numericMatches.get(id) ?? new Set<string>();
-          found.add(itemId);
-          numericMatches.set(id, found);
-        }
-      }
-    }
-    const labelIds = [...new Set(valid.flatMap(entry => [...references(entry, 'P452'), ...references(entry, 'P159')]))].slice(0, scope);
-    const related = await entities(labelIds, 'labels');
-    const labels = new Map(labelIds.flatMap(id => {
-      const label = displayLabel(row(related.entities[id]));
-      return label ? [[id, label] as const] : [];
-    }));
-    const retrievedAt = new Date(data.retrievedAt).toISOString();
-    const provenance = { provider: wikidataCompanySource, origin: 'wikidata', license: 'CC0-1.0', retrieved_at: retrievedAt };
+    const retrievedAt = new Date(latestRetrievedAt).toISOString();
+    const provenance: Row = {
+      provider: wikidataCompanySource, origin: 'wikidata', license: 'CC0-1.0', retrieved_at: retrievedAt,
+      ...(partialFailure ? { partial_batch_error: partialFailure } : {}),
+    };
     const provenanceByUrl = new Map<string, Row>();
     const bySlug = new Map<string, Row>();
     const byNumericId = new Set<string>();

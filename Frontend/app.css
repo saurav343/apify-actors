@@ -1120,3 +1120,89 @@ dialog::backdrop {
     width: 100%;
   }
 }
+
+.acquisition-mode-section {
+  margin-bottom: 16px;
+}
+.acquisition-mode-section .field-label {
+  display: block;
+  margin-bottom: 8px;
+}
+.acquisition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.acquisition-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.acquisition-card:hover {
+  border-color: #c7d0e8;
+}
+.acquisition-card.selected {
+  border-color: var(--primary);
+  background: #f5f7ff;
+}
+.acquisition-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.acquisition-card-head input[type="radio"] {
+  accent-color: var(--primary);
+  margin: 0;
+}
+.browser-actions {
+  margin: 8px 0;
+  gap: 8px;
+}
+.pairing-banner {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--pale);
+  border: 1px solid #d4daf9;
+}
+.ext-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+  background: #b7c0d2;
+}
+.ext-dot[data-state="ready"] {
+  background: #1d9d61;
+}
+.ext-dot[data-state="warn"] {
+  background: #d99018;
+}
+.ext-dot[data-state="failed"] {
+  background: var(--danger);
+}
+.browser-progress-box {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f8f9fd;
+}
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+@media (max-width: 680px) {
+  .acquisition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

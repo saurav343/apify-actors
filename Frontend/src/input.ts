@@ -132,16 +132,21 @@ function identifierError(field: Field, value: string): string | undefined {
   if (!kind) return undefined;
   if (kind === 'profile') return profileKey(value) ? undefined : 'Enter a valid LinkedIn profile URL.';
   const bareLinkedIn = /^(?:[\w-]+\.)*linkedin\.com\//i.test(value);
-  if (!/:\/|linkedin\.com|^\/\//i.test(value)) {
+  const bareShort = kind === 'post' && /^lnkd\.in\//i.test(value);
+  if (!/:\/|linkedin\.com|^\/\//i.test(value) && !bareShort) {
     if (kind === 'job' && !/^[1-9]\d*$/.test(value)) return 'Use a LinkedIn job URL or a numeric job ID.';
     if (kind === 'post' && !/^(?:urn:li:(?:activity|share|ugcPost):)?[1-9]\d*$/i.test(value)) return 'Use a LinkedIn post URL or ID.';
     return undefined;
   }
   try {
-    const url = new URL(bareLinkedIn && kind !== 'job' ? `https://${value}` : value);
+    const url = new URL((bareLinkedIn && kind !== 'job') || bareShort ? `https://${value}` : value);
     const path = decodeURIComponent(url.pathname);
+    if (kind === 'post' && url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+      !url.search && !url.hash && url.hostname.toLowerCase() === 'lnkd.in' && /^\/(?:(?:p|g|e)\/)?[A-Za-z0-9_-]{3,64}\/?$/u.test(path)) {
+      return undefined;
+    }
     const validPath = {
-      company: /^\/company\/[\p{L}\p{N}][\p{L}\p{N}_-]*\/?$/iu,
+      company: /^\/company\/[\p{L}\p{N}][\p{L}\p{N}_-]*(?:\/(?:home|about|posts|jobs|people|life|events|videos|mycompany))?\/?$/iu,
       job: /^\/jobs\/view\/(?:[^/]+-)?[1-9]\d*\/?$/i,
       post: /^\/(?:posts\/[^/]+[-_](?:activity|share|ugcPost)-\d+(?:-[^/]+)?|feed\/update\/urn:li:(?:activity|share|ugcPost):\d+)\/?$/i,
     }[kind];

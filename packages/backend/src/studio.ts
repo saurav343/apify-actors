@@ -12,11 +12,18 @@ const workspace = resolve(import.meta.dirname, '../../..');
 
 export function isStudioPath(path: string): boolean { return assets.has(path); }
 
-export async function serveStudio(path: string, response: ServerResponse): Promise<void> {
+export async function serveStudio(path: string, response: ServerResponse, browserServiceOrigin?: string): Promise<void> {
   const [file, contentType] = assets.get(path)!;
+  const connectSources = ["'self'", 'http://127.0.0.1:8788', 'http://localhost:8788'];
+  if (browserServiceOrigin && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/u.test(browserServiceOrigin) && !connectSources.includes(browserServiceOrigin)) {
+    connectSources.push(browserServiceOrigin);
+  }
   try {
     const body = await readFile(resolve(workspace, file!));
-    response.setHeader('Content-Security-Policy', "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    response.setHeader(
+      'Content-Security-Policy',
+      `default-src 'self'; connect-src ${connectSources.join(' ')}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
+    );
     response.writeHead(200, { 'Content-Type': contentType!, 'Content-Length': body.length });
     response.end(body);
   } catch {

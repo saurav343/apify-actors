@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Actor Studio Browser Agent</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div class="brand-wrap">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Actor Studio Browser Agent</h1>
+            <p class="brand-sub">Browser acquisition for Actor Studio</p>
+          </div>
+        </div>
+        <button id="menu-toggle" class="icon-btn" type="button" title="Connection settings" aria-label="Connection settings">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="1.7" />
+            <circle cx="12" cy="12" r="1.7" />
+            <circle cx="12" cy="18.5" r="1.7" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="status-row" aria-live="polite">
+        <span id="status-dot" class="status-dot" data-state="disconnected"></span>
+        <div>
+          <p id="status-heading" class="status-heading">Not connected</p>
+          <p id="status-url" class="status-sub">http://127.0.0.1:8787</p>
+        </div>
+      </section>
+
+      <section class="run-card">
+        <p class="run-card-label">Current run</p>
+        <div class="run-row">
+          <div class="run-title-wrap">
+            <span class="run-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m19 0v-2a4 4 0 0 0-3-4m-5-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm3-4a4 4 0 0 1 0 8" />
+              </svg>
+            </span>
+            <div>
+              <p id="run-actor" class="run-actor">Browser Agent</p>
+              <p id="run-message" class="run-message">Pair with Actor Studio to begin.</p>
+            </div>
+          </div>
+          <span id="run-badge" class="badge badge-neutral">Idle</span>
+        </div>
+        <div id="permission-box" class="permission-box" hidden>
+          <p id="permission-note" class="permission-note"></p>
+          <button id="grant-permission-btn" class="btn-primary-small" type="button">Grant site permission</button>
+        </div>
+      </section>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <button id="open-studio-btn" class="btn-outline" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 4h6v6M10 14 20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" />
+        </svg>
+        Open Actor Studio
+      </button>
+
+      <button id="settings-toggle-btn" class="btn-ghost" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-2a7.6 7.6 0 0 0 0-2l2-1.5-2-3.4-2.3.8a7.4 7.4 0 0 0-1.7-1l-.4-2.4h-4l-.4 2.4a7.4 7.4 0 0 0-1.7 1L6.6 6.1l-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.4 2.3-.8a7.4 7.4 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7.4 7.4 0 0 0 1.7-1l2.3.8 2-3.4-2-1.5Z" />
+        </svg>
+        Connection settings
+      </button>
+
+      <section id="settings-panel" class="settings-panel" hidden>
+        <div id="pair-section" class="field-group">
+          <label for="pairing-code-input" class="field-label">Pairing code from Actor Studio</label>
+          <div class="inline-row">
+            <input id="pairing-code-input" class="text-input code-input" type="text" maxlength="8" placeholder="ABC123" autocomplete="off" />
+            <button id="pair-btn" class="btn-primary-small" type="button">Pair</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="service-url-input" class="field-label">Mode B service URL</label>
+          <input id="service-url-input" class="text-input" type="url" value="http://127.0.0.1:8788" />
+        </div>
+        <div class="field-group">
+          <label for="studio-url-input" class="field-label">Actor Studio URL</label>
+          <input id="studio-url-input" class="text-input" type="url" value="http://127.0.0.1:8787" />
+        </div>
+        <div class="settings-actions">
+          <button id="save-settings-btn" class="btn-secondary-small" type="button">Save &amp; Ping</button>
+          <button id="disconnect-btn" class="btn-danger-small" type="button" hidden>Revoke pairing</button>
+        </div>
+        <p id="extension-meta" class="meta-line"></p>
+      </section>
+
+      <footer class="popup-footer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Zm-3-10 2 2 4-4" />
+        </svg>
+        <span>Only runs on authorized pages.</span>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

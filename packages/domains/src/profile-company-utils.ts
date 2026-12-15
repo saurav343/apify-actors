@@ -81,6 +81,8 @@ export function assignAliases(row: Row, aliases: Readonly<Record<string, readonl
     return output;
 }
 
+const companySubpaths = new Set(['home', 'about', 'posts', 'jobs', 'people', 'life', 'events', 'videos', 'mycompany']);
+
 function linkedinPath(value: string, prefix: 'in' | 'company'): string | undefined {
     const urlLike = /^(?:[a-z][a-z0-9+.-]*:\/\/|(?:[a-z0-9-]+\.)*linkedin\.com\/)/iu.test(value);
     if (!urlLike) return undefined;
@@ -93,7 +95,9 @@ function linkedinPath(value: string, prefix: 'in' | 'company'): string | undefin
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.port ||
         !/^(?:[a-z0-9-]+\.)*linkedin\.com$/iu.test(url.hostname)) return undefined;
     const [, type, encodedId, ...rest] = url.pathname.split('/');
-    if (type !== prefix || !encodedId || rest.some(Boolean)) return undefined;
+    const hasAllowedSubpath = prefix === 'company' && rest.length >= 1 &&
+        companySubpaths.has(rest[0]!.toLowerCase()) && rest.slice(1).every((segment) => !segment);
+    if (type !== prefix || !encodedId || (rest.some(Boolean) && !hasAllowedSubpath)) return undefined;
     try {
         const id = decodeURIComponent(encodedId);
         return /^[\p{L}\p{N}][\p{L}\p{N}_-]*$/u.test(id) ? id : undefined;
@@ -109,6 +113,8 @@ export function companyKey(value: unknown): string | undefined {
     if (!text) return undefined;
     const urn = /^urn:li:(?:company|organization):(\d+)$/iu.exec(text)?.[1];
     if (urn !== undefined || /^\d+$/u.test(text)) return `id:${urn ?? text}`;
+    const wd = /^wikidata:(q\d+)$/iu.exec(text)?.[1];
+    if (wd !== undefined) return `wikidata:${wd.toLowerCase()}`;
     const slug = companySlug(text);
     if (slug !== undefined) return /^\d+$/u.test(slug) ? `id:${slug}` : `company:${normalized(slug)}`;
     if (/^[\p{L}\p{N}][\p{L}\p{N}\p{M} .,&()'’+_-]*$/u.test(text)) return `company:${normalized(text)}`;

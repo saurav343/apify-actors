@@ -1,10 +1,13 @@
 import { Buffer } from 'node:buffer';
+import { randomUUID } from 'node:crypto';
 import { createServer as createHttpServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { TextDecoder } from 'node:util';
-import { ActorError, execute } from '@linkedin-actors/core';
+import { isRow, ActorError, execute } from '@linkedin-actors/core';
+import { resolvePostInputShortLinks, type HostLookup } from '@linkedin-actors/domains/posts';
+import { ACQUISITION_CONTRACT_VERSION, RightsViolationError, executeDirectViaContract } from '../../acquisition-contract/src/index.ts';
 import { createAcquisition } from './acquisition.ts';
 import { apiSchemas, definitions, summarize } from './catalog.ts';
 import { exportRows } from './export.ts';
@@ -32,6 +35,9 @@ interface ServerOptions {
   wikidataFetch?: typeof fetch;
   portfolioProfileUrls?: readonly string[];
   portfolioFetch?: typeof fetch;
+  shortLinkFetch?: typeof fetch;
+  shortLinkLookup?: HostLookup;
+  browserServiceOrigin?: string;
 }
 
 class RequestError extends Error {
@@ -136,7 +142,7 @@ function sendError(request: IncomingMessage, response: ServerResponse, error: un
     }
     const status = error.code === 'INVALID_INPUT' || error.code === 'INVALID_JSON' ? 400
       : ['PUBLISHER_IDENTIFIER_OUT_OF_SCOPE', 'PUBLISHER_EMAIL_OUT_OF_SCOPE', 'PORTFOLIO_OUT_OF_SCOPE'].includes(error.code) ? 403
-      : ['PUBLISHER_RATE_LIMITED', 'PUBLISHER_UNAVAILABLE', 'WIKIDATA_RATE_LIMITED', 'WIKIDATA_UNAVAILABLE'].includes(error.code) ? 503
+      : ['PUBLISHER_RATE_LIMITED', 'PUBLISHER_UNAVAILABLE', 'WIKIDATA_RATE_LIMITED', 'WIKIDATA_UNAVAILABLE', 'SHORTLINK_UNAVAILABLE'].includes(error.code) ? 503
       : ['WIKIDATA_BAD_RESPONSE', 'PORTFOLIO_BAD_RESPONSE'].includes(error.code) ? 502
       : error.code === 'PORTFOLIO_UNAVAILABLE' ? 503
       : error.code.startsWith('PUBLISHER_') ? 502
@@ -181,7 +187,7 @@ export function createServer(options: ServerOptions = {}): Server {
     const { pathname, searchParams } = new URL(rawUrl, 'http://actor.invalid');
     if (isStudioPath(pathname)) {
       allowMethod(request, response, 'GET');
-      await serveStudio(pathname, response);
+      await serveStudio(pathname, response, options.browserServiceOrigin);
       return;
     }
     if (pathname === '/health') {
@@ -211,7 +217,11 @@ export function createServer(options: ServerOptions = {}): Server {
     activeRuns++;
     try {
       const start = performance.now();
-      const input = await readJson(request, limit);
+      const rawInput = await readJson(request, limit);
+      const prepared = isRow(rawInput)
+        ? await resolvePostInputShortLinks(definition.id, rawInput, options.shortLinkFetch, options.shortLinkLookup)
+        : { input: rawInput, resolvedShortLinks: [] };
+      const input = prepared.input;
       const publisher = acquisition.publisherForRequest(definition.id, input);
       if (publisher) {
         if (!loopbackPeers.has(request.socket.remoteAddress ?? '')) {
@@ -239,27 +249,45 @@ export function createServer(options: ServerOptions = {}): Server {
       }
       const acquired = await acquisition.resolve(definition, input);
       let result: ReturnType<typeof execute>;
+      let contractVersion: string = ACQUISITION_CONTRACT_VERSION;
       try {
-        result = execute(definition, acquired?.actorInput ?? input);
+        const directHandoff = executeDirectViaContract(definition, acquired?.actorInput ?? input, {
+          requestId: `modea_${randomUUID()}`,
+          ...(acquired ? { sourceType: acquired.source } : {}),
+          ...(acquired ? { publisherDisplayOnly: Boolean(acquired.displayOnly) } : {}),
+          requestedAction: format === 'json' ? 'display' : 'export',
+        });
+        result = directHandoff.result;
+        if (directHandoff.envelope) contractVersion = directHandoff.envelope.contractVersion;
       } catch (error) {
+        if (error instanceof RightsViolationError) {
+          throw new RequestError(403, 'EXPORT_NOT_PERMITTED', error.message);
+        }
         if (!(error instanceof ActorError) || error.code !== 'LIVE_SOURCE_BLOCKED') throw error;
         const reason = acquisition.linkedinStatus(definition.id);
         const unconfiguredSources = acquisition.missingSources(definition.id);
-        const message = unconfiguredSources.includes(wikidataCompanySource)
+        const resolutionPrefix = prepared.resolvedShortLinks.length
+          ? `Resolved short URL ${prepared.resolvedShortLinks.map(item => `${item.submitted} -> ${item.postId}`).join(', ')} to canonical LinkedIn post identity; live post acquisition failed: `
+          : '';
+        const baseMessage = unconfiguredSources.includes(wikidataCompanySource)
           ? 'Wikidata company enrichment is available. The backend operator contact is missing.'
           : unconfiguredSources.length ? 'The independent publisher adapter needs an approved feed for this Actor.'
           : reason === 'ADAPTER_NOT_IMPLEMENTED' ? 'This Actor has no live LinkedIn acquisition adapter.'
           : 'This Actor has no active LinkedIn source configured on the backend.';
+        const message = `${resolutionPrefix}${baseMessage}`;
         sendJson(response, 422, { error: { code: error.code, stage: 'source_selection', reason, message,
-          ...(unconfiguredSources.length ? { unconfiguredSources } : {}) } });
+          ...(unconfiguredSources.length ? { unconfiguredSources } : {}),
+          ...(prepared.resolvedShortLinks.length ? { resolvedShortLinks: prepared.resolvedShortLinks } : {}) } });
         return;
       }
       const source = acquired?.source ?? result.source;
       const rows = acquired ? result.rows.map(row => ({ ...row, source_provenance: acquired.provenanceForRow?.(row) ?? acquired.provenance })) : result.rows;
       const rowCount = rows.length;
+      response.setHeader('X-Acquisition-Contract', contractVersion);
       if (format === 'json') {
         sendJson(response, 200, {
           actor: definition.id, source, rowCount, ...(acquired?.missingIds ? { missingIds: acquired.missingIds } : {}),
+          ...(prepared.resolvedShortLinks.length ? { resolvedShortLinks: prepared.resolvedShortLinks } : {}),
           ...(acquired?.displayOnly ? { displayOnly: true, provenance: acquired.provenance } : {}),
           durationMs: Math.round(performance.now() - start), rows,
         });
