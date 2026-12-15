@@ -79,19 +79,19 @@ from selenium.webdriver.chrome.options import Options
 
 logger = logging.getLogger("linkedin")
 
-# Profile sections in LinkedIn's current server-driven layout. Each card lives
-# in a container whose data-testid contains the substring below, and each entry
-# inside it is a [componentkey^="entity-collection-item"] node. We harvest them
-# straight from the main profile page (the old /details/<kind>/ sub-pages and the
-# /company/ · /school/ link seeds are gone in this layout). Order here is the
-# order the sections are emitted.
-SECTION_TESTIDS = [
-    ("ExperienceTopLevelSection",  "experience"),
-    ("EducationTopLevelSection",   "education"),
-    ("CertificationTopLevel",      "certifications"),
-    ("Projects",                   "projects"),
-    ("Skills",                     "skills"),
-    ("LanguageTopLevel",           "languages"),
+# List sections, collected from their dedicated /in/<slug>/details/<kind>/ page.
+# Each entry on those pages is a [componentkey^="entity-collection-item"] node.
+# The detail pages serve the COMPLETE list (not the 2-3 the main profile card
+# shows), and—unlike the main profile—they reliably render once the tab is
+# focus-emulated, so we use them as the source of truth for these sections.
+# (url-kind, schema-name)
+DETAIL_KINDS = [
+    ("experience",     "experience"),
+    ("education",      "education"),
+    ("certifications", "certifications"),
+    ("projects",       "projects"),
+    ("skills",         "skills"),
+    ("languages",      "languages"),
 ]
 
 _MEMBER_URN_RE = re.compile(r"urn:li:fsd_profile:(ACoAA[A-Za-z0-9_-]+)")
@@ -309,6 +309,8 @@ def parse_skill_entity(lines: List[str]) -> Dict:
         m = re.match(r"(\d[\d,]*)\s+endorsement", l, re.I)
         if m:
             endorsements = int(m.group(1).replace(",", ""))
+        elif re.match(r"show all .*detail", l, re.I):
+            continue
         elif not _NOISE_RE.search(l):
             context.append(l)
     return {"name": name, "context": "; ".join(context), "endorsements": endorsements}
@@ -336,7 +338,30 @@ _SECTION_PARSERS = {
 def setup_driver(port: int = 9222) -> webdriver.Chrome:
     options = Options()
     options.add_experimental_option("debuggerAddress", f"127.0.0.1:{port}")
-    return webdriver.Chrome(options=options)
+    driver = webdriver.Chrome(options=options)
+    # The tab we attach to is usually backgrounded: document.visibilityState is
+    # 'hidden' and the page is not focused. LinkedIn's current layout defers
+    # fetching the profile's lazy cards (experience, education, certifications,
+    # skills, …) until the tab is visible and focused, so without this you get
+    # only the header + activity feed and every deep section comes back empty.
+    # Emulate focus and give the tab a real (tall) viewport so an Intersection
+    # Observer actually sees the section sentinels and loads them.
+    try:
+        driver.execute_cdp_cmd("Emulation.setFocusEmulationEnabled", {"enabled": True})
+        driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride",
+                               {"width": 1366, "height": 1800,
+                                "deviceScaleFactor": 1, "mobile": False})
+    except Exception as exc:
+        logger.warning("could not enable focus/viewport emulation: %s", exc)
+    return driver
+
+
+def _activate(driver: webdriver.Chrome) -> None:
+    """Bring the attached tab to the foreground (best-effort)."""
+    try:
+        driver.execute_cdp_cmd("Page.bringToFront", {})
+    except Exception:
+        pass
 
 
 def is_blocked(driver: webdriver.Chrome) -> bool:
@@ -443,115 +468,147 @@ def extract_profile_dom(driver: webdriver.Chrome) -> Dict:
     return raw
 
 
-def harvest_sections(driver: webdriver.Chrome) -> Dict[str, List[List[str]]]:
-    """
-    Scroll the main profile page and collect one list-of-text-lines per entry for
-    every section in SECTION_TESTIDS, plus raw text for Activity (posts) and
-    Recommendations.
+_ENTITY_JS = r"""
+    const main = document.querySelector('main') || document.body;
+    const out = [], seen = new Set();
+    main.querySelectorAll('[componentkey^="entity-collection-item"]').forEach(it => {
+        // skip a nested entity (take the outermost card only)
+        if (it.parentElement && it.parentElement.closest('[componentkey^="entity-collection-item"]')) return;
+        const key = it.getAttribute('componentkey');
+        if (seen.has(key)) return;
+        seen.add(key);
+        const lines = (it.innerText || '').split('\n').map(x => x.trim()).filter(Boolean);
+        if (lines.length) out.push(lines);
+    });
+    return out;
+"""
 
-    The current layout virtualizes these cards: each mounts when it scrolls into
-    view and unmounts when it scrolls away, so we accumulate into a page-side
-    object during the scroll rather than reading once. Entries are deduped by
-    their stable componentkey; a section with no entity nodes still keeps its
-    visible text as a fallback.
+
+def harvest_detail(driver: webdriver.Chrome, slug: str, kind: str) -> List[List[str]]:
     """
-    driver.execute_script("""
-        window.__li = window.__li || {items:{}, text:{}};
-    """)
-    harvest_js = r"""
-        const MAP = arguments[0];               // [[testidSubstr, name], …]
-        const H = window.__li;
-        MAP.forEach(([sub, name]) => {
-            document.querySelectorAll('[data-testid*="' + sub + '"]').forEach(sec => {
-                H.items[name] = H.items[name] || {};
-                sec.querySelectorAll('[componentkey^="entity-collection-item"]').forEach(it => {
-                    const k = it.getAttribute('componentkey');
-                    const lines = (it.innerText || '').split('\n').map(x => x.trim()).filter(Boolean);
-                    if (lines.length) H.items[name][k] = lines;
-                });
-                const ft = (sec.innerText || '').trim();
-                if (ft.length > (H.text[name] || '').length) H.text[name] = ft;
-            });
-        });
-        // Heading-keyed text for sections without a stable testid (Recommendations)
-        // and for the Activity feed (posts). Keep the longest snapshot of each.
-        document.querySelectorAll('main h2, main h3').forEach(h => {
-            const label = (h.innerText || '').trim().toLowerCase();
-            let want = '';
-            if (label.startsWith('recommendation')) want = 'recommendations';
-            else if (label === 'activity') want = 'activity';
-            if (!want) return;
-            let sec = h;
-            for (let i = 0; i < 7 && sec; i++) { if (sec.tagName === 'SECTION') break; sec = sec.parentElement; }
-            sec = sec || h.parentElement;
-            const t = (sec.innerText || '').trim();
-            if (t.length > (H.text[want] || '').length) H.text[want] = t;
-        });
+    Open /in/<slug>/details/<kind>/ and return one list-of-text-lines per entry.
+    These pages serve the complete list and render reliably under focus emulation.
+    Polls for entity nodes so a slow render is not mistaken for 'no entries'.
     """
-    # slow crawl down (and a short crawl back up) so every card mounts at least once
-    driver.execute_script("window.scrollTo(0, 0)")
-    time.sleep(0.8)
-    for i in range(60):
-        driver.execute_script(harvest_js, SECTION_TESTIDS)
-        driver.execute_script("window.scrollBy(0, 350)")
-        time.sleep(0.6)
-        at_bottom = driver.execute_script(
-            "return (window.scrollY + window.innerHeight) >= document.body.scrollHeight - 80")
-        if at_bottom and i > 6:
+    try:
+        driver.get(f"https://www.linkedin.com/in/{slug}/details/{kind}/")
+    except Exception:
+        return []
+    _activate(driver)
+    deadline = time.time() + 15
+    while time.time() < deadline:
+        try:
+            n = driver.execute_script(
+                "return document.querySelectorAll('main [componentkey^=\"entity-collection-item\"]').length")
+        except Exception:
+            n = 0
+        if n:
             break
-    for _ in range(12):
-        driver.execute_script(harvest_js, SECTION_TESTIDS)
-        driver.execute_script("window.scrollBy(0, -600)")
-        time.sleep(0.35)
-    driver.execute_script(harvest_js, SECTION_TESTIDS)
+        driver.execute_script("window.scrollBy(0, 600)")
+        time.sleep(1.0)
+    _settle(driver, scrolls=5)
+    try:
+        return driver.execute_script(_ENTITY_JS) or []
+    except Exception as exc:
+        logger.warning("  detail harvest failed for %s/%s: %s", slug, kind, exc)
+        return []
 
-    store = driver.execute_script("return window.__li") or {"items": {}, "text": {}}
-    items = store.get("items", {})
-    text = store.get("text", {})
-    out: Dict[str, List[List[str]]] = {}
-    for _sub, name in SECTION_TESTIDS:
-        out[name] = list(items.get(name, {}).values())
-    out["_text_recommendations"] = [text.get("recommendations", "")]
-    out["_text_activity"] = [text.get("activity", "")]
-    return out
+
+def harvest_activity(driver: webdriver.Chrome) -> str:
+    """Return the Activity feed's text from the loaded main profile (for posts)."""
+    _settle(driver, scrolls=5)
+    try:
+        return driver.execute_script(r"""
+            let best = '';
+            document.querySelectorAll('main h2, main h3').forEach(h => {
+                if ((h.innerText || '').trim().toLowerCase() === 'activity') {
+                    let s = h;
+                    for (let i = 0; i < 7 && s; i++) { if (s.tagName === 'SECTION') break; s = s.parentElement; }
+                    s = s || h.parentElement;
+                    const t = (s.innerText || '').trim();
+                    if (t.length > best.length) best = t;
+                }
+            });
+            return best;
+        """) or ""
+    except Exception:
+        return ""
+
+
+def harvest_recommendations_text(driver: webdriver.Chrome, slug: str) -> str:
+    """Return the text of /in/<slug>/details/recommendations/ (no entity nodes)."""
+    try:
+        driver.get(f"https://www.linkedin.com/in/{slug}/details/recommendations/")
+    except Exception:
+        return ""
+    _activate(driver)
+    time.sleep(4)
+    _settle(driver, scrolls=5)
+    try:
+        return driver.execute_script(
+            "return (document.querySelector('main') || document.body).innerText || ''") or ""
+    except Exception:
+        return ""
 
 
 _DEGREE_RE = re.compile(r"^·?\s*(1st|2nd|3rd)\b", re.I)
-_REL_RE = re.compile(
-    r"\b(19|20)\d{2}\b.*(worked|studied|managed|was\s|were\s|senior|taught|"
-    r"different compan|same)", re.I)
+
+
+_REL_LINE_RE = re.compile(
+    r"([A-Z][a-z]+ \d{1,2}, \d{4}|\b(19|20)\d{2}\b).*"
+    r"(worked|studied|managed|was |were |taught|different compan|same (team|group|compan))",
+    re.I)
+# trailing chrome on the /details/recommendations/ page, where the list ends
+_REC_END_RE = re.compile(
+    r"^(More profiles for you|People you may know|You might like|Explore Premium|"
+    r"Others named|People also viewed)$", re.I)
 
 
 def parse_recommendations(section_text: str) -> List[Dict]:
     """
-    Parse the visible received-recommendation(s) from the card text. Block shape:
+    Parse received recommendations from /details/recommendations/ text. Each block:
         <name> / "· 3rd+" / <headline> / <date + relationship> / <body…>
-    Only the entry(ies) shown on the card are here; the rest sit behind "Show all"
-    (the /details/recommendations/ overlay), which this layout won't serve.
+    Entries are delimited by their relationship/date line; the header of the next
+    entry (name, optional degree, headline) sits just above its own date line.
     """
     if not section_text:
         return []
     lines = _clean_lines(section_text)
-    lines = [l for l in lines
-             if l.lower().rstrip("s") not in {"recommendation", "received", "given"}
-             and not re.match(r"received\s*\(\d+\)", l, re.I)
-             and l.lower() != "show all"]
-    if not lines:
+    out: List[str] = []
+    for l in lines:
+        if _REC_END_RE.match(l):
+            break   # reached the "More profiles for you" footer
+        if (l.lower().rstrip("s") in {"recommendation", "received", "given"}
+                or re.match(r"(received|given)\s*\(\d+\)", l, re.I)
+                or l.lower() == "show all"):
+            continue
+        out.append(l)
+    lines = out
+    rel_idx = [i for i, l in enumerate(lines) if _REL_LINE_RE.search(l)]
+    if not rel_idx:
         return []
-    name = lines[0]
-    i = 1
-    while i < len(lines) and _DEGREE_RE.match(lines[i]):
-        i += 1
-    headline = lines[i] if i < len(lines) and not _REL_RE.search(lines[i]) else ""
-    if headline:
-        i += 1
-    relationship, body_start = "", i
-    for j in range(i, len(lines)):
-        if _REL_RE.search(lines[j]) or re.match(r"[A-Z][a-z]+ \d{1,2}, \d{4}", lines[j]):
-            relationship = lines[j]; body_start = j + 1; break
-    text = "\n".join(lines[body_start:]).strip()
-    return [{"recommenderName": name, "recommenderHeadline": headline,
-             "relationship": relationship, "text": text}] if name else []
+    recs: List[Dict] = []
+    for k, ri in enumerate(rel_idx):
+        # header of THIS entry: the line before ri is the headline, optionally a
+        # degree line above it, and the name above that.
+        hl_i = ri - 1
+        headline = lines[hl_i] if hl_i >= 0 else ""
+        name_i = hl_i - 1
+        if name_i >= 0 and _DEGREE_RE.match(lines[name_i]):
+            name_i -= 1
+        name = lines[name_i] if name_i >= 0 else ""
+        # body runs from after the date line to just above the NEXT entry's header
+        end = rel_idx[k + 1] - 1 if k + 1 < len(rel_idx) else len(lines)
+        if k + 1 < len(rel_idx):
+            nxt_name_i = rel_idx[k + 1] - 2
+            if nxt_name_i - 1 >= 0 and _DEGREE_RE.match(lines[nxt_name_i]):
+                nxt_name_i -= 1
+            end = nxt_name_i
+        text = "\n".join(lines[ri + 1:end]).strip()
+        if name:
+            recs.append({"recommenderName": name, "recommenderHeadline": headline,
+                         "relationship": lines[ri], "text": text})
+    return recs
 
 
 def parse_posts(activity_text: str, author: str = "") -> List[Dict]:
@@ -595,6 +652,7 @@ def extract_contact_info(driver: webdriver.Chrome, slug: str) -> Dict:
     """
     try:
         driver.get(f"https://www.linkedin.com/in/{slug}/overlay/contact-info/")
+        _activate(driver)
     except Exception:
         return {}
     info: Dict = {"websites": [], "email": None, "phone": None, "twitter": None,
@@ -659,9 +717,8 @@ def map_to_schema(raw: Dict) -> Dict:
     skills         = parsed("skills")
     languages      = parsed("languages")
 
-    recommendations = parse_recommendations(
-        (sections.get("_text_recommendations") or [""])[0])
-    posts = parse_posts((sections.get("_text_activity") or [""])[0], author=top["name"])
+    recommendations = parse_recommendations(raw.get("_rec_text", ""))
+    posts = parse_posts(raw.get("_activity", ""), author=top["name"])
 
     present = [{"companyName": e["companyName"]} for e in experience
                if e.get("endDate", {}).get("text") == "Present" and e.get("companyName")]
@@ -709,6 +766,7 @@ def scrape_profile(driver: webdriver.Chrome, slug: str,
                    with_details: bool = True) -> Dict:
     """Scrape one profile by slug. Returns {} if it does not render."""
     driver.get(f"https://www.linkedin.com/in/{slug}/")
+    _activate(driver)
     time.sleep(5)
     if is_blocked(driver):
         logger.warning("  %s: blocked/challenge wall", slug)
@@ -721,11 +779,16 @@ def scrape_profile(driver: webdriver.Chrome, slug: str,
         return {}
 
     if with_details:
-        # Harvest the below-the-fold cards from the main page (experience,
-        # education, certifications, projects, skills, languages, recommendations,
-        # posts), then open the contact-info overlay. Do contact-info LAST because
-        # it navigates away from the profile.
-        raw["_sections"] = harvest_sections(driver)
+        # Posts come from the Activity feed on the MAIN page — capture it before
+        # navigating away to the detail pages.
+        raw["_activity"] = harvest_activity(driver)
+        # Each list section comes from its own /details/<kind>/ page (complete
+        # list, reliable render). Recommendations and contact-info last.
+        sections: Dict[str, List[List[str]]] = {}
+        for kind, name in DETAIL_KINDS:
+            sections[name] = harvest_detail(driver, slug, kind)
+        raw["_sections"] = sections
+        raw["_rec_text"] = harvest_recommendations_text(driver, slug)
         raw["_contact"] = extract_contact_info(driver, slug)
 
     profile = map_to_schema(raw)

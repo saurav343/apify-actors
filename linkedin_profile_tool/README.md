@@ -97,23 +97,28 @@ Needs `openpyxl` (in `requirements.txt`).
 
 ## How the deep fields are collected (and when they come back empty)
 
-LinkedIn's current profile layout is **server-driven and virtualized**: the
-below-the-fold cards (experience, education, skills, …) are fetched and mounted
-only as they scroll into view, so the scraper slowly scrolls the whole page and
-accumulates each card as it appears. Two consequences:
+LinkedIn's current profile layout is **server-driven**, and it only loads a
+profile's cards when the tab is *visible and focused*. The tab we attach to over
+the debug port is backgrounded (`document.visibilityState === 'hidden'`), so the
+scraper turns on **focus emulation** (CDP `Emulation.setFocusEmulationEnabled` +
+a tall viewport) before loading anything — without it you get only the header
+and activity feed and every deep section is empty.
 
-* **Throttling hits these hardest.** When LinkedIn soft-blocks you (too many
-  loads too fast), it serves a *stripped* profile shell where these cards never
-  load at all — you get the header but empty experience/education/etc. That is a
-  throttle, not an empty profile. Slow down, wait ~30–60 min, and retry.
-* **"Show all" lists are truncated.** Only the entries shown on the card itself
-  are captured. Full Projects / Skills / Languages / Recommendations lists live
-  behind "Show all" overlays this layout does not reliably serve to automation;
-  the section's true total still appears on the card.
-
-`contactInfo` reflects only what the member chose to share. Treat emails/phones
-as personal data: collect only from profiles you're authorized to, and keep
-volumes low (see the responsible-use note below).
+* **Lists come from their `/details/<kind>/` pages.** Experience, education,
+  certifications, projects, skills and languages are each read from their own
+  detail page, so you get the **complete** list (all 17 skills, not the 3 the
+  main card shows), not a truncated one. Recommendations come from
+  `/details/recommendations/`; posts from the main page's Activity feed.
+* **Throttling still matters.** Too many loads too fast and LinkedIn serves
+  stripped/empty pages (a soft-block, not an empty profile). The deep fetch is
+  ~8 page loads per profile, so keep the 15–30 s gap between people, don't run
+  huge lists, and if everything comes back empty, wait ~30–60 min and retry.
+* **`contactInfo` is best-effort and often empty.** The Contact-info overlay's
+  content does not render when the page is driven programmatically (the modal
+  opens but stays empty), so email/phone/websites usually come back `null` even
+  when the member has shared them. When it does populate, treat emails/phones as
+  personal data — collect only from profiles you're authorized to, at low volume
+  (see the responsible-use note below).
 
 ---
 
