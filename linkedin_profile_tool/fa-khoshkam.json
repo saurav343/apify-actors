@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ACoAACC_E-cBsVC57XAYPNBgFwUEYQYIj_gILMk",
+    "entityId": "ACoAACC_E-cBsVC57XAYPNBgFwUEYQYIj_gILMk",
+    "publicIdentifier": "fa-khoshkam",
+    "linkedinUrl": "https://www.linkedin.com/in/fa-khoshkam",
+    "firstName": "Faya",
+    "lastName": "Khoshkam",
+    "headline": "Frontend Developer | Building AI-powered products",
+    "pronouns": "",
+    "about": "",
+    "photo": "https://media.licdn.com/dms/image/v2/D4D16AQGkMTA_W4IoEg/profile-displaybackgroundimage-shrink_200_800/profile-displaybackgroundimage-shrink_200_800/0/1725479757110?e=1798675200&v=beta&t=IWrPaz5krsGYB6BdQmp_fD0czANqGWumC980CHCKPU8",
+    "verified": false,
+    "premium": false,
+    "influencer": false,
+    "openToWork": true,
+    "openToWorkDetail": "Istanbul, Türkiye | Hybrid · Remote",
+    "hiring": false,
+    "location": {
+      "linkedinText": "Istanbul, Türkiye",
+      "parsed": null
+    },
+    "connectionsCount": 189,
+    "followerCount": 219,
+    "influenceScore": 0.3497,
+    "currentPosition": [],
+    "experience": [
+      {
+        "position": "Freelance Frontend Developer",
+        "companyName": "Freelance",
+        "employmentType": "Freelance",
+        "duration": "Mar 2022 - May 2023 · 1 yr 3 mos",
+        "location": "",
+        "description": "Designed and maintained WordPress and React websites.",
+        "skills": "React.js and WordPress",
+        "endDate": {}
+      }
+    ],
+    "education": [
+      {
+        "schoolName": "Azarbaijan Shahid Madani University",
+        "schoolUrl": "https://www.linkedin.com/school/100054753/",
+        "degree": "Bachelor's of Computer engineer (IT)",
+        "period": "2015 – 2020"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Internet Webmaster Web Developer (CIW)",
+        "issuer": "CIW Iran",
+        "issued": "Jan 2017"
+      }
+    ],
+    "projects": [
+      {
+        "name": "Magnifier npm package",
+        "description": "* Available on GitHub *\n• Created a JavaScript package that lets users zoom in on images for product pages and galleries.\n• Provides easy integration with HTML and CSS for magnification.",
+        "skills": "npm, HTML5 and +2 skills"
+      },
+      {
+        "name": "Medical Landing Page",
+        "description": "* Available on GitHub *\nThis project is a medical landing page with beautiful animations and UI.",
+        "skills": "HTML5, css3 and +1 skill"
+      }
+    ],
+    "projectsTotalCount": 6,
+    "skills": [
+      {
+        "name": "TypeScript",
+        "context": "Pizza Slice; World Wise",
+        "endorsements": 3
+      },
+      {
+        "name": "React.js",
+        "context": "Freelance Frontend Developer at Freelance; Pizza Slice; World Wise",
+        "endorsements": null
+      }
+    ],
+    "skillsTotalCount": 17,
+    "languages": [
+      {
+        "name": "Azerbaijani",
+        "proficiency": "Native or bilingual proficiency"
+      },
+      {
+        "name": "English",
+        "proficiency": "Limited working proficiency"
+      }
+    ],
+    "languagesTotalCount": 4,
+    "receivedRecommendations": [
+      {
+        "recommenderName": "Amirreza Nasiri Karangah",
+        "recommenderHeadline": "Senior Software & DevOps Engineer",
+        "relationship": "September 3, 2023, Amirreza worked with Faya but they were at different companies",
+        "text": "Getting to collaborate with Fatemeh has been an enlightening experience. Her intellectual curiosity is evident, as she always seeks optimal solutions and is passionate about diving deep into the multifaceted world of programming and challenges.\nWhat particularly stands out is her impeccable UI design aptitude paired with her front-end expertise in JavaScript. Beyond her technical prowess, Fatemeh's warmth and charm make every interaction truly enjoyable. In a realm of many talents, she shines as a beacon of dedication and camaraderie."
+      }
+    ],
+    "posts": [
+      {
+        "type": "original",
+        "postedAgo": "6d",
+        "reactions": 115,
+        "comments": 31,
+        "reposts": 2,
+        "text": "I didn't buy a gift. I compiled one. 🤩\n\nSomeone I love turned 30 this month, and instead of a watch he got a tiny screen that thinks it's a person.\n\nWhen you turn it on, a fake terminal \"upgrades\" him to v30.0. Patience +15. Wisdom +10. Back pain: unlocked. Staying 29 forever: FAILED.\n\nThen the party starts. There's a cake you can actually blow out and a pixel cat called Pishi (I drew her, and she sulks if you forget to feed her).\n\nAnd because he's completely in love with planes and flying, there's a little plane game too, plus my favorite part: a live board showing the real planes flying over our heads right now, flipping letters like an old airport sign.\n\nOh, and you can draw on your phone and it shows up on the screen. Very useful for tiny love notes. Or tiny insults. You can also snap a photo, crop it, and watch it turn into ASCII art on the little display.\n\nSome context: I'm a frontend dev. My usual world is the browser, where memory feels endless and nothing runs on two cores fighting over the same variable. This board had neither luxury. I built it with Claude, which mostly meant a lot of \"why is the cat upside down\" at midnight, and a lot of reading code until it finally clicked.\nHe loved it. And I learned more from this one project than from months of tutorials.\n\nIt's all open source, link in the comments. If you build one, please send me a picture of your project."
+      },
+      {
+        "type": "repost",
+        "postedAgo": "3yr",
+        "repostOf": "Amirreza Nasiri Karangah (Senior Software & DevOps Engineer)",
+        "reactions": null,
+        "comments": null,
+        "reposts": null,
+        "text": "دوستان، پروژه 🍯 #صبحونه رو آوردیم بالا! 😃\n\nیه اپلیکیشن خیلی ساده که کمک می‌کنه بحث‌های مربوط به دیپلویمنت و #GitOps رو روی پلتفرم‌های وب به سادگی و با جزئیات تصویری یاد بگیریم.\n\nاین اپلیکیشن ۱۸ تا ورژن مختلف داره که روند تکمیل شدن یه صبحونه ایرانی رو بر اساس ورژنینگ SemVer نمایش می‌ده. می‌تونین باهاش بحث مدیریت اپلیکیشن توی زیرساخت‌ها رو تمرین کنین و این موارد رو بیشتر یاد بگیرین:\n🔅 Rolling Updates\n🔅 Rollbacks\n🔅 Scaling\n🔅 Load-balancing\n🔅 Ingress\n\nاگه فکر کردین مفیده، لطفا پست رو شیر کنین 🥰"
+      }
+    ],
+    "registeredAt": null,
+    "scrapedAt": "2026-12-15T14:03:24.460075+00:00",
+    "notes": "Projects (6), Skills (17) and Languages (4) show total counts; only the entries visible on the main profile without opening the 'Show all' detail overlays are listed. Posts list is complete (2 total)."
+  }
+]

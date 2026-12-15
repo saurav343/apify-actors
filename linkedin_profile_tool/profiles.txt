@@ -1,0 +1,8 @@
+# One LinkedIn person per line — a vanity slug OR a full /in/ URL. Both work.
+# Lines starting with # are ignored. Verify each slug opens the right person in
+# your logged-in browser first — a wrong slug silently scrapes the wrong account.
+
+# Examples (delete and replace with your targets):
+# satyanadella
+# https://www.linkedin.com/in/williamhgates/
+# yeshwanth-chintaginjala-0b152074

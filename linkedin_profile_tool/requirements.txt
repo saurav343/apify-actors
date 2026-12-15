@@ -1,0 +1,2 @@
+selenium>=4.11
+openpyxl>=3.1   # only needed for the Excel export (to_excel.py)
